@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alat Caption 12.12</title>
+<style>
+:root{--bg:#f1e9d8;--card:#fbf6ea;--ink:#141210;--red:#c3161c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px}h1{font:900 34px/1.05 Impact,"Arial Narrow",sans-serif;margin:8px 0}h1 b{background:var(--red);color:#fff;padding:0 8px}
+h2{margin:28px 0 8px;font-size:20px;border-bottom:3px solid var(--ink)}
+.card{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px;margin:14px 0}
+label{display:block;font-size:13px;font-weight:700;margin-top:8px}input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.out{white-space:pre-wrap;border-top:1px dashed var(--ink);margin-top:12px;padding-top:10px}mark{background:none;color:var(--red);font-weight:700}
+button{width:100%;margin-top:10px;padding:13px;font:800 16px system-ui;background:var(--red);color:#fff;border:0}
+.chk{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--ink);font-weight:400;font-size:15px;margin:0}.chk input{width:22px;height:22px;flex:none}
+</style></head><body><main>
+<h1>ALAT CAPTION <b>12.12</b></h1>
+<p>Isi kotaknya, caption terisi otomatis, lalu ketuk <strong>Salin</strong>. Isian yang sama (misalnya nama produk) cukup diketik sekali. Isian disimpan di perangkat ini saja, jika browser mengizinkan.</p>
+<h2>12 caption</h2><div id="caps"></div>
+<h2>13 hal sebelum 12.12</h2><div class="card" id="list"></div>
+<h2>Jadwalku</h2><div id="days"></div>
+<p>Kalender ini membantumu konsisten. Tidak ada angka penjualan yang kami janjikan.</p>
+<p><a href="https://t.me/+MIaRnkvPvfQ0MTU9">Gabung Channel MurdiArt Digital Store</a><br><a href="https://murdiart.com">Lihat alat produk digital di murdiart.com</a></p>
+</main><script>
+const T=[
+["Senin · Perkenalan ulang","Sebelum timeline penuh promo, aku kenalan lagi dulu.\nAku [nama], yang bikin [produk] untuk [siapa] yang [masalah singkat].\nMinggu ini aku bakal bagi isi dan cara pakainya pelan-pelan. Kalau cocok, simpan postingan ini."],
+["Senin · Cerita awal","[Produk] lahir karena aku sendiri capek [masalah].\nDulu aku [cara lama yang ribet]. Sekarang [cara baru], selesai dalam [waktu yang wajar].\nAku rapikan jadi [format produk] supaya kamu tidak perlu mulai dari nol."],
+["Selasa · Masalah sehari-hari","Kamu termasuk yang [kebiasaan atau masalah spesifik]?\nBukan karena malas. Biasanya karena [penyebab sebenarnya].\nBesok aku tunjukkan isi [produk] yang dibuat untuk masalah ini."],
+["Selasa · Salah kaprah","Banyak yang mengira [anggapan keliru tentang masalahnya].\nKenyataannya, [fakta yang kamu tahu dari pengalaman].\nItu sebabnya [produk] dimulai dari [langkah pertama], bukan dari [langkah yang biasanya dilakukan orang].\nSimpan dulu, biar tidak lupa saat butuh."],
+["Rabu · Isi produk","Ini isi [produk], tanpa dilebih-lebihkan:\n• [isi 1]\n• [isi 2]\n• [isi 3]\nCocok untuk [siapa]. Kurang cocok untuk [bukan untuk siapa], biar kamu tidak salah beli."],
+["Rabu · Ulasan asli","\"[kutipan ulasan asli, persis]\"\n– [nama atau inisial pembeli, dengan izin]\nTerima kasih sudah mau cerita. Ulasan seperti ini yang bikin aku terus memperbaiki [produk]."],
+["Kamis · Rencana 12.12 (dengan promo)","Untuk 12.12, [produk] [bentuk tawaran: potongan / bonus].\nBerlaku [tanggal mulai] sampai 12 Desember pukul 23.59 WIB.\nBelinya hanya lewat link di bio. Selain itu, bukan dari aku."],
+["Kamis · Tanpa promo","12.12 nanti aku tidak pasang diskon, dan itu disengaja.\nHarga [produk] tetap, tapi pembeli minggu ini aku bantu [bantuan nyata, misalnya: cara pakai lewat chat].\nLebih baik jujur sejak awal daripada harga dinaikkan lalu dicoret."],
+["Jumat · Tanya-jawab","Tiga pertanyaan yang paling sering masuk minggu ini:\nIsinya apa? [jawaban isi]\nAksesnya gimana? [jawaban akses]\nKalau ada kendala? [jawaban kendala]\nMasih ada yang mengganjal? Kirim lewat DM."],
+["Jumat · Pengingat keamanan","Menjelang 12.12, link diskon palsu biasanya mulai beredar di grup WA.\nPembelian [toko] hanya lewat link di bio @[akunmu]. Aku tidak pernah meminta kode OTP atau transfer ke rekening pribadi lewat chat.\nTeruskan pesan ini ke satu orang yang sering belanja online."],
+["Sabtu · Hari H","Hari ini 12.12.\n[Tawaran] berakhir malam ini pukul 23.59 WIB.\nKalau dari Senin kamu sudah menimbang-nimbang, ini saatnya memutuskan. Kalau belum cocok, tidak apa-apa juga."],
+["Sabtu malam · Terima kasih","Terima kasih untuk semua yang membeli hari ini, dan juga untuk yang cuma menyimak dari Senin.\nPembeli: cek [email/WA] untuk akses. Ada kendala, balas pesan itu saja.\nMinggu depan aku kembali ke konten biasa: [topik]."]];
+const L=["Tulis satu kalimat yang menjelaskan produkmu tanpa kata \"terbaik\".","Tentukan satu tawaran 12.12 saja: potongan, bonus, atau tanpa promo.","Tulis jam berakhir yang jelas, misalnya 12 Desember pukul 23.59 WIB.","Pastikan harga coret benar-benar harga yang pernah berlaku.","Rapikan cover produk. Digicover di murdiart.com bisa dipakai.","Cek halaman jualan di HP. Tombol beli harus cepat terlihat. Ultrapage di murdiart.com salah satu pilihan.","Siapkan tiga balasan cepat: isi, cara akses, gagal unduh.","Pakai ulasan asli saja, dengan izin pemiliknya.","Taruh satu tautan resmi di bio.","Peringatkan soal link palsu dan katakan kamu tidak pernah meminta OTP.","Kirim satu pesan ke pembeli lama pada Kamis 10 Des, cukup sekali.","Sediakan satu bahan gratis untuk yang belum siap beli.","Siapkan pesan terima kasih dan cara akses sebelum tanggal 12."];
+let S={};try{S=JSON.parse(localStorage.getItem('c1212'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('c1212',JSON.stringify(S))}catch(e){}};
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const re=/\[([^\]]+)\]/g,upd=[];
+const val=k=>{const v=S[k.toLowerCase()];if(!v)return null;return k[0]!==k[0].toLowerCase()?v[0].toUpperCase()+v.slice(1):v};
+function field(box,label,key,tag){box.append(E('label',0,label));const i=E(tag||'input');if(!tag)i.type='text';i.dataset.k=key;i.setAttribute('aria-label',label);i.value=S[key]||'';i.oninput=()=>{S[key]=i.value;save();document.querySelectorAll('[data-k]').forEach(o=>{if(o!==i&&o.dataset.k===key)o.value=i.value});upd.forEach(f=>f())};box.append(i)}
+T.forEach(([h,t],n)=>{const c=E('div','card');c.append(E('strong',0,(n+1)+'. '+h));
+new Set([...t.matchAll(re)].map(m=>m[1].toLowerCase())).forEach(k=>field(c,k,k));
+const o=E('div','out'),b=E('button',0,'Salin caption');
+upd.push(()=>{o.textContent='';t.split(re).forEach((p,i)=>{if(i%2){const v=val(p);o.append(v?v:E('mark',0,'['+p+']'))}else o.append(p)})});
+b.onclick=async()=>{if(!o.querySelector('mark')){}const left=o.querySelectorAll('mark').length;try{await navigator.clipboard.writeText(o.textContent);b.textContent=left?'Tersalin, masih ada '+left+' isian kosong':'Tersalin ✓'}catch(e){getSelection().selectAllChildren(o);b.textContent='Teks sudah diblok, pilih Salin'}setTimeout(()=>b.textContent='Salin caption',2500)};
+c.append(o,b);caps.append(c)});
+L.forEach((x,i)=>{const l=E('label','chk'),k=E('input');k.type='checkbox';k.checked=!!S['c'+i];k.onchange=()=>{S['c'+i]=k.checked;save()};l.append(k,E('span',0,x));list.append(l)});
+["Senin 7 · Kenalkan lagi (templat 1/2)","Selasa 8 · Masalah (3/4)","Rabu 9 · Bukti dan isi (5/6)","Kamis 10 · Umumkan rencana (7/8)","Jumat 11 · Jawab keraguan (9/10)","Sabtu 12 · Hari H (11/12)"].forEach((d,i)=>{const c=E('div','card');field(c,d+': ide gambar/video dan jam posting','d'+i,'textarea');days.append(c)});
+upd.forEach(f=>f());
+</script></body></html>
