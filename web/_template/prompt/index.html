@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contoh Kumpulan Prompt · murdi.art</title><link rel="icon" href="/favicon.png"><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;padding:32px 18px;background:#f4ead8;color:#1b1f2a}img.l{width:100%;max-width:320px;display:block;margin:0 0 16px}h1{font-size:24px;margin:0 0 6px}p{line-height:1.5;margin:0 0 16px}.f{background:#fff;border:2px solid #1b1f2a;border-radius:14px;padding:14px;margin:0 0 20px;box-shadow:3px 3px 0 #1b1f2a}.f label{display:block;font-size:13px;font-weight:700;margin:8px 0 4px}.f input{width:100%;padding:10px;border:1.5px solid #1b1f2a;border-radius:8px;font-size:15px}.c{background:#fff;border:2px solid #1b1f2a;border-radius:14px;padding:14px;margin:0 0 14px}.c h3{margin:0 0 4px;font-size:16px}.c .k{font-size:12px;color:#c4161c;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.c pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f8f3ea;border-radius:8px;padding:10px;margin:8px 0}.c button{background:#c4161c;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:14px}.fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.ch{background:#fff;border:1.5px solid #1b1f2a;border-radius:99px;padding:6px 12px;font-size:13px}.ch.on{background:#1b1f2a;color:#f4ead8}footer{margin-top:30px;font-size:12px;color:#777;text-align:center}.tag{display:inline-block;background:#1b1f2a;color:#f4ead8;font-size:11px;padding:3px 8px;border-radius:99px;margin-bottom:10px}</style></head><body>
+<img class="l" src="/logo-murdiart.png" alt="murdi.art"><h1 id="jd"></h1>
+<p id="pg"></p>
+<div class="f" id="fm"></div>
+<div id="list"></div>
+<footer>© 2026 PT Murdiart Digital Indonesia</footer>
+<script>
+fetch('prompts.json').then(r=>r.json()).then(D=>{
+document.title=D.judul+' · murdi.art';jd.textContent=D.judul;pg.innerHTML=D.pengantar;
+fm.innerHTML=D.kolom.map(k=>'<label>'+k.label+'</label><input data-k="'+k.id+'" placeholder="'+k.contoh+'">').join('');
+const ins=[...fm.querySelectorAll('input')];
+const f=s=>D.kolom.reduce((a,k)=>{const v=(fm.querySelector('[data-k="'+k.id+'"]').value.trim()||k.kosong);return a.split('{'+k.id+'}').join(v)},s);
+let cur='';const kats=[...new Set(D.prompt.map(p=>p.kategori))];
+list.innerHTML='<div class="fl">'+['Semua',...kats].map(k=>'<button class="ch" data-c="'+k+'">'+k+'</button>').join('')+'</div>'+D.prompt.map((p,i)=>'<div class="c" data-cat="'+p.kategori+'"><div class="k">'+p.kategori+'</div><h3>'+p.judul+'</h3><pre id="t'+i+'"></pre><button class="cp" data-i="'+i+'">Salin prompt</button></div>').join('');
+const up=()=>D.prompt.forEach((p,i)=>document.getElementById('t'+i).textContent=f(p.isi));up();ins.forEach(x=>x.oninput=up);
+list.onclick=async e=>{const c=e.target.closest('.ch');if(c){const v=c.dataset.c;list.querySelectorAll('.c').forEach(d=>d.style.display=(v==='Semua'||d.dataset.cat===v)?'':'none');list.querySelectorAll('.ch').forEach(b=>b.classList.toggle('on',b===c));return}
+const b=e.target.closest('.cp');if(!b)return;const t=document.getElementById('t'+b.dataset.i).textContent;try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Tersalin ✓';setTimeout(()=>b.textContent='Salin prompt',1500)};
+list.querySelector('.ch').classList.add('on');});
+</script></body></html>
