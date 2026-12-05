@@ -25,7 +25,7 @@ button,a.btn{font-family:inherit;cursor:pointer}
 .screen{display:none;flex-direction:column;flex:1}
 .screen.on{display:flex}
 /* start */
-#start{padding:28px 22px 26px;gap:18px}
+#start,#teaser{padding:28px 22px 26px;gap:18px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .brand{font-size:13px;font-weight:800;letter-spacing:.02em}
 .pill{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
@@ -39,7 +39,7 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em
 .lead{margin:0;font-size:16px;line-height:1.5;color:var(--mut)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;border:none;font-size:17px;font-weight:800;text-decoration:none;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 18px;gap:10px;min-height:56px;border-radius:16px;border:none;font-size:17px;font-weight:800;text-decoration:none;width:100%}
 .btn.or{background:var(--or);color:var(--ink)}
 .btn.dk{background:var(--ink);color:#fff}
 .btn.ln{background:#fff;color:var(--ink);border:2px solid var(--ink);font-weight:700}
@@ -96,6 +96,21 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em
 </head>
 <body>
 <div class="app">
+
+<!-- TEASER (sebelum peluncuran) -->
+<section class="screen" id="teaser" aria-label="Segera hadir">
+  <div class="top"><span class="brand">@murdi.art</span><span class="pill">Segera hadir</span></div>
+  <div class="hero" aria-hidden="true">
+    <div class="b in">Kak, game-nya sudah bisa dimainkan?</div>
+    <div class="b out">Sebentar lagi kak, sabar ya</div>
+    <div class="typing">Pembeli sedang mengetik...</div>
+  </div>
+  <h1>Simulasi Jualan Online</h1>
+  <p class="lead">Game gratis 3 menit: hadapi 10 pembeli ajaib. Rilis <b>Minggu, 20 Desember 2026, pukul 09.00 WIB</b>.</p>
+  <div class="spacer"></div>
+  <a class="btn or" href="https://t.me/+MIaRnkvPvfQ0MTU9" target="_blank" rel="noopener">Gabung Channel Telegram, biar tidak ketinggalan</a>
+  <a class="btn tx" href="/">Lihat Free Product lainnya</a>
+</section>
 
 <!-- START -->
 <section class="screen on" id="start" aria-label="Layar pembuka">
@@ -174,6 +189,8 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em
 <canvas id="cv" width="1080" height="1920" hidden></canvas>
 
 <script>
+const RILIS=Date.parse('2026-12-20T09:00:00+07:00');
+if(Date.now()<RILIS&&!new URLSearchParams(location.search).has('pratinjau')){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='teaser'))}
 const URL_GAME='https://murdiart-gratis.netlify.app/game/simulasi-jualan/';
 const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 // hasil: deal | ghost | kabur

@@ -35,7 +35,7 @@ footer{text-align:center;font-size:12px;color:#6B6F86;margin-top:30px}
 </style>
 </head>
 <body>
-<main>
+<main id="isiUtama">
 <span class="tag">FREE PRODUCT · MURDI.ART</span>
 <h1>Template Balasan Chat Pembeli</h1>
 <p class="lead">Balasan siap salin untuk 12 situasi yang paling sering bikin penjual online pusing. Pasangannya game Simulasi Jualan Online.</p>
@@ -49,7 +49,9 @@ footer{text-align:center;font-size:12px;color:#6B6F86;margin-top:30px}
 </div>
 <footer>© 2026 PT Murdiart Digital Indonesia · murdiart.com</footer>
 </main>
+<div id="tunggu" style="display:none;max-width:560px;margin:0 auto;padding:60px 18px;text-align:center"><h1>Segera hadir</h1><p class="lead">Template ini dibagikan untuk anggota Channel Telegram murdi.art mulai Minggu, 20 Desember 2026 pukul 09.00 WIB.</p><p><a href="https://t.me/+MIaRnkvPvfQ0MTU9" style="color:#17172F;font-weight:800">Gabung Channel Telegram</a></p></div>
 <script>
+if(Date.now()<Date.parse('2026-12-20T09:00:00+07:00')&&!new URLSearchParams(location.search).has('pratinjau')){document.getElementById('isiUtama').style.display='none';document.getElementById('tunggu').style.display='block'}
 const D=[
 ['Pembeli menawar sadis','Pertahankan harga, beri nilai tambah kecil.',[
  ['Harga tetap + bonus','Terima kasih sudah tertarik, Kak. Harganya sudah pas di [HARGA] ya. Sebagai gantinya, saya tambahkan [BONUS KECIL] gratis untuk pesanan hari ini.'],
