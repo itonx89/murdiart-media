@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulasi Jualan Online · murdi.art</title>
+<meta name="description" content="Game gratis: hadapi 10 pembeli ajaib dan lihat gelar jualanmu. Dari murdi.art.">
+<meta property="og:title" content="Simulasi Jualan Online: Hadapi 10 Pembeli Ajaib">
+<meta property="og:description" content="Game gratis 3 menit dari murdi.art. Kuat mental sampai akhir, atau tokomu bubar duluan?">
+<meta property="og:image" content="https://murdiart-gratis.netlify.app/game/simulasi-jualan/og.jpg">
+<meta property="og:url" content="https://murdiart-gratis.netlify.app/game/simulasi-jualan/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17172F">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#17172F;--ink2:#26274A;--bg:#F3F4F8;--line:#DADCE6;--mut:#4A4E66;--soft:#C9CBDA;--or:#FF7A33;--or2:#FFB48A;--gr:#1F7A55;--grbg:#DDF5EA;--rd:#B42318;--rdbg:#FDE4E1;--yl:#8A5A00;--ylbg:#FFF0C9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#E7E8EF;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.app{max-width:440px;margin:0 auto;min-height:100%;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+button,a.btn{font-family:inherit;cursor:pointer}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex}
+/* start */
+#start{padding:28px 22px 26px;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:13px;font-weight:800;letter-spacing:.02em}
+.pill{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.hero{background:var(--ink);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:250px;justify-content:center}
+.b{max-width:82%;border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.45;animation:pop .25s ease-out both}
+.b.in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.b.out{align-self:flex-end;background:var(--or);border-bottom-right-radius:4px;font-weight:600}
+.hero .b{font-size:14px;font-weight:600}
+.typing{align-self:flex-start;color:#A9ABC2;font-size:13px;font-style:italic;padding:2px}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.lead{margin:0;font-size:16px;line-height:1.5;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;border:none;font-size:17px;font-weight:800;text-decoration:none;width:100%}
+.btn.or{background:var(--or);color:var(--ink)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.ln{background:#fff;color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.btn.tx{background:none;color:var(--ink);min-height:44px;font-size:15px;font-weight:700;text-decoration:underline}
+.btn:active{transform:scale(.98)}
+.small{font-size:12px;color:var(--mut);text-align:center;line-height:1.5;margin:0}
+.spacer{flex:1}
+/* game */
+.hd{background:var(--ink);color:#fff;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:2}
+.hrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--soft)}
+.hrow b{color:var(--or2)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--or2);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.who div{display:flex;flex-direction:column;gap:1px}
+.who .n{font-size:17px;font-weight:800}
+.who .t{font-size:13px;color:var(--soft)}
+.bar{height:8px;background:#33345A;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or2);border-radius:999px;transition:width .4s}
+.chat{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:#E4E5EC;border-radius:999px;padding:5px 12px;text-align:center}
+.panel{background:#fff;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 20px rgba(23,23,47,.06);position:sticky;bottom:0}
+.panel .lbl{font-size:13px;font-weight:700;color:var(--mut)}
+.ch{text-align:left;font-size:15px;line-height:1.4;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;font-weight:600}
+.ch:active,.ch:focus-visible{border-color:var(--ink)}
+.res{display:flex;align-items:center;gap:12px}
+.ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.res .r1{font-size:22px;font-weight:800}
+.res .r2{font-size:14px;font-weight:700}
+.tip{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.tip span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut)}
+.tip p{margin:0;font-size:15px;line-height:1.5}
+/* result */
+#hasil{padding:26px 20px 24px;gap:16px}
+.card{background:var(--ink);color:#fff;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.card .k{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--or2)}
+.card h2{margin:0;font-size:31px;line-height:1.15;font-weight:800}
+.card p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
+.sc{font-size:60px;font-weight:800;line-height:1;color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.grid div{background:var(--ink2);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;gap:2px}
+.grid b{font-size:22px}.grid small{font-size:12px;color:var(--soft)}
+.card .by{font-size:13px;font-weight:700;color:var(--or2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+/* bonus */
+#bonus{padding:28px 20px 24px;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;background:#FFE3D2;color:#8A3410;border-radius:999px;padding:6px 12px}
+.list{background:#fff;border-radius:20px;padding:4px 16px}
+.list div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #E6E7EE;font-size:15px;font-weight:600}
+.list div:last-child{border:none}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- START -->
+<section class="screen on" id="start" aria-label="Layar pembuka">
+  <div class="top"><span class="brand">@murdi.art</span><span class="pill">Gratis</span></div>
+  <div class="hero" aria-hidden="true">
+    <div class="b in">Kak, masih ada?</div>
+    <div class="b out">Masih kak, silakan diorder</div>
+    <div class="b in">Bisa kurang? 50rb aja ya</div>
+    <div class="b out">Harganya 150rb kak...</div>
+    <div class="typing">Pembeli sedang mengetik...</div>
+  </div>
+  <h1>Simulasi Jualan Online</h1>
+  <p class="lead">Hadapi 10 pembeli ajaib. Kuat mental sampai akhir, atau tokomu bubar duluan?</p>
+  <div class="chips"><span class="chip">10 pembeli</span><span class="chip">± 3 menit</span><span class="chip">Tanpa daftar</span></div>
+  <div class="spacer"></div>
+  <button class="btn or" id="mulai">Mulai Jualan
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+  <p class="small">Semua pembeli dan cerita di game ini fiktif. Kalau ada yang mirip pembelimu, itu kebetulan yang menyakitkan.</p>
+</section>
+
+<!-- GAME -->
+<section class="screen" id="game" aria-label="Permainan">
+  <div class="hd">
+    <div class="hrow"><span id="prog">Pembeli 1 dari 10</span><span>Skor <b id="skor">0</b></span></div>
+    <div class="who"><div class="av" id="av">BT</div><div><span class="n" id="nama">-</span><span class="t" id="tipe">-</span></div></div>
+    <div class="bar" aria-hidden="true"><i id="pbar" style="width:0%"></i></div>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<!-- HASIL -->
+<section class="screen" id="hasil" aria-label="Hasil">
+  <p class="small" style="font-size:14px;font-weight:700" id="hsub">Tokomu selamat sampai pembeli ke-10</p>
+  <div class="card">
+    <span class="k">GELAR KAMU</span>
+    <h2 id="gelar">-</h2>
+    <p id="gdesc">-</p>
+    <div style="display:flex;flex-direction:column;gap:2px;align-items:center"><span class="sc" id="hskor">0</span><span style="font-size:13px;color:var(--soft)">skor dari 100</span></div>
+    <div class="grid">
+      <div><b id="nDeal">0</b><small>Deal</small></div>
+      <div><b id="nGhost">0</b><small>Di-ghosting</small></div>
+      <div><b id="nKabur">0</b><small>Kabur</small></div>
+    </div>
+    <span class="by">Main juga: murdiart-gratis.netlify.app</span>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn or" id="share">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+    Simpan kartu untuk Story
+  </button>
+  <a class="btn ln" id="tantang" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+    Tantang teman lewat WA
+  </a>
+  <button class="btn dk" id="keBonus">Ambil hadiahmu</button>
+  <button class="btn tx" id="ulang">Main lagi</button>
+</section>
+
+<!-- BONUS -->
+<section class="screen" id="bonus" aria-label="Hadiah">
+  <span class="tag">HADIAH UNTUK KAMU</span>
+  <h1 style="font-size:30px">Template Balasan Chat Pembeli</h1>
+  <p class="lead" style="font-size:15px">Balasan siap salin untuk pembeli yang paling bikin pusing. Yang tadi kamu hadapi di game, sekarang ada jawabannya.</p>
+  <div class="list" id="blist"></div>
+  <p class="small" style="text-align:left">+ situasi lainnya di dalam template</p>
+  <div class="spacer"></div>
+  <a class="btn or" href="https://t.me/+MIaRnkvPvfQ0MTU9" target="_blank" rel="noopener">Gabung Channel Telegram, ambil gratis</a>
+  <p class="small">Link template ada di postingan Channel Telegram murdi.art. Gratis, tanpa bayar.</p>
+  <button class="btn tx" id="kembali">Kembali ke hasil</button>
+</section>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+
+<script>
+const URL_GAME='https://murdiart-gratis.netlify.app/game/simulasi-jualan/';
+const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+// hasil: deal | ghost | kabur
+const P=[
+{n:'Bu Tanti',t:'Si Penawar Sadis',m:['Kak, yang 150rb itu bisa 50rb aja nggak? Saya kan pelanggan setia.','Padahal baru pertama beli sih. Tapi niatnya setia.'],c:[
+ {a:'Harganya sudah pas, Bu. Tapi saya kasih bonus kecil, gratis bungkus kado.',r:'Wah ada bonusnya? Ya sudah, saya transfer sekarang.',h:'deal',s:10,tip:'Saat ditawar, tambah nilai daripada potong harga. Pembeli merasa menang, harga tetap aman.'},
+ {a:'50rb? Ibu kira saya jualan gorengan?',r:'Galak amat. Saya beli di toko sebelah aja.',h:'kabur',s:0,tip:'Sindiran terasa lucu di kepala kita, tapi di chat terbaca ketus. Pembeli pergi, kadang sambil cerita ke temannya.'},
+ {a:'Ya sudah deh Bu, 50rb.',r:'Asyik! Nanti yang kedua 30rb ya, kan sudah langganan.',h:'deal',s:3,tip:'Diskon besar di awal mengajari pembeli untuk menawar terus. Kalau mau kasih potongan, kecil dan ada alasannya.'}]},
+{n:'Mas Dimas',t:'Hilang Setelah Tanya Ongkir',sys:'Dua hari yang lalu',m:['Kak, ongkir ke Bekasi berapa?'],pre:'Ongkir ke Bekasi 15rb, Kak.',sys2:'Dua hari tanpa balasan',c:[
+ {a:'Halo Kak Dimas, stoknya tinggal 3. Kalau jadi, hari ini masih bisa kirim sore ya.',r:'Eh iya lupa kak! Jadi deh, kirim hari ini ya.',h:'deal',s:10,tip:'Follow up sekali, sopan, dan beri alasan nyata. Banyak pembeli bukan menolak, cuma lupa.'},
+ {a:'P\nP\nP\nP\nKAK???',r:'(Kamu diblokir)',h:'kabur',s:0,tip:'Spam chat bikin pembeli merasa dikejar. Satu pesan yang jelas lebih ampuh dari sepuluh huruf P.'},
+ {a:'(Diam saja, mungkin memang bukan jodoh)',r:'(Mas Dimas tidak pernah kembali)',h:'ghost',s:2,tip:'Tidak follow up berarti menyerahkan pembeli ke toko lain. Satu sapaan ringan tidak akan mengganggu.'}]},
+{n:'Kak Rara',t:'Minta Foto Asli 15 Kali',m:['Kak, ini foto asli? Boleh minta dari samping?','Dari atas juga. Pas kena lampu. Pas malam. Pas hujan juga ada?'],c:[
+ {a:'Ini video 15 detik dari semua sisi ya Kak, di dalam dan luar ruangan.',r:'Wah jelas banget! Oke kak, saya ambil.',h:'deal',s:10,tip:'Satu video singkat menjawab sepuluh pertanyaan sekaligus. Siapkan dari awal untuk produk yang sering ditanya.'},
+ {a:'(Kirim 15 foto satu per satu sambil menghela napas)',r:'Makasih kak... eh foto ke-9 kok agak beda ya? Hehe, tapi jadi deh.',h:'deal',s:5,tip:'Sabar itu bagus, tapi waktumu juga mahal. Siapkan foto standar yang bisa langsung dikirim.'},
+ {a:'Kak, mau beli atau mau bikin album foto?',r:'Ih, nanya doang kok sewot.',h:'kabur',s:0,tip:'Pembeli yang banyak tanya sering justru serius. Jawaban ketus memutus niat belinya.'}]},
+{n:'Pak Joko',t:'Janji COD Tapi...',m:['Mas, saya COD ya. Ketemuan di depan minimarket jam 4.','Saya pasti datang, sumpah.'],c:[
+ {a:'Siap Pak. Saya kabari jam 3 untuk konfirmasi, boleh share lokasi juga ya.',r:'Oke mas, ini lokasinya. Jam 3 saya kabari.',n:'Jam 4 tepat, Pak Joko datang dan bayar lunas.',h:'deal',s:10,tip:'Konfirmasi ulang sebelum berangkat menghemat bensin dan sakit hati.'},
+ {a:'Oke Pak. (Langsung berangkat tanpa konfirmasi)',r:'(Jam 5 sore. Kamu masih berdiri di depan minimarket. Pak Joko offline.)',h:'ghost',s:2,tip:'Tanpa konfirmasi, janji COD gampang dilupakan. Minta kepastian sebelum keluar rumah.'},
+ {a:'Bapak serius? Saya sudah 3 kali ditipu orang COD.',r:'Lho, kok saya yang dituduh? Nggak jadi deh.',h:'kabur',s:0,tip:'Pengalaman buruk itu wajar, tapi jangan dilampiaskan ke pembeli baru. Buat aturan yang jelas, bukan tuduhan.'}]},
+{n:'Mbak Sinta',t:'"Masih Ada?" Lalu Diam',m:['Masih ada kak?'],c:[
+ {a:'Masih, Kak! Mau warna hitam atau krem? Hari ini bisa langsung kirim.',r:'Hitam kak! Ini alamatnya ya.',h:'deal',s:10,tip:'Balas dengan pertanyaan pilihan, bukan jawaban "ya" saja. Percakapan jadi bergerak menuju beli.'},
+ {a:'Masih.',r:'(Dibaca. Tidak dibalas.)',h:'ghost',s:2,tip:'Jawaban satu kata menutup percakapan. Beri pembeli langkah berikutnya.'},
+ {a:'Kalau nggak ada ya nggak saya pajang, Kak.',r:'Oh, oke. (Mbak Sinta keluar dari chat)',h:'kabur',s:0,tip:'Pertanyaan yang terasa basi buat kita adalah pembuka paling umum buat pembeli. Sambut dengan ramah.'}]},
+{n:'Dek Bayu',t:'Minta Diskon Ulang Tahun',m:['Kak, hari ini aku ulang tahun lho.','Kado diskon dong kak, plis.'],c:[
+ {a:'Selamat ulang tahun! Harga tetap ya, tapi aku bungkus kado gratis plus kartu ucapan.',r:'Wah serius kak? Makasih! Order sekarang.',h:'deal',s:10,tip:'Hadiah kecil yang personal sering lebih berkesan daripada diskon, dan tidak memotong untungmu.'},
+ {a:'Kirim foto kue ulang tahunnya dulu, Dek.',r:'(Mengirim foto kue yang jelas hasil cari di internet) Jadi dapet diskon kak?',h:'deal',s:5,tip:'Bercanda boleh, asal tetap ramah. Tapi siapkan jawaban tetap untuk permintaan diskon supaya tidak bingung tiap kali.'},
+ {a:'Ulang tahun saya juga kemarin, Dek. Bayar dobel ya.',r:'Kakak nggak asik. Bye.',h:'kabur',s:0,tip:'Candaan yang menyerang balik membuat pembeli malu. Ia pergi dan tidak kembali.'}]},
+{n:'Bu Wati',t:'Bukti Transfer Ajaib',m:['Sudah transfer ya kak, ini buktinya.','[Bukti transfer: Rp15.000]'],sys:'Harga barang: Rp150.000',c:[
+ {a:'Terima kasih Bu. Sepertinya yang masuk Rp15.000, kurang Rp135.000. Boleh dicek lagi?',r:'Astaga, nol-nya kurang satu! Maaf kak, sudah saya tambah.',h:'deal',s:10,tip:'Tegur kesalahan dengan sopan dan angka yang jelas. Kebanyakan salah transfer memang tidak sengaja.'},
+ {a:'Ibu mau nipu saya ya?',r:'Kok kasar? Saya cuma salah ketik! Saya batalkan.',h:'kabur',s:0,tip:'Menuduh sebelum bertanya membuat orang yang jujur pun tersinggung.'},
+ {a:'(Langsung kirim barang tanpa cek)',r:'Makasih kak, barangnya sudah sampai!',n:'Kamu baru sadar: rugi Rp135.000.',h:'deal',s:2,tip:'Selalu cek mutasi rekening sebelum kirim barang. Bukti transfer bisa keliru, sengaja atau tidak.'}]},
+{n:'Mas Andre',t:'Bandingin Toko Sebelah',m:['Kak, di toko sebelah cuma 120rb lho.','Kok di sini 150rb?'],c:[
+ {a:'Betul Kak. Di sini sudah termasuk garansi 7 hari dan kirim hari ini. Pilih yang paling cocok ya.',r:'Oh ada garansinya? Oke, saya ambil di sini aja.',h:'deal',s:10,tip:'Jelaskan nilai lebihmu tanpa menjelekkan toko lain. Pembeli menghargai penjual yang tenang.'},
+ {a:'Ya sudah, beli di sebelah aja Kak.',r:'Oke kak.',h:'kabur',s:0,tip:'Pembeli yang membandingkan sebenarnya sedang memberimu kesempatan menjelaskan. Jangan dilepas begitu saja.'},
+ {a:'Ya sudah Kak, saya kasih 119rb.',r:'Deal! Besok saya tanya lagi ke toko sebelah, siapa tahu turun.',h:'deal',s:4,tip:'Perang harga jarang dimenangkan toko kecil. Bersaing lewat layanan lebih tahan lama.'}]},
+{n:'Kak Lina',t:'Chat Jam 2 Pagi',sys:'02.14',m:['Kak, ready?'],c:[
+ {a:'(Jam 8 pagi) Selamat pagi Kak Lina, ready! Mau dikirim hari ini?',r:'Pagi kak! Iya, kirim hari ini ya.',h:'deal',s:10,tip:'Pasang balasan otomatis berisi jam operasional. Pembeli tenang, kamu tetap bisa tidur.'},
+ {a:'(Bangun jam 2 pagi) Ready kak!',r:'Oke kak, saya transfer sekarang.',n:'Besoknya kamu ngantuk seharian.',h:'deal',s:6,tip:'Responsif itu bagus, tapi kesehatanmu modal utama toko. Atur jam balas yang realistis.'},
+ {a:'(Jam 8 pagi) Kak, orang normal jam segitu tidur.',r:'Ya maaf, saya kerja shift malam. Nggak jadi deh.',h:'kabur',s:0,tip:'Kita tidak tahu keadaan pembeli. Jawab saja dengan ramah saat kamu siap.'}]},
+{n:'Bu Ratna',t:'Pembeli Idaman',m:['Kak, barangnya sudah sampai, bagus banget!','Sudah saya kasih bintang 5. Teman arisan saya mau pesan juga nih.'],c:[
+ {a:'Terima kasih banyak Bu! Untuk teman arisan, saya siapkan paket 5 pcs dengan bungkus rapi ya.',r:'Wah pas! Saya pesan 5 ya kak. Bulan depan arisan lagi.',h:'deal',s:10,tip:'Pembeli puas adalah sales terbaikmu. Mudahkan mereka merekomendasikan dengan paket yang siap pesan.'},
+ {a:'Saking terharunya, semua saya kasih diskon 50% Bu!',r:'Wah! Nanti saya bilang ke grup ya, katanya diskon 50% terus.',h:'deal',s:5,tip:'Senang boleh, tapi diskon besar yang tiba-tiba bisa jadi patokan harga baru di mata pembeli.'},
+ {a:'Ibu ini beneran? Kok baik banget, jangan-jangan penipuan.',r:'Lho? Ya sudah, nggak jadi deh.',h:'kabur',s:0,tip:'Tidak semua pembeli bermasalah. Kenali pembeli idaman dan rawat dengan baik.'}]}
+];
+const GELAR=[
+ {min:85,g:'Penjual Sabar Level Dewa',d:'Ditawar sadis tetap senyum. Di-ghosting tetap follow up. Mentalmu baja.'},
+ {min:65,g:'Juragan Lapak Naik Daun',d:'Pembeli betah ngobrol sama kamu. Sedikit lagi jadi juragan beneran.'},
+ {min:45,g:'Penjual Setengah Baper',d:'Kadang sabar, kadang ingin lempar HP. Wajar, namanya juga jualan.'},
+ {min:25,g:'Admin Gampang Panik',d:'Chat masuk, jantung ikut berdebar. Tenang, semua penjual pernah di sini.'},
+ {min:0,g:'Toko Tutup Sebelum Buka',d:'Pembeli kabur semua. Tapi tenang, ini cuma game. Coba lagi?'}
+];
+const $=id=>document.getElementById(id);
+let st={i:0,skor:0,deal:0,ghost:0,kabur:0};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fast=new URLSearchParams(location.search).has('cepat');
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function ini(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+function bub(text,cls){const d=document.createElement('div');d.className=cls;d.textContent=text;d.style.whiteSpace='pre-line';$('chat').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
+async function typing(name,ms){const d=bub(name+' sedang mengetik...','typing');await wait(fast?60:ms);d.remove()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+async function buyer(){
+  const p=P[st.i];
+  $('prog').textContent='Pembeli '+(st.i+1)+' dari 10';
+  $('skor').textContent=st.skor;
+  $('nama').textContent=p.n;$('tipe').textContent=p.t;$('av').textContent=ini(p.n);
+  $('pbar').style.width=(st.i*10)+'%';
+  $('chat').innerHTML='';$('panel').innerHTML='<span class="lbl">Menunggu pembeli...</span>';
+  if(p.sys)bub(p.sys,'sys');
+  for(const m of p.m){await typing(p.n.split(' ')[1]||p.n,900);bub(m,'b in');await wait(fast?40:250)}
+  if(p.pre){await wait(fast?40:300);bub(p.pre,'b out');if(p.sys2){await wait(fast?40:500);bub(p.sys2,'sys')}}
+  const opts=shuffle(p.c);
+  const pan=$('panel');pan.innerHTML='<span class="lbl">Pilih balasanmu</span>';
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.className='ch';b.textContent=String.fromCharCode(65+k)+'. '+o.a.replace(/\n/g,' ');b.onclick=()=>pick(o);pan.appendChild(b)});
+}
+async function pick(o){
+  const p=P[st.i];
+  $('panel').innerHTML='<span class="lbl">...</span>';
+  bub(o.a,'b out');
+  await typing(p.n.split(' ')[1]||p.n,1100);
+  bub(o.r,o.r.startsWith('(')?'sys':'b in');if(o.n){await wait(fast?40:500);bub(o.n,'sys')}
+  st.skor+=o.s;st[o.h]++;$('skor').textContent=st.skor;
+  const R={deal:o.s>=8?['Deal!','var(--gr)','var(--grbg)','M5 12l5 5L20 7']:['Deal, tapi...','var(--yl)','var(--ylbg)','M12 8v5M12 16.5v.5'],ghost:['Di-ghosting','var(--yl)','var(--ylbg)','M12 8v5M12 16.5v.5'],kabur:['Pembeli kabur','var(--rd)','var(--rdbg)','M6 6l12 12M18 6L6 18']}[o.h];
+  await wait(fast?40:350);
+  const last=st.i===P.length-1;
+  $('panel').innerHTML='<div class="res"><div class="ic" style="background:'+R[2]+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+R[1]+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+R[3]+'"/></svg></div><div style="display:flex;flex-direction:column;gap:2px"><span class="r1">'+R[0]+'</span><span class="r2" style="color:'+R[1]+'">+'+o.s+' skor</span></div></div><div class="tip"><span>TIPS SINGKAT</span><p></p></div><button class="btn dk" id="next">'+(last?'Lihat hasilku':'Pembeli berikutnya')+'</button>';
+  $('panel').querySelector('.tip p').textContent=o.tip;
+  $('next').onclick=()=>{st.i++;if(st.i<P.length)buyer();else hasil()};
+  $('next').focus({preventScroll:true});
+}
+function gelar(){return GELAR.find(g=>st.skor>=g.min)}
+function hasil(){
+  const g=gelar();
+  $('gelar').textContent=g.g;$('gdesc').textContent=g.d;$('hskor').textContent=st.skor;
+  $('nDeal').textContent=st.deal;$('nGhost').textContent=st.ghost;$('nKabur').textContent=st.kabur;
+  $('hsub').textContent=st.kabur>=5?'Tokomu babak belur, tapi masih buka':'Tokomu selamat sampai pembeli ke-10';
+  const txt='Skorku di Simulasi Jualan Online: '+st.skor+'/100, gelarku "'+g.g+'". Kamu berani coba? '+URL_GAME;
+  $('tantang').href='https://wa.me/?text='+encodeURIComponent(txt);
+  show('hasil');
+}
+function wrap(ctx,text,maxW){const w=text.split(' ');const L=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(ctx.measureText(t).width>maxW&&l){L.push(l);l=x}else l=t}if(l)L.push(l);return L}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function kartu(){
+  await document.fonts.ready;
+  const g=gelar(),c=$('cv'),x=c.getContext('2d'),F="'Plus Jakarta Sans',system-ui,sans-serif";
+  x.font='800 84px '+F;const TL=wrap(x,g.g,780);x.font='600 38px '+F;const DL=wrap(x,g.d,760);
+  const top=270,hdr=top+130,tY=hdr+120,dY=tY+TL.length*96+10,sY=dY+DL.length*54+200,stY=sY+110,bot=stY+170+70;
+  x.fillStyle='#F3F4F8';x.fillRect(0,0,1080,1920);x.textAlign='center';
+  x.fillStyle='#17172F';x.font='800 40px '+F;x.fillText('SIMULASI JUALAN ONLINE',540,top-80);
+  rr(x,90,top,900,bot-top,64);x.fill();
+  x.fillStyle='#FFB48A';x.font='800 34px '+F;x.fillText('GELAR KAMU',540,hdr);
+  x.fillStyle='#fff';x.font='800 84px '+F;TL.forEach((l,k)=>x.fillText(l,540,tY+k*96));
+  x.fillStyle='#C9CBDA';x.font='600 38px '+F;DL.forEach((l,k)=>x.fillText(l,540,dY+k*54));
+  x.fillStyle='#FF7A33';x.font='800 200px '+F;x.fillText(String(st.skor),540,sY);
+  x.fillStyle='#C9CBDA';x.font='600 36px '+F;x.fillText('skor dari 100',540,sY+56);
+  const S=[[st.deal,'Deal'],[st.ghost,'Di-ghosting'],[st.kabur,'Kabur']];
+  S.forEach((v,k)=>{const bx=150+k*270;x.fillStyle='#26274A';rr(x,bx,stY,240,170,32);x.fill();x.fillStyle='#fff';x.font='800 64px '+F;x.fillText(String(v[0]),bx+120,stY+85);x.fillStyle='#C9CBDA';x.font='600 30px '+F;x.fillText(v[1],bx+120,stY+140)});
+  const fY=Math.max(bot+120,1600);
+  x.fillStyle='#17172F';x.font='800 46px '+F;x.fillText('Berani lawan skorku?',540,fY);
+  x.font='600 36px '+F;x.fillStyle='#4A4E66';x.fillText('murdiart-gratis.netlify.app',540,fY+70);
+  x.fillStyle='#17172F';x.font='800 36px '+F;x.fillText('@murdi.art',540,fY+140);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('mulai').onclick=()=>{st={i:0,skor:0,deal:0,ghost:0,kabur:0};show('game');buyer()};
+$('ulang').onclick=()=>$('mulai').onclick();
+$('keBonus').onclick=()=>show('bonus');
+$('kembali').onclick=()=>show('hasil');
+$('share').onclick=async()=>{
+  try{
+    const blob=await kartu();const file=new File([blob],'skor-simulasi-jualan.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Skorku di Simulasi Jualan Online. '+URL_GAME});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+    toast('Kartu tersimpan. Unggah ke Story dan tag @murdi.art ya!');
+  }catch(e){if(e&&e.name!=='AbortError')toast('Belum bisa menyimpan. Coba screenshot layar ini saja.')}
+};
+$('blist').innerHTML=['Pembeli yang menawar sadis','Hilang setelah tanya ongkir','"Masih ada, kak?" lalu diam','Janji COD tapi tidak muncul','Bandingin dengan toko sebelah'].map(t=>'<div><span></span>'+LOCK+'</div>').join('');
+[...$('blist').querySelectorAll('span')].forEach((s,k)=>s.textContent=['Pembeli yang menawar sadis','Hilang setelah tanya ongkir','"Masih ada, kak?" lalu diam','Janji COD tapi tidak muncul','Bandingin dengan toko sebelah'][k]);
+</script>
+</body>
+</html>

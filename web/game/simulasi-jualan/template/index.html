@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Template Balasan Chat Pembeli · murdi.art</title>
+<meta name="description" content="Balasan siap salin untuk pembeli yang paling bikin pusing. Free Product dari murdi.art.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#F3F4F8;color:#17172F}
+main{max-width:560px;margin:0 auto;padding:32px 18px 48px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:#FFE3D2;color:#8A3410;border-radius:999px;padding:6px 12px}
+h1{font-size:30px;line-height:1.15;margin:14px 0 10px;font-weight:800}
+.lead{font-size:16px;line-height:1.55;color:#4A4E66;margin:0 0 8px}
+.how{background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55;margin:18px 0 26px}
+.how b{display:block;margin-bottom:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+nav a{font-size:13px;font-weight:700;background:#fff;border:1px solid #DADCE6;border-radius:999px;padding:8px 12px;color:#17172F;text-decoration:none}
+section{margin:0 0 26px}
+h2{font-size:19px;margin:0 0 4px;font-weight:800}
+.ket{font-size:14px;color:#4A4E66;margin:0 0 12px;line-height:1.5}
+.t{background:#fff;border:2px solid #DADCE6;border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.t small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#4A4E66;margin-bottom:6px}
+.t p{margin:0 0 12px;font-size:15px;line-height:1.55;white-space:pre-line}
+.t button{font-family:inherit;font-size:14px;font-weight:800;border:none;border-radius:12px;background:#17172F;color:#fff;padding:0 16px;min-height:44px;cursor:pointer}
+.t button.ok{background:#1F7A55}
+.cta{background:#17172F;color:#fff;border-radius:20px;padding:20px;margin-top:34px}
+.cta p{margin:0 0 14px;line-height:1.5;color:#C9CBDA}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#FF7A33;color:#17172F;font-weight:800;text-decoration:none;margin-top:10px}
+.cta a.l{background:none;border:2px solid #FFB48A;color:#fff}
+footer{text-align:center;font-size:12px;color:#6B6F86;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">FREE PRODUCT · MURDI.ART</span>
+<h1>Template Balasan Chat Pembeli</h1>
+<p class="lead">Balasan siap salin untuk 12 situasi yang paling sering bikin penjual online pusing. Pasangannya game Simulasi Jualan Online.</p>
+<div class="how"><b>Cara pakai</b>Tekan <b style="display:inline">Salin</b>, tempel di WhatsApp, Instagram, atau marketplace, lalu ganti bagian dalam [kurung] dengan data tokomu. Sesuaikan gaya bahasanya supaya terdengar seperti kamu.</div>
+<nav id="nav"></nav>
+<div id="isi"></div>
+<div class="cta">
+  <p>Belum main game-nya? Coba hadapi 10 pembeli ajaib dan lihat gelar jualanmu.</p>
+  <a href="/game/simulasi-jualan/">Main Simulasi Jualan Online</a>
+  <a class="l" href="/">Lihat Free Product lainnya</a>
+</div>
+<footer>© 2026 PT Murdiart Digital Indonesia · murdiart.com</footer>
+</main>
+<script>
+const D=[
+['Pembeli menawar sadis','Pertahankan harga, beri nilai tambah kecil.',[
+ ['Harga tetap + bonus','Terima kasih sudah tertarik, Kak. Harganya sudah pas di [HARGA] ya. Sebagai gantinya, saya tambahkan [BONUS KECIL] gratis untuk pesanan hari ini.'],
+ ['Tawarkan pilihan lebih murah','Untuk harga segitu belum bisa, Kak. Tapi ada pilihan [PRODUK/VARIAN LAIN] di harga [HARGA LEBIH MURAH], kualitasnya tetap bagus. Mau saya kirim fotonya?']]],
+['Hilang setelah tanya ongkir','Follow up sekali, sopan, beri alasan nyata.',[
+ ['Follow up pertama','Halo Kak [NAMA], kemarin sempat tanya ongkir ke [KOTA] ya. Ongkirnya [ONGKIR]. Kalau jadi hari ini, pesanan bisa saya kirim [JAM/HARI]. Kabari saja ya, Kak.'],
+ ['Follow up terakhir','Kak [NAMA], saya simpan dulu pesanannya sampai [HARI] ya. Kalau belum jadi juga tidak apa-apa, semoga lain kali bisa belanja di sini.']]],
+['"Masih ada, kak?" lalu diam','Balas dengan pertanyaan pilihan supaya percakapan bergerak.',[
+ ['Jawab + pilihan','Masih ada, Kak! Mau [PILIHAN A] atau [PILIHAN B]? Kalau pesan sebelum [JAM], bisa dikirim hari ini.'],
+ ['Kalau tetap diam','Kak, stok [PRODUK] tinggal [JUMLAH] ya. Kalau mau, cukup balas warnanya, nanti saya bantu sampai selesai.']]],
+['Minta foto atau video berkali-kali','Siapkan video singkat dari awal.',[
+ ['Kirim video','Ini video [PRODUK] dari semua sisi ya Kak, diambil tanpa filter. Kalau ada bagian yang mau dilihat lebih dekat, bilang saja.'],
+ ['Kalau masih ragu','Wajar kok ragu, Kak. Kalau barangnya tidak sesuai foto, bisa [KEBIJAKAN TUKAR/RETUR TOKOMU]. Jadi Kakak tetap aman.']]],
+['Janji COD tapi sering tidak datang','Konfirmasi sebelum berangkat.',[
+ ['Konfirmasi H-1 jam','Halo Kak [NAMA], saya konfirmasi COD hari ini jam [JAM] di [LOKASI] ya. Balas "OK" supaya saya berangkat. Kalau berhalangan, kabari saja, kita atur ulang.'],
+ ['Aturan COD yang ramah','Untuk COD, kami minta konfirmasi 1 jam sebelumnya ya Kak, supaya tidak ada yang menunggu lama. Terima kasih pengertiannya.']]],
+['Minta diskon karena ulang tahun atau alasan lain','Hadiah personal sering lebih berkesan daripada diskon.',[
+ ['Ucapan + hadiah kecil','Selamat ulang tahun, Kak [NAMA]! Harganya tetap ya, tapi pesananmu saya bungkus kado dan saya tambahkan kartu ucapan. Semoga suka!'],
+ ['Diskon sesuai aturan','Untuk saat ini diskon hanya berlaku [ATURAN DISKON TOKOMU], Kak. Kalau mau, saya kabari kalau ada promo berikutnya.']]],
+['Bukti transfer kurang atau salah','Tegur dengan sopan dan angka yang jelas.',[
+ ['Nominal kurang','Terima kasih, Kak. Saya cek yang masuk [NOMINAL MASUK], sedangkan totalnya [TOTAL]. Masih kurang [SELISIH]. Boleh dicek lagi ya, Kak?'],
+ ['Belum masuk','Terima kasih sudah kirim bukti transfernya, Kak. Saya cek di rekening belum masuk. Biasanya butuh beberapa saat, nanti saya kabari begitu dananya diterima ya.']]],
+['Membandingkan dengan toko sebelah','Jelaskan nilai lebihmu tanpa menjelekkan toko lain.',[
+ ['Jelaskan bedanya','Betul, Kak, harga tiap toko bisa beda. Di sini sudah termasuk [GARANSI/BONUS/LAYANAN] dan [KECEPATAN KIRIM]. Silakan pilih yang paling cocok untuk Kakak.'],
+ ['Tetap ramah','Terima kasih sudah membandingkan, Kak. Kalau nanti butuh [KEUNGGULAN TOKOMU], kami siap bantu kapan saja.']]],
+['Chat di luar jam kerja','Pasang balasan otomatis, jawab saat jam buka.',[
+ ['Balasan otomatis','Terima kasih sudah menghubungi [NAMA TOKO]! Kami membalas chat setiap [HARI], jam [JAM BUKA]. Pesanmu sudah masuk dan akan kami jawab secepatnya.'],
+ ['Balas pagi hari','Selamat pagi, Kak [NAMA]! Maaf baru dibalas. [JAWABAN]. Mau langsung diproses hari ini?']]],
+['Komplain barang tidak sesuai','Minta maaf dulu, lalu tawarkan jalan keluar.',[
+ ['Tanggapan pertama','Maaf sekali, Kak, kami mengerti kecewanya. Boleh kirim foto atau video barang yang diterima? Kami bantu cari solusi secepatnya.'],
+ ['Tawarkan solusi','Terima kasih sudah mengirim fotonya, Kak. Kami bisa [TUKAR/KIRIM ULANG/REFUND SESUAI KEBIJAKAN]. Mana yang paling nyaman untuk Kakak?']]],
+['Pembeli puas dan memberi pujian','Rawat, lalu mudahkan mereka merekomendasikan.',[
+ ['Ucapan terima kasih','Terima kasih banyak, Kak [NAMA]! Senang sekali barangnya cocok. Kalau berkenan, ulasan atau foto dari Kakak sangat membantu toko kecil seperti kami.'],
+ ['Ajak beli bersama','Kalau ada teman atau keluarga yang mau juga, kabari saja Kak. Untuk pesanan [JUMLAH] pcs ke atas, saya siapkan [PAKET/BONUS].']]],
+['Tanya-tanya lama tapi belum memutuskan','Bantu mengambil keputusan tanpa memaksa.',[
+ ['Rangkum pilihan','Biar gampang, Kak: kalau untuk [KEBUTUHAN A], cocoknya [PRODUK A]. Kalau untuk [KEBUTUHAN B], pilih [PRODUK B]. Kakak lebih butuh yang mana?'],
+ ['Beri waktu','Santai saja, Kak, tidak harus sekarang. Saya simpan info ini di chat, jadi kapan pun siap tinggal balas "jadi".']]]
+];
+const nav=document.getElementById('nav'),isi=document.getElementById('isi');
+D.forEach((d,i)=>{
+  const a=document.createElement('a');a.href='#s'+i;a.textContent=(i+1)+'. '+d[0];nav.appendChild(a);
+  const s=document.createElement('section');s.id='s'+i;
+  const h=document.createElement('h2');h.textContent=(i+1)+'. '+d[0];s.appendChild(h);
+  const k=document.createElement('p');k.className='ket';k.textContent=d[1];s.appendChild(k);
+  d[2].forEach(t=>{
+    const c=document.createElement('div');c.className='t';
+    const sm=document.createElement('small');sm.textContent=t[0].toUpperCase();
+    const p=document.createElement('p');p.textContent=t[1];
+    const b=document.createElement('button');b.textContent='Salin';
+    b.onclick=async()=>{try{await navigator.clipboard.writeText(t[1])}catch(e){const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy')}b.textContent='Tersalin';b.classList.add('ok');setTimeout(()=>{b.textContent='Salin';b.classList.remove('ok')},1800)};
+    c.append(sm,p,b);s.appendChild(c);
+  });
+  isi.appendChild(s);
+});
+</script>
+</body>
+</html>
