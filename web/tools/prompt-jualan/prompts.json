@@ -1,0 +1,176 @@
+{
+ "judul": "30 Prompt Jualan Produk Digital",
+ "pengantar": "Isi tiga kolom di bawah sekali saja. Semua prompt otomatis menyesuaikan. Tekan <b>Salin prompt</b>, lalu tempel di ChatGPT, Claude, atau Gemini. Bagian dalam [kurung] diisi sendiri sebelum dikirim.",
+ "kolom": [
+  {
+   "id": "P",
+   "label": "Produkmu apa?",
+   "contoh": "contoh: e-book resep kue kering",
+   "kosong": "[produkmu]"
+  },
+  {
+   "id": "T",
+   "label": "Untuk siapa?",
+   "contoh": "contoh: ibu rumah tangga yang mau jualan dari rumah",
+   "kosong": "[target pembelimu]"
+  },
+  {
+   "id": "M",
+   "label": "Masalah utama yang diselesaikan?",
+   "contoh": "contoh: bingung mulai jualan kue tanpa modal besar",
+   "kosong": "[masalah utama pembeli]"
+  }
+ ],
+ "prompt": [
+  {
+   "kategori": "Caption",
+   "judul": "3 caption yang tidak terdengar jualan",
+   "isi": "Kamu penulis caption Instagram. Tulis 3 caption untuk {P} yang ditujukan ke {T}. Buka dengan satu kalimat tentang masalah ini: {M}. Ceritakan singkat, sebut produknya satu kali saja, tutup dengan satu pertanyaan. Maksimal 80 kata per caption. Tulis dalam bahasa Indonesia sehari-hari yang hangat, tanpa janji berlebihan, tanpa kata \"terbaik\" atau \"dijamin\"."
+  },
+  {
+   "kategori": "Caption",
+   "judul": "Caption cerita sebelum-sesudah",
+   "isi": "Tulis 1 caption bergaya cerita pendek tentang {T} yang dulu mengalami {M}, lalu menemukan cara yang lebih mudah lewat {P}. Struktur: situasi sebelum, titik balik, situasi sesudah, ajakan lembut. Maksimal 120 kata. Tulis dalam bahasa Indonesia sehari-hari yang hangat, tanpa janji berlebihan, tanpa kata \"terbaik\" atau \"dijamin\"."
+  },
+  {
+   "kategori": "Caption",
+   "judul": "10 kalimat pembuka yang bikin berhenti scroll",
+   "isi": "Buat 10 kalimat pembuka caption (maks 12 kata) untuk {P} bagi {T}. Pakai variasi: pertanyaan, fakta mengejutkan yang umum diketahui, pengakuan jujur, kesalahan yang sering dilakukan, dan perbandingan. Semua harus berhubungan dengan {M}. Jangan pakai pancingan \"komen KATA\"."
+  },
+  {
+   "kategori": "Caption",
+   "judul": "Caption edukasi yang layak disimpan",
+   "isi": "Tulis caption edukasi berisi 5 tips singkat bernomor untuk {T} soal {M}. Tips harus bisa langsung dipraktikkan tanpa membeli apa pun. Di akhir, sebut {P} satu kali sebagai jalan pintas bagi yang mau lebih cepat. Tutup dengan ajakan menyimpan postingan. Tulis dalam bahasa Indonesia sehari-hari yang hangat, tanpa janji berlebihan, tanpa kata \"terbaik\" atau \"dijamin\"."
+  },
+  {
+   "kategori": "Caption",
+   "judul": "Ubah satu caption jadi 4 platform",
+   "isi": "Ini caption saya untuk {P}: [tempel caption di sini]. Ubah menjadi 4 versi: Instagram (maks 150 kata), TikTok (maks 40 kata), status WhatsApp (maks 25 kata), dan pesan channel Telegram (maks 80 kata). Sasarannya {T}. Jaga isinya tetap sama."
+  },
+  {
+   "kategori": "Caption",
+   "judul": "Hashtag yang relevan, bukan asal ramai",
+   "isi": "Sarankan 15 hashtag Instagram untuk postingan tentang {P} bagi {T}: 5 hashtag besar, 5 hashtag sedang, dan 5 hashtag spesifik yang berhubungan dengan {M}. Jelaskan dalam satu kalimat kenapa kombinasi ini masuk akal. Jangan sertakan hashtag yang tidak berhubungan."
+  },
+  {
+   "kategori": "Salespage",
+   "judul": "10 judul salespage yang jelas dalam 5 detik",
+   "isi": "Buat 10 judul salespage untuk {P} bagi {T}. Setiap judul menyebut hasil konkret yang menyelesaikan {M}, maksimal 12 kata, tanpa janji berlebihan. Lalu pilih 2 terbaik dan jelaskan alasannya dalam satu kalimat."
+  },
+  {
+   "kategori": "Salespage",
+   "judul": "Kerangka salespage lengkap",
+   "isi": "Susun kerangka salespage untuk {P} bagi {T} dengan urutan: judul, subjudul, masalah ({M}), kenapa cara lama gagal, perkenalan produk, isi produk, untuk siapa dan bukan untuk siapa, bukti (beri tanda [isi bukti asli] dan jangan mengarang testimoni), harga [isi harga], jaminan [isi bila ada], FAQ, ajakan beli. Tulis isi singkat untuk tiap bagian. Tulis dalam bahasa Indonesia sehari-hari yang hangat, tanpa janji berlebihan, tanpa kata \"terbaik\" atau \"dijamin\"."
+  },
+  {
+   "kategori": "Salespage",
+   "judul": "Ubah fitur jadi manfaat",
+   "isi": "Ini daftar fitur {P}: [tempel fitur]. Ubah setiap fitur menjadi manfaat yang dirasakan {T}, dengan pola \"Fitur → jadi kamu bisa …\". Kaitkan dengan {M} bila relevan. Satu baris per fitur."
+  },
+  {
+   "kategori": "Salespage",
+   "judul": "FAQ yang menjawab keraguan pembeli",
+   "isi": "Tulis 8 pertanyaan yang paling mungkin ditanyakan {T} sebelum membeli {P}, beserta jawabannya (maks 40 kata). Sertakan keraguan soal harga, waktu, kemampuan teknis, cara akses, dan bagaimana kalau tidak cocok. Untuk hal yang belum kamu ketahui, tulis [isi sesuai kebijakanmu]."
+  },
+  {
+   "kategori": "Salespage",
+   "judul": "Bagian \"untuk siapa\" dan \"bukan untuk siapa\"",
+   "isi": "Tulis dua daftar pendek untuk salespage {P}: 5 ciri orang yang cocok (dari kalangan {T}) dan 4 ciri orang yang sebaiknya tidak membeli. Tujuannya membuat pembeli merasa dipahami dan mengurangi pembeli yang salah sasaran. Tulis dalam bahasa Indonesia sehari-hari yang hangat, tanpa janji berlebihan, tanpa kata \"terbaik\" atau \"dijamin\"."
+  },
+  {
+   "kategori": "Salespage",
+   "judul": "Audit salespage saya",
+   "isi": "Ini teks salespage saya untuk {P}: [tempel teks]. Nilai dari sudut pandang {T} yang sedang mengalami {M}. Beri skor 1-10 untuk kejelasan judul, kejelasan manfaat, bukti, dan ajakan beli. Lalu beri 5 perbaikan paling penting, urut dari yang paling berdampak."
+  },
+  {
+   "kategori": "Balas DM",
+   "judul": "Jawab \"harganya berapa?\" tanpa memaksa",
+   "isi": "Seseorang dari kalangan {T} bertanya harga {P} lewat DM. Tulis 3 versi balasan (maks 50 kata) yang menyebut harga [isi harga] dengan jelas, satu manfaat utama, dan satu pertanyaan balik untuk memahami kebutuhannya."
+  },
+  {
+   "kategori": "Balas DM",
+   "judul": "Jawab \"kemahalan\" dengan sopan",
+   "isi": "Calon pembeli bilang {P} kemahalan. Tulis 3 balasan berbeda (maks 60 kata) yang menghargai pendapatnya, menunjukkan nilai produk dibanding biaya masalah {M}, dan tidak memberi diskon. Satu versi boleh menawarkan alternatif yang lebih ringan bila ada [isi bila ada]."
+  },
+  {
+   "kategori": "Balas DM",
+   "judul": "Follow-up yang tidak mengganggu",
+   "isi": "Seseorang dari kalangan {T} sudah bertanya soal {P} 2 hari lalu lalu diam. Tulis 2 pesan follow-up singkat (maks 40 kata): satu berisi tambahan info yang berguna, satu berisi pertanyaan ringan. Jangan menekan atau membuat batas waktu palsu."
+  },
+  {
+   "kategori": "Balas DM",
+   "judul": "Pesan sambutan untuk pengikut baru",
+   "isi": "Tulis 3 versi pesan sambutan singkat (maks 45 kata) untuk orang yang baru mengikuti akun saya. Akun saya membahas {M} untuk {T}. Tawarkan satu hal berguna yang gratis, tanpa langsung menjual {P}."
+  },
+  {
+   "kategori": "Balas DM",
+   "judul": "Balasan cepat untuk WhatsApp Business",
+   "isi": "Buat 6 template balasan cepat WhatsApp Business untuk penjual {P}: salam pembuka, info produk, cara order, cara akses setelah bayar, kendala unduh, dan ucapan terima kasih. Maksimal 50 kata per template, bagian yang harus diisi ditandai [kurung]."
+  },
+  {
+   "kategori": "Balas DM",
+   "judul": "Ubah keluhan jadi pelanggan setia",
+   "isi": "Pembeli {P} mengeluh: [tempel keluhan]. Tulis balasan yang meminta maaf dengan tulus tanpa menyalahkan, menawarkan langkah penyelesaian yang jelas, dan menutup dengan baik. Maksimal 80 kata. Jangan menjanjikan hal yang belum pasti; tandai [isi sesuai kebijakanmu]."
+  },
+  {
+   "kategori": "Ide Konten",
+   "judul": "30 ide konten satu bulan",
+   "isi": "Buat 30 ide konten untuk akun yang menjual {P} ke {T}. Bagi menjadi: 12 edukasi soal {M}, 8 cerita atau di balik layar, 5 bukti atau contoh hasil, 5 promosi halus. Tiap ide satu baris berisi judul dan format (Reels, carousel, atau Story)."
+  },
+  {
+   "kategori": "Ide Konten",
+   "judul": "Naskah Reels 30 detik",
+   "isi": "Tulis naskah Reels 30 detik tentang {M} untuk {T}. Format per adegan: teks di layar (maks 6 kata), narasi lisan, dan gambar yang ditampilkan. Detik pertama harus langsung menunjukkan masalahnya. Sebut {P} hanya di akhir, satu kali. Maksimal 75 kata narasi."
+  },
+  {
+   "kategori": "Ide Konten",
+   "judul": "Carousel 6 slide",
+   "isi": "Susun carousel Instagram 6 slide untuk {T} tentang {M}. Slide 1 judul yang bikin penasaran (maks 8 kata), slide 2-5 isi (maks 25 kata per slide), slide 6 kesimpulan dan ajakan menyimpan. {P} boleh disebut di slide 6 saja."
+  },
+  {
+   "kategori": "Ide Konten",
+   "judul": "Mitos vs fakta",
+   "isi": "Tulis 5 mitos yang sering dipercaya {T} soal {M}, masing-masing dengan faktanya dalam 1-2 kalimat. Hanya pakai fakta yang umum dan bisa dicek; kalau ragu, tulis [cek sumber]. Format siap jadi carousel atau video pendek."
+  },
+  {
+   "kategori": "Ide Konten",
+   "judul": "Ubah pertanyaan pembeli jadi konten",
+   "isi": "Ini pertanyaan yang sering masuk ke DM saya: [tempel pertanyaan]. Ubah setiap pertanyaan menjadi satu ide konten untuk {T}: judul, format, dan 3 poin isi. Hubungkan dengan {P} bila memang relevan."
+  },
+  {
+   "kategori": "Ide Konten",
+   "judul": "Kalender konten seminggu",
+   "isi": "Buat kalender konten 7 hari untuk penjual {P} yang menyasar {T}. Untuk setiap hari: tujuan (dikenal, dipercaya, atau dibeli), format, judul, dan ajakan di akhir. Maksimal 2 dari 7 hari yang berisi promosi langsung."
+  },
+  {
+   "kategori": "Iklan",
+   "judul": "5 teks iklan Meta dengan sudut berbeda",
+   "isi": "Tulis 5 teks iklan Meta untuk {P} bagi {T}, masing-masing dengan sudut berbeda: masalah {M}, hasil, cerita, perbandingan cara lama, dan pertanyaan. Setiap teks punya teks utama (maks 90 kata), judul (maks 40 karakter), dan deskripsi (maks 30 karakter). Patuhi aturan iklan: jangan menyinggung ciri pribadi penonton secara langsung dan jangan menjanjikan penghasilan."
+  },
+  {
+   "kategori": "Iklan",
+   "judul": "Ide gambar dan video iklan",
+   "isi": "Sarankan 5 ide visual iklan untuk {P} bagi {T}: 3 gambar dan 2 video pendek (maks 15 detik). Untuk tiap ide jelaskan apa yang tampil, teks di gambar (maks 7 kata), dan kenapa ide itu cocok untuk orang yang mengalami {M}."
+  },
+  {
+   "kategori": "Iklan",
+   "judul": "Hook 3 detik pertama untuk video iklan",
+   "isi": "Buat 10 kalimat pembuka video iklan (diucapkan dalam 3 detik, maks 10 kata) untuk {P} yang menyasar {T}. Semua harus langsung menyentuh {M}. Tandai 3 yang paling kuat."
+  },
+  {
+   "kategori": "Iklan",
+   "judul": "Target audiens untuk boost",
+   "isi": "Saya mau boost postingan tentang {P} untuk {T} di Instagram dengan anggaran kecil. Sarankan rentang usia, lokasi, dan 8-10 minat yang relevan, serta 1 hal yang sebaiknya tidak ditargetkan. Jelaskan alasannya singkat. Ingatkan bahwa hasil iklan tidak bisa dipastikan."
+  },
+  {
+   "kategori": "Iklan",
+   "judul": "Baca hasil iklan dan putuskan langkah",
+   "isi": "Ini angka iklan saya untuk {P}: [tempel angka: belanja, jangkauan, klik, CTR, biaya per klik, hasil]. Jelaskan dengan bahasa awam apa artinya, mana yang sudah baik, mana yang bermasalah, dan satu langkah berikutnya yang paling masuk akal: lanjut, ganti materi iklan, ganti target, atau hentikan."
+  },
+  {
+   "kategori": "Iklan",
+   "judul": "Halaman tujuan iklan sudah siap belum?",
+   "isi": "Saya akan mengarahkan iklan {P} ke halaman ini: [tempel teks atau ringkasan halaman]. Dari sudut pandang {T} yang datang dari iklan tentang {M}, periksa: apakah janji iklan sama dengan isi halaman, apakah tombol beli mudah ditemukan di HP, dan apa 3 hal yang paling mungkin membuat orang batal membeli."
+  }
+ ]
+}
