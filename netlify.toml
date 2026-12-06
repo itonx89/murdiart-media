@@ -1,0 +1,5 @@
+# Hemat kredit Netlify: deploy hanya kalau folder web/ (situs Free Product) berubah.
+# Kiriman ke folder lain (mis. media/ milik kantor) dibatalkan otomatis dan tidak memakai kredit.
+# Perintah ini keluar 0 (lewati) bila web/ tidak berubah, 1 (lanjut deploy) bila berubah.
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- \"$(git rev-parse --show-toplevel)/web\""
