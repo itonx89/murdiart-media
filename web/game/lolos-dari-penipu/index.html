@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lolos dari Penipu · murdi.art</title>
+<meta name="description" content="Game gratis: hadapi 10 pesan dan telepon mencurigakan, lihat tingkat kebal penipuanmu. Dari murdi.art.">
+<meta property="og:title" content="Lolos dari Penipu: Seberapa Kebal Kamu?">
+<meta property="og:description" content="Game gratis 3 menit dari murdi.art. 10 pesan dan telepon mencurigakan. Kamu lolos atau kena?">
+<meta property="og:image" content="https://murdiart-gratis.netlify.app/game/lolos-dari-penipu/og.jpg">
+<meta property="og:url" content="https://murdiart-gratis.netlify.app/game/lolos-dari-penipu/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17172F">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#17172F;--ink2:#26274A;--bg:#F3F4F8;--line:#DADCE6;--mut:#4A4E66;--soft:#C9CBDA;--or:#FFB020;--or2:#FFD27A;--gr:#1F7A55;--grbg:#DDF5EA;--rd:#B42318;--rdbg:#FDE4E1;--yl:#8A5A00;--ylbg:#FFF0C9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#E7E8EF;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.app{max-width:440px;margin:0 auto;min-height:100%;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+button,a.btn{font-family:inherit;cursor:pointer}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex}
+/* start */
+#start,#teaser{padding:28px 22px 26px;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:13px;font-weight:800;letter-spacing:.02em}
+.pill{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.hero{background:var(--ink);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:250px;justify-content:center}
+.b{max-width:82%;border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.45;animation:pop .25s ease-out both}
+.b.in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.b.out{align-self:flex-end;background:var(--or);border-bottom-right-radius:4px;font-weight:600}
+.hero .b{font-size:14px;font-weight:600}
+.typing{align-self:flex-start;color:#A9ABC2;font-size:13px;font-style:italic;padding:2px}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.lead{margin:0;font-size:16px;line-height:1.5;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 18px;gap:10px;min-height:56px;border-radius:16px;border:none;font-size:17px;font-weight:800;text-decoration:none;width:100%}
+.btn.or{background:var(--or);color:var(--ink)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.ln{background:#fff;color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.btn.tx{background:none;color:var(--ink);min-height:44px;font-size:15px;font-weight:700;text-decoration:underline}
+.btn:active{transform:scale(.98)}
+.small{font-size:12px;color:var(--mut);text-align:center;line-height:1.5;margin:0}
+.spacer{flex:1}
+/* game */
+.hd{background:var(--ink);color:#fff;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:2}
+.hrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--soft)}
+.hrow b{color:var(--or2)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--or2);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.who div{display:flex;flex-direction:column;gap:1px}
+.who .n{font-size:17px;font-weight:800}
+.who .t{font-size:13px;color:var(--soft)}
+.bar{height:8px;background:#33345A;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or2);border-radius:999px;transition:width .4s}
+.chat{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:#E4E5EC;border-radius:999px;padding:5px 12px;text-align:center}
+.panel{background:#fff;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 20px rgba(23,23,47,.06);position:sticky;bottom:0}
+.panel .lbl{font-size:13px;font-weight:700;color:var(--mut)}
+.ch{text-align:left;font-size:15px;line-height:1.4;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;font-weight:600}
+.ch:active,.ch:focus-visible{border-color:var(--ink)}
+.res{display:flex;align-items:center;gap:12px}
+.ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.res .r1{font-size:22px;font-weight:800}
+.res .r2{font-size:14px;font-weight:700}
+.tip{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.tip span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut)}
+.tip p{margin:0;font-size:15px;line-height:1.5}
+/* result */
+#hasil{padding:26px 20px 24px;gap:16px}
+.card{background:var(--ink);color:#fff;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.card .k{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--or2)}
+.card h2{margin:0;font-size:31px;line-height:1.15;font-weight:800}
+.card p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
+.sc{font-size:60px;font-weight:800;line-height:1;color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.grid div{background:var(--ink2);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;gap:2px}
+.grid b{font-size:22px}.grid small{font-size:12px;color:var(--soft)}
+.card .by{font-size:13px;font-weight:700;color:var(--or2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+/* bonus */
+#bonus{padding:28px 20px 24px;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;background:#FFE3D2;color:#8A3410;border-radius:999px;padding:6px 12px}
+.list{background:#fff;border-radius:20px;padding:4px 16px}
+.list div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #E6E7EE;font-size:15px;font-weight:600}
+.list div:last-child{border:none}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TEASER (sebelum peluncuran) -->
+<section class="screen" id="teaser" aria-label="Segera hadir">
+  <div class="top"><span class="brand">@murdi.art</span><span class="pill">Segera hadir</span></div>
+  <div class="hero" aria-hidden="true">
+    <div class="b in">Selamat! Anda terpilih untuk mencoba game baru. Klik di sini sekarang!</div>
+    <div class="b out">Hmm... cek dulu ah</div>
+    <div class="typing">Nomor tidak dikenal sedang mengetik...</div>
+  </div>
+  <h1>Lolos dari Penipu</h1>
+  <p class="lead">Game gratis 3 menit: 10 pesan dan telepon mencurigakan. Rilis <b>Minggu, 17 Januari 2027, pukul 09.00 WIB</b>.</p>
+  <div class="spacer"></div>
+  <a class="btn or" href="https://t.me/+MIaRnkvPvfQ0MTU9" target="_blank" rel="noopener">Gabung Channel Telegram, biar tidak ketinggalan</a>
+  <a class="btn tx" href="/">Lihat Free Product lainnya</a>
+</section>
+
+<!-- START -->
+<section class="screen on" id="start" aria-label="Layar pembuka">
+  <div class="top"><span class="brand">@murdi.art</span><span class="pill">Gratis</span></div>
+  <div class="hero" aria-hidden="true">
+    <div class="b in">Kami harap kehadirannya 🙏</div>
+    <div class="b in">📎 Surat Undangan Pernikahan Digital.apk</div>
+    <div class="b out">Ini siapa ya?</div>
+    <div class="b in">Buka aja kak, nanti tahu sendiri</div>
+    <div class="typing">Nomor tidak dikenal sedang mengetik...</div>
+  </div>
+  <h1>Lolos dari Penipu</h1>
+  <p class="lead">10 pesan, telepon, dan video call mencurigakan. Kamu lolos, atau rekeningmu terkuras?</p>
+  <div class="chips"><span class="chip">10 situasi</span><span class="chip">± 3 menit</span><span class="chip">Tanpa daftar</span></div>
+  <div class="spacer"></div>
+  <button class="btn or" id="mulai">Mulai Tantangan
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+  <p class="small">Semua nama, nomor, dan cerita di game ini fiktif, tetapi modusnya diambil dari modus penipuan yang benar-benar beredar.</p>
+</section>
+
+<!-- GAME -->
+<section class="screen" id="game" aria-label="Permainan">
+  <div class="hd">
+    <div class="hrow"><span id="prog">Situasi 1 dari 10</span><span>Skor <b id="skor">0</b></span></div>
+    <div class="who"><div class="av" id="av">BT</div><div><span class="n" id="nama">-</span><span class="t" id="tipe">-</span></div></div>
+    <div class="bar" aria-hidden="true"><i id="pbar" style="width:0%"></i></div>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<!-- HASIL -->
+<section class="screen" id="hasil" aria-label="Hasil">
+  <p class="small" style="font-size:14px;font-weight:700" id="hsub">Kamu sudah melewati 10 situasi</p>
+  <div class="card">
+    <span class="k">TINGKAT KEBAL PENIPUAN</span>
+    <h2 id="gelar">-</h2>
+    <p id="gdesc">-</p>
+    <div style="display:flex;flex-direction:column;gap:2px;align-items:center"><span class="sc" id="hskor">0</span><span style="font-size:13px;color:var(--soft)">skor dari 100</span></div>
+    <div class="grid">
+      <div><b id="nDeal">0</b><small>Lolos</small></div>
+      <div><b id="nGhost">0</b><small>Nyaris</small></div>
+      <div><b id="nKabur">0</b><small>Kena</small></div>
+    </div>
+    <span class="by">Main juga: murdiart-gratis.netlify.app</span>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn or" id="share">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+    Simpan kartu untuk Story
+  </button>
+  <a class="btn ln" id="tantang" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+    Tantang teman lewat WA
+  </a>
+  <button class="btn dk" id="keBonus">Ambil hadiahmu</button>
+  <button class="btn tx" id="ulang">Main lagi</button>
+</section>
+
+<!-- BONUS -->
+<section class="screen" id="bonus" aria-label="Hadiah">
+  <span class="tag">HADIAH UNTUK KAMU</span>
+  <h1 style="font-size:30px">E-book Waspada Penipuan Pakai AI</h1>
+  <p class="lead" style="font-size:15px">Suara keluarga yang ditiru, video call palsu, dan investasi pakai wajah tokoh terkenal. Kenali tandanya, siapkan pertahanannya, dan tahu ke mana harus melapor.</p>
+  <div class="list" id="blist"></div>
+  <p class="small" style="text-align:left">+ langkah darurat kalau telanjur kena</p>
+  <div class="spacer"></div>
+  <a class="btn or" href="https://t.me/+MIaRnkvPvfQ0MTU9" target="_blank" rel="noopener">Gabung Channel Telegram, ambil gratis</a>
+  <p class="small">Link e-book ada di postingan Channel Telegram murdi.art. Gratis, tanpa bayar.</p>
+  <button class="btn tx" id="kembali">Kembali ke hasil</button>
+</section>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+
+<script>
+const RILIS=Date.parse('2027-01-17T09:00:00+07:00');
+if(Date.now()<RILIS&&!new URLSearchParams(location.search).has('pratinjau')){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='teaser'))}
+const URL_GAME='https://murdiart-gratis.netlify.app/game/lolos-dari-penipu/';
+const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+// hasil: deal | ghost | kabur
+const P=[
+{n:'+62 812-3381-0917',t:'WhatsApp · nomor tidak dikenal',m:['Kami harap kehadirannya 🙏','📎 Surat Undangan Pernikahan Digital.apk (6,6 MB)'],c:[
+ {a:'(Buka file, siapa tahu teman lama)',r:'(HP minta izin memasang aplikasi. Kamu tekan "Izinkan".)',n:'Malamnya ada notifikasi transaksi yang bukan kamu.',h:'kabur',s:0,tip:'Undangan asli berupa gambar, PDF, atau link web, bukan file .apk. File .apk adalah aplikasi yang bisa membaca SMS, termasuk kode OTP.'},
+ {a:'Ini siapa ya? (lalu menunggu jawaban sebelum membuka)',r:'Teman SD kamu, masa lupa 😢 Buka aja.',n:'Kamu ragu, tapi belum membuka filenya.',h:'ghost',s:4,tip:'Bertanya itu bagus, tapi penipu pandai mengarang. Apa pun jawabannya, jangan pasang file .apk dari chat.'},
+ {a:'(Hapus file, blokir, dan laporkan nomornya)',r:'(Nomor diblokir. Chat terhapus.)',h:'deal',s:10,tip:'Jangan pernah memasang file .apk dari WhatsApp. Pasang aplikasi hanya dari Play Store atau App Store.'}]},
+{n:'Kurir Paket',t:'WhatsApp · mengaku kurir',m:['Permisi kak, paketnya nyasar. Mohon cek foto paket di bawah ya, biar bisa dikirim ulang.','📎 LIHAT Foto Paket.apk'],c:[
+ {a:'(Buka file "foto paket")',r:'(Yang terbuka bukan foto, tapi layar pasang aplikasi.)',h:'kabur',s:0,tip:'Foto selalu berformat gambar (.jpg/.png). Kalau "foto" minta dipasang, itu aplikasi jahat.'},
+ {a:'(Cek resi di aplikasi resmi toko atau kurir tempat kamu belanja)',r:'(Statusnya: paket sudah diterima kemarin. Tidak ada yang nyasar.)',h:'deal',s:10,tip:'Cek status paket hanya lewat aplikasi resmi toko atau kurir, bukan lewat file atau link dari chat.'},
+ {a:'Foto biasa aja kak, jangan file aneh.',r:'Sistem kami hanya bisa kirim lewat aplikasi kak 🙏',n:'Kamu tidak membukanya. Tapi chat masih dibiarkan.',h:'ghost',s:6,tip:'Curiga itu tepat. Langkah berikutnya: blokir dan laporkan, supaya tidak terus dibujuk.'}]},
+{n:'"Adik kamu"',t:'Telepon · nomor baru',sys:'Panggilan masuk',m:['(Suaranya persis adikmu, panik) Kak, aku kecelakaan! HP-ku rusak, ini pinjam HP orang.','Tolong transfer 5 juta sekarang buat bayar rumah sakit, jangan bilang Ibu dulu ya!'],c:[
+ {a:'(Langsung transfer, suaranya jelas suara adik)',r:'Makasih kak... (telepon terputus)',n:'Adikmu ternyata sedang di kampus dan baik-baik saja.',h:'kabur',s:0,tip:'AI bisa meniru suara dari rekaman pendek di media sosial. Suara yang mirip bukan bukti.'},
+ {a:'(Tutup telepon, lalu telepon balik ke nomor adik yang tersimpan)',r:'Halo kak? Aku lagi kuliah. Kecelakaan apa?',h:'deal',s:10,tip:'Tutup, lalu hubungi lewat nomor yang kamu simpan sendiri. Lebih baik lagi, sepakati "kata sandi keluarga" untuk keadaan darurat.'},
+ {a:'Coba sebut nama kucing kita dulu.',r:'(Diam lama) ...Kak, nggak ada waktu! Cepet transfer!',n:'Kamu curiga dan menutup telepon.',h:'deal',s:8,tip:'Pertanyaan yang hanya diketahui keluarga sering membuat penipu bingung. Tetap telepon balik ke nomor aslinya untuk memastikan.'}]},
+{n:'"Pak Direktur"',t:'Video call · akun baru',sys:'Video call masuk',m:['(Wajah dan suara mirip atasanmu, gambarnya agak patah-patah) Saya butuh bantuanmu, rahasia.','Transfer dana proyek 48 juta ke rekening ini sekarang. Jangan bilang siapa-siapa dulu.'],c:[
+ {a:'Siap Pak, langsung saya proses.',r:'Bagus. Kirim bukti transfernya ke sini.',n:'Atasanmu yang asli sedang cuti dan tidak pernah menelepon.',h:'kabur',s:0,tip:'Video juga bisa dipalsukan AI. Permintaan uang mendadak, rahasia, dan terburu-buru adalah tanda bahaya.'},
+ {a:'(Tidak transfer, lalu konfirmasi lewat nomor kantor atau ke atasan langsung)',r:'Atasan asli: "Saya tidak pernah video call kamu. Untung kamu cek."',h:'deal',s:10,tip:'Selalu konfirmasi lewat jalur lain yang sudah kamu kenal. Perintah transfer resmi tidak lewat akun baru.'},
+ {a:'Pak, boleh kirim lewat email kantor saja?',r:'Tidak sempat! Ini darurat!',n:'Kamu menunda dan bertanya ke rekan kerja.',h:'deal',s:7,tip:'Meminta jalur resmi sudah tepat. Penipu biasanya menolak dan makin mendesak. Itu tanda paling jelas.'}]},
+{n:'CS Bank',t:'Telepon · mengaku dari bank',sys:'Panggilan masuk',m:['Selamat siang, kami dari bank Anda. Ada transaksi mencurigakan, akun Anda akan diblokir.','Untuk membatalkan, sebutkan kode OTP yang barusan masuk ke HP Anda.'],c:[
+ {a:'(Bacakan kode OTP supaya akun aman)',r:'Terima kasih, akun Anda sudah aman.',n:'Lima menit kemudian saldo kamu berkurang.',h:'kabur',s:0,tip:'Kode OTP adalah kunci rekeningmu. Petugas bank tidak pernah meminta OTP, PIN, atau kata sandi.'},
+ {a:'(Tutup telepon, lalu hubungi nomor resmi di balik kartu ATM)',r:'Bank asli: "Tidak ada transaksi mencurigakan di akun Anda."',h:'deal',s:10,tip:'Kalau ragu, tutup dan hubungi bank lewat nomor resmi yang kamu cari sendiri.'},
+ {a:'Kodenya saya kirim lewat chat saja ya.',r:'Boleh, ke nomor ini ya.',n:'Lewat chat atau telepon, OTP yang bocor tetap bisa dipakai.',h:'kabur',s:0,tip:'Membagikan OTP lewat jalur apa pun sama bahayanya. Jangan berikan ke siapa pun.'}]},
+{n:'HRD Kerja Online',t:'WhatsApp · lowongan',m:['Selamat! Anda terpilih kerja dari rumah. Cukup like dan follow, dapat Rp150.000 per hari.','Tugas pertama sudah dibayar. Untuk tugas VIP, deposit dulu Rp500.000 ya.'],c:[
+ {a:'(Deposit, tugas pertama kan sudah dibayar)',r:'Untuk mencairkan, deposit lagi Rp2.000.000 ya.',n:'Uangmu tertahan dan terus diminta menambah.',h:'kabur',s:0,tip:'Bayaran kecil di awal adalah umpan. Kerja asli tidak pernah meminta kamu menyetor uang.'},
+ {a:'(Tolak, blokir, dan laporkan nomornya)',r:'(Nomor diblokir.)',h:'deal',s:10,tip:'Kalau pekerjaan meminta deposit, itu bukan pekerjaan. Laporkan nomornya ke AduanNomor.id.'},
+ {a:'Ambil tugas gratisnya saja, depositnya nanti.',r:'Kak, tanpa deposit, komisi tidak bisa dicairkan ya.',n:'Kamu terus dibujuk setiap hari.',h:'ghost',s:3,tip:'Tetap ikut berarti tetap jadi target. Keluar dari grupnya selagi belum rugi.'}]},
+{n:'Iklan di Media Sosial',t:'Video · tokoh terkenal',m:['(Video seorang tokoh terkenal) "Saya sudah buktikan sendiri. Investasi ini memberi untung 10% setiap hari."','Daftar sekarang, kuota tinggal 50 orang!'],c:[
+ {a:'(Daftar, kan tokohnya terkenal)',r:'Selamat bergabung! Silakan transfer modal awal.',n:'Situsnya hilang dua minggu kemudian.',h:'kabur',s:0,tip:'Wajah dan suara tokoh terkenal bisa dipalsukan AI. Ini modus penipuan AI yang paling banyak dilaporkan ke OJK.'},
+ {a:'(Cek apakah perusahaannya terdaftar dan berizin OJK)',r:'(Tidak ditemukan di daftar resmi.)',h:'deal',s:10,tip:'Untung tetap dan besar setiap hari adalah tanda bahaya. Cek izin di situs atau kontak resmi OJK sebelum menaruh uang.'},
+ {a:'(Abaikan dan lanjut scroll)',r:'(Iklannya terus muncul di beranda.)',h:'deal',s:7,tip:'Tidak tergoda itu sudah tepat. Laporkan iklannya supaya tidak menjebak orang lain.'}]},
+{n:'Toko "Gadget Murah"',t:'Instagram · DM',m:['HP terbaru diskon 80% kak! Stok tinggal 2.','Transfer ke rekening pribadi ya, checkout di aplikasi sedang error. Promo habis 10 menit lagi.'],c:[
+ {a:'(Transfer sekarang sebelum kehabisan)',r:'(Akun tokonya menghilang.)',h:'kabur',s:0,tip:'Diskon tidak masuk akal, buru-buru, dan rekening pribadi adalah tiga tanda penipuan belanja online.'},
+ {a:'(Cek nomor rekeningnya di CekRekening.id dan beli hanya lewat checkout resmi)',r:'(Rekening itu sudah pernah dilaporkan.)',h:'deal',s:10,tip:'Cek rekening tujuan di CekRekening.id sebelum transfer, dan bayar lewat sistem resmi marketplace.'},
+ {a:'Boleh COD saja kak?',r:'Maaf kak, khusus promo ini transfer dulu ya.',n:'Kamu batal membeli.',h:'deal',s:7,tip:'Menolak bayar di luar sistem resmi sudah tepat. Penipu selalu punya alasan untuk menolak cara aman.'}]},
+{n:'Ibu',t:'WhatsApp · kontak tersimpan',m:['Nak, nanti sore jadi ke rumah?','Ibu masak opor kesukaanmu.'],c:[
+ {a:'Jadi Bu, sekitar jam 5 ya.',r:'Iya, hati-hati di jalan.',h:'deal',s:10,tip:'Tidak semua pesan itu penipuan. Pesan biasa tanpa permintaan uang, data, atau buru-buru boleh dibalas seperti biasa.'},
+ {a:'(Blokir, siapa tahu penipu)',r:'(Ibu menelepon adikmu: "Kakakmu kenapa blokir Ibu?")',h:'ghost',s:2,tip:'Waspada boleh, curiga berlebihan jangan. Perhatikan tandanya: minta uang, data, atau buru-buru.'},
+ {a:'Sebutkan kata sandi keluarga dulu, Bu.',r:'Kata sandi apa? Ibu cuma tanya kamu jadi datang atau nggak.',n:'Ibu jadi bingung, tapi akhirnya tertawa.',h:'deal',s:6,tip:'Kata sandi keluarga dipakai saat ada permintaan uang atau keadaan darurat, bukan untuk setiap pesan.'}]},
+{n:'"Rudi Teman Kantor"',t:'WhatsApp · kontak tersimpan',m:['Bro, maaf ganggu. Aku lagi darurat, pinjam 500rb dulu ya, besok aku ganti.','Transfer ke rekening ini ya, atas nama saudaraku: 0123xxxxxx a.n. SUSI W.'],c:[
+ {a:'(Transfer, namanya ada di kontak)',r:'Makasih bro 🙏',n:'Besoknya Rudi bilang akun WhatsApp-nya diambil alih orang lain sejak kemarin.',h:'kabur',s:0,tip:'Akun teman bisa dibajak. Nama di kontak bukan jaminan, apalagi kalau rekeningnya atas nama orang lain.'},
+ {a:'(Telepon Rudi langsung lewat panggilan biasa)',r:'Rudi: "Hah? Bukan aku! Akunku kebajak, tolong kabari yang lain."',h:'deal',s:10,tip:'Kalau teman minta uang lewat chat, telepon langsung dan dengar suaranya. Waspadai rekening atas nama orang lain.'},
+ {a:'Kirim voice note dulu dong, Rud.',r:'(Mengirim voice note mirip suara Rudi)',n:'Kamu hampir percaya, lalu memutuskan menelepon langsung.',h:'ghost',s:5,tip:'Voice note bisa dibuat dengan AI. Telepon langsung ke nomor yang kamu kenal tetap cara paling aman.'}]}
+];
+const GELAR=[
+ {min:85,g:'Kebal Penipuan Level Dewa',d:'File aneh dihapus, telepon panik dicek balik, OTP tetap rahasia. Penipu menyerah duluan.'},
+ {min:65,g:'Waspada Tingkat Tinggi',d:'Kamu jeli melihat tanda bahaya. Sedikit lagi benar-benar kebal.'},
+ {min:45,g:'Masih Bisa Dikelabui',d:'Kadang jeli, kadang terburu-buru. Penipu suka orang yang panik. Pelan-pelan saja.'},
+ {min:25,g:'Incaran Empuk Penipu',d:'Beberapa jebakan berhasil. Tenang, sekarang kamu sudah tahu modusnya.'},
+ {min:0,g:'Dompet Terbuka Lebar',d:'Untung ini cuma game. Main lagi, lalu bagikan ke keluarga supaya mereka tidak kena.'}
+];
+const $=id=>document.getElementById(id);
+let st={i:0,skor:0,deal:0,ghost:0,kabur:0};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fast=new URLSearchParams(location.search).has('cepat');
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function ini(n){const w=n.replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/).filter(Boolean);return w.length?w.map(x=>x[0]).join('').slice(0,2).toUpperCase():'?'}
+function bub(text,cls){const d=document.createElement('div');d.className=cls;d.textContent=text;d.style.whiteSpace='pre-line';$('chat').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
+async function typing(name,ms){const d=bub(name+' sedang mengetik...','typing');await wait(fast?60:ms);d.remove()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+async function buyer(){
+  const p=P[st.i];
+  $('prog').textContent='Situasi '+(st.i+1)+' dari 10';
+  $('skor').textContent=st.skor;
+  $('nama').textContent=p.n;$('tipe').textContent=p.t;$('av').textContent=ini(p.n);
+  $('pbar').style.width=(st.i*10)+'%';
+  $('chat').innerHTML='';$('panel').innerHTML='<span class="lbl">Pesan masuk...</span>';
+  if(p.sys)bub(p.sys,'sys');
+  for(const m of p.m){await typing('Dia',900);bub(m,'b in');await wait(fast?40:250)}
+  if(p.pre){await wait(fast?40:300);bub(p.pre,'b out');if(p.sys2){await wait(fast?40:500);bub(p.sys2,'sys')}}
+  const opts=shuffle(p.c);
+  const pan=$('panel');pan.innerHTML='<span class="lbl">Apa yang kamu lakukan?</span>';
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.className='ch';b.textContent=String.fromCharCode(65+k)+'. '+o.a.replace(/\n/g,' ');b.onclick=()=>pick(o);pan.appendChild(b)});
+}
+async function pick(o){
+  const p=P[st.i];
+  $('panel').innerHTML='<span class="lbl">...</span>';
+  bub(o.a,'b out');
+  await typing('Dia',1100);
+  bub(o.r,o.r.startsWith('(')?'sys':'b in');if(o.n){await wait(fast?40:500);bub(o.n,'sys')}
+  st.skor+=o.s;st[o.h]++;$('skor').textContent=st.skor;
+  const R={deal:o.s>=8?['Lolos!','var(--gr)','var(--grbg)','M5 12l5 5L20 7']:['Lolos, tapi...','var(--yl)','var(--ylbg)','M12 8v5M12 16.5v.5'],ghost:['Nyaris kena','var(--yl)','var(--ylbg)','M12 8v5M12 16.5v.5'],kabur:['Kena tipu!','var(--rd)','var(--rdbg)','M6 6l12 12M18 6L6 18']}[o.h];
+  await wait(fast?40:350);
+  const last=st.i===P.length-1;
+  $('panel').innerHTML='<div class="res"><div class="ic" style="background:'+R[2]+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+R[1]+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+R[3]+'"/></svg></div><div style="display:flex;flex-direction:column;gap:2px"><span class="r1">'+R[0]+'</span><span class="r2" style="color:'+R[1]+'">+'+o.s+' skor</span></div></div><div class="tip"><span>TIPS SINGKAT</span><p></p></div><button class="btn dk" id="next">'+(last?'Lihat hasilku':'Situasi berikutnya')+'</button>';
+  $('panel').querySelector('.tip p').textContent=o.tip;
+  $('next').onclick=()=>{st.i++;if(st.i<P.length)buyer();else hasil()};
+  $('next').focus({preventScroll:true});
+}
+function gelar(){return GELAR.find(g=>st.skor>=g.min)}
+function hasil(){
+  const g=gelar();
+  $('gelar').textContent=g.g;$('gdesc').textContent=g.d;$('hskor').textContent=st.skor;
+  $('nDeal').textContent=st.deal;$('nGhost').textContent=st.ghost;$('nKabur').textContent=st.kabur;
+  $('hsub').textContent=st.kabur>=5?'Rekeningmu babak belur, untung cuma game':'Kamu sudah melewati 10 situasi';
+  const txt='Skor kebal penipuanku: '+st.skor+'/100, "'+g.g+'". Kamu bisa lolos dari 10 jebakan penipu? '+URL_GAME;
+  $('tantang').href='https://wa.me/?text='+encodeURIComponent(txt);
+  show('hasil');
+}
+function wrap(ctx,text,maxW){const w=text.split(' ');const L=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(ctx.measureText(t).width>maxW&&l){L.push(l);l=x}else l=t}if(l)L.push(l);return L}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function kartu(){
+  await document.fonts.ready;
+  const g=gelar(),c=$('cv'),x=c.getContext('2d'),F="'Plus Jakarta Sans',system-ui,sans-serif";
+  x.font='800 84px '+F;const TL=wrap(x,g.g,780);x.font='600 38px '+F;const DL=wrap(x,g.d,760);
+  const top=270,hdr=top+130,tY=hdr+120,dY=tY+TL.length*96+10,sY=dY+DL.length*54+200,stY=sY+110,bot=stY+170+70;
+  x.fillStyle='#F3F4F8';x.fillRect(0,0,1080,1920);x.textAlign='center';
+  x.fillStyle='#17172F';x.font='800 40px '+F;x.fillText('LOLOS DARI PENIPU',540,top-80);
+  rr(x,90,top,900,bot-top,64);x.fill();
+  x.fillStyle='#FFB48A';x.font='800 34px '+F;x.fillText('TINGKAT KEBAL PENIPUAN',540,hdr);
+  x.fillStyle='#fff';x.font='800 84px '+F;TL.forEach((l,k)=>x.fillText(l,540,tY+k*96));
+  x.fillStyle='#C9CBDA';x.font='600 38px '+F;DL.forEach((l,k)=>x.fillText(l,540,dY+k*54));
+  x.fillStyle='#FF7A33';x.font='800 200px '+F;x.fillText(String(st.skor),540,sY);
+  x.fillStyle='#C9CBDA';x.font='600 36px '+F;x.fillText('skor dari 100',540,sY+56);
+  const S=[[st.deal,'Lolos'],[st.ghost,'Nyaris'],[st.kabur,'Kena']];
+  S.forEach((v,k)=>{const bx=150+k*270;x.fillStyle='#26274A';rr(x,bx,stY,240,170,32);x.fill();x.fillStyle='#fff';x.font='800 64px '+F;x.fillText(String(v[0]),bx+120,stY+85);x.fillStyle='#C9CBDA';x.font='600 30px '+F;x.fillText(v[1],bx+120,stY+140)});
+  const fY=Math.max(bot+120,1600);
+  x.fillStyle='#17172F';x.font='800 46px '+F;x.fillText('Kamu bisa lolos?',540,fY);
+  x.font='600 36px '+F;x.fillStyle='#4A4E66';x.fillText('murdiart-gratis.netlify.app',540,fY+70);
+  x.fillStyle='#17172F';x.font='800 36px '+F;x.fillText('@murdi.art',540,fY+140);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('mulai').onclick=()=>{st={i:0,skor:0,deal:0,ghost:0,kabur:0};show('game');buyer()};
+$('ulang').onclick=()=>$('mulai').onclick();
+$('keBonus').onclick=()=>show('bonus');
+$('kembali').onclick=()=>show('hasil');
+$('share').onclick=async()=>{
+  try{
+    const blob=await kartu();const file=new File([blob],'skor-lolos-dari-penipu.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Skor kebal penipuanku. Kamu bisa lolos? '+URL_GAME});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+    toast('Kartu tersimpan. Unggah ke Story dan tag @murdi.art ya!');
+  }catch(e){if(e&&e.name!=='AbortError')toast('Belum bisa menyimpan. Coba screenshot layar ini saja.')}
+};
+$('blist').innerHTML=['Suara keluarga tiruan AI','Video call atasan palsu','Investasi pakai wajah tokoh terkenal','Kata sandi keluarga','Ke mana harus melapor'].map(t=>'<div><span></span>'+LOCK+'</div>').join('');
+[...$('blist').querySelectorAll('span')].forEach((s,k)=>s.textContent=['Suara keluarga tiruan AI','Video call atasan palsu','Investasi pakai wajah tokoh terkenal','Kata sandi keluarga','Ke mana harus melapor'][k]);
+</script>
+</body>
+</html>
