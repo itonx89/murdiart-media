@@ -18,3 +18,8 @@ Data yang sebaiknya selalu ditulis:
 - carport atau garasi
 - ruang lain: ruang tamu, keluarga, makan, dapur, cuci, musala, gudang, taman
 Makin lengkap datanya, makin pas denah dan hologramnya. Kalau ada yang kurang, AI akan menanyakannya dulu.
+
+MODE CERITA (video bercerita, bukan sekadar animasi)
+/animasi-indonesia mode cerita. Tokoh: Raka, istrinya, dan Naya yang mau masuk SD. Masalah: kontrakan 2 jam dari kantor Raka. Rumah: Perumahan Melati, lahan 10x12 m, LB 90 m2, 1 lantai, 3 kamar tidur (1 kamar utama, 1 kamar Naya), 2 kamar mandi, carport 1 mobil, ruang tamu, ruang keluarga, dapur, taman belakang. Dekat stasiun dan SD. Akhir: Raka bisa sarapan di rumah.
+
+/animasi-indonesia mode cerita untuk kos dekat kampus. Tokoh: Dina, mahasiswi baru dari Medan. Masalah: tiap hari 1 jam naik angkot. Kos: 12 kamar, kamar mandi dalam, dapur bersama. Tampilkan rute dari kampus dan tempat sekitar. Akhir: Dina sempat sarapan sebelum kuliah.
