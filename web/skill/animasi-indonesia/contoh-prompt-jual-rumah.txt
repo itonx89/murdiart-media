@@ -1,0 +1,20 @@
+CONTOH KALIMAT UNTUK SKILL ANIMASI INDONESIA
+Salin, ganti angkanya sesuai rumahmu, lalu kirim di chat yang skill-nya sudah terpasang.
+
+1) Hologram dan denah dari data rumah
+/animasi-indonesia buat hologram dan denah rumah. Lahan 10x12 m, LB 90 m2, 1 lantai, 3 kamar tidur (1 kamar utama), 2 kamar mandi (1 di kamar utama), carport 1 mobil, ruang tamu, ruang keluarga, ruang makan, dapur, tempat cuci, taman belakang.
+
+2) Dari foto rumah (lampirkan fotonya)
+/animasi-indonesia buat hologram dan denah dari foto rumah ini. Lahan 10x12 m, LB 90 m2, 1 lantai, 3 kamar tidur, 2 kamar mandi, carport 1 mobil, taman belakang.
+
+3) Rute dan tempat penting di sekitar
+/animasi-indonesia buat rute peta asli dari Stasiun X ke Perumahan Y, naik mobil sekitar 15 menit. Tampilkan rumah sakit, sekolah, dan stasiun terdekat.
+(Koordinat tempat bisa disalin dari Google Maps: tekan lama titiknya.)
+
+Data yang sebaiknya selalu ditulis:
+- ukuran lahan dan luas bangunan
+- jumlah lantai
+- jumlah kamar tidur dan kamar mandi
+- carport atau garasi
+- ruang lain: ruang tamu, keluarga, makan, dapur, cuci, musala, gudang, taman
+Makin lengkap datanya, makin pas denah dan hologramnya. Kalau ada yang kurang, AI akan menanyakannya dulu.
