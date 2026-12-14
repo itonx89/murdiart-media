@@ -1,0 +1,28 @@
+CONTOH KALIMAT UNTUK SKILL ANIMASI INDONESIA
+Ganti nama usaha, angka, dan tempat dengan milikmu sendiri.
+
+1. PETA BUSUR
+/animasi-indonesia peta pengiriman, Keripik Bu Sari terkirim ke 27 kota dari Bandung
+
+2. PESANAN MASUK
+/animasi-indonesia pesanan masuk di HP untuk Katering Dapur Ibu, jam 6 pagi, campur chat pelanggan dan transfer
+
+3. BONGKAR PRODUK
+/animasi-indonesia bongkar isi paket hampers lebaran: kardus, kertas tisu, kue kering 3 toples, kartu ucapan
+
+4. RUTE
+Kota ilustrasi:
+/animasi-indonesia rute antar dari Dapur Bu Sari ke Rumah Pak Joko, motor, 2,1 km, 9 menit
+Peta asli dengan tempat sekitar:
+/animasi-indonesia rute peta asli dari Stasiun Bogor ke Warung Bu Sari, motor 10 menit. Tampilkan pasar dan taman terdekat.
+
+5. HOLOGRAM
+Bangunan 3D:
+/animasi-indonesia hologram gudang stok Toko Sembako Pak Ali, gerbang, atap, dok muat, sorot "stok minyak menipis"
+Denah tampak atas:
+/animasi-indonesia denah toko lahan 7x10 m: toko dan kasir di depan, ruang kemas di tengah, dapur dan gudang di belakang, parkir motor. Sorot ruang kemas.
+
+MODE CERITA (video bercerita 45-60 detik)
+/animasi-indonesia mode cerita untuk usaha keripik Bu Sari. Dulu laku 3 bungkus sehari di depan rumah. Anaknya menyarankan jual online. Tunjukkan pesanan masuk, dapur tempat kemas, isi paket, dan peta kiriman ke 27 kota. Akhir: tetangga ikut bantu bungkus.
+
+/animasi-indonesia mode cerita untuk Katering Dapur Ibu. Dulu antar sendiri pakai motor tiap siang. Sekarang pesanan kantor masuk tiap pagi. Tunjukkan pesanan masuk, rute antar, dan chat terima kasih pelanggan.
