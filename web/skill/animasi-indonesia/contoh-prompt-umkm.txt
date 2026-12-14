@@ -26,3 +26,6 @@ MODE CERITA (video bercerita 45-60 detik)
 /animasi-indonesia mode cerita untuk usaha keripik Bu Sari. Dulu laku 3 bungkus sehari di depan rumah. Anaknya menyarankan jual online. Tunjukkan pesanan masuk, dapur tempat kemas, isi paket, dan peta kiriman ke 27 kota. Akhir: tetangga ikut bantu bungkus.
 
 /animasi-indonesia mode cerita untuk Katering Dapur Ibu. Dulu antar sendiri pakai motor tiap siang. Sekarang pesanan kantor masuk tiap pagi. Tunjukkan pesanan masuk, rute antar, dan chat terima kasih pelanggan.
+
+SETELAH ANIMASINYA JADI (UNDUH VIDEO)
+Buka file .html di Chrome, ketuk tombol Unduh video di pojok kanan bawah. Videonya tersimpan tanpa perlu perekam layar. Sambung di aplikasi edit video dan tambahkan musik.
