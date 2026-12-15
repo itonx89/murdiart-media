@@ -1,0 +1,153 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panduan GitHub untuk UMKM · murdi.art</title><meta name="description" content="Panduan gratis dari murdi.art. Kenali GitHub dan repo, lalu pasang dan pakai 3 alat gratis pilihan untuk UMKM. Langkah demi langkah, tanpa ngoding."><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><style>[hidden]{display:none!important}:root{--bg:#f1e9d8;--card:#fbf6ea;--ink:#141210;--red:#c3161c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px}h1{font:900 34px/1.05 Impact,"Arial Narrow",sans-serif;margin:8px 0 10px}h1 b{background:var(--red);color:#fff;padding:0 8px}
+h2{margin:28px 0 8px;font-size:20px;border-bottom:3px solid var(--ink)}
+.card{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px;margin:14px 0}
+label{display:block;font-size:13px;font-weight:700;margin-top:8px}input[type=text]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.out{white-space:pre-wrap;border-top:1px dashed var(--ink);margin-top:8px;padding-top:10px;font-size:15px}mark{background:none;color:var(--red);font-weight:700}
+button{width:100%;margin-top:10px;padding:13px;font:800 16px system-ui;background:var(--red);color:#fff;border:0;cursor:pointer}
+.chk{display:flex;gap:10px;padding:10px 0 0;margin-top:10px;border-top:1px dashed var(--ink);font-weight:700;font-size:15px}.chk input{width:22px;height:22px;flex:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:10px 12px;font-weight:700;font-size:14px}.bar a{color:#fff;background:var(--red);padding:6px 10px;text-decoration:none;font-size:13px;white-space:nowrap}
+.hint{font-size:13px;color:#555;margin:0 0 4px}.meter{height:8px;background:#e2d8c4;margin-top:14px}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}#meterTxt{font-size:12.5px;color:#555}
+.th{display:flex;align-items:baseline;gap:10px}.no{font:900 30px Impact,"Arial Narrow",sans-serif;color:var(--red)}.th strong{font-size:20px}.sub{font-size:13px;color:#555;margin:-2px 0 8px}
+.ins{background:var(--ink);color:#f1e9d8;padding:10px 12px;font-size:14.5px;margin:0 0 6px}.pl{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{width:auto;margin:0;padding:6px 10px;font:600 13px system-ui;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.open{display:block;text-align:center;margin-top:8px;padding:11px;border:2px solid var(--ink);color:var(--ink);font-weight:800;text-decoration:none;background:#fff}
+.awas{font-size:13px;color:#555;margin:10px 0 0}.resep ol{margin:0 0 10px;padding-left:20px}.resep li{margin-bottom:6px}
+.bonus{display:block;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px;text-decoration:none;color:var(--ink)}.bonus b{display:block;font-size:17px}.bonus span{font-size:13px;color:#555}
+video{display:block;width:100%;max-width:360px;margin:8px auto;border:2px solid var(--ink);background:#000}
+.st{margin:6px 0 0;padding-left:20px}.st li{margin-bottom:6px}.ins2 ul{margin:0;padding-left:18px}.ins2 li{margin-bottom:8px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:10px 12px;margin-top:10px}.cmd code{flex:1;font:700 16px ui-monospace,Menlo,monospace;color:#ffb36b}
+.mini{width:auto;margin:0;padding:7px 12px;font-size:13px}.ok{font-size:13.5px;margin:10px 0 0;color:#2d5a2d;font-weight:600}
+.rp{border-top:1px dashed var(--ink);padding:10px 0}.rp b{display:block}.rp span{font-size:14px;color:#444}
+.bonus{margin-bottom:12px}
+.gl{border-top:1px dashed var(--ink);padding:9px 0}.gl:first-child{border:0;padding-top:0}.gl b{display:block}.gl span{font-size:14.5px;color:#333}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dua .card{margin:0}.dua h3{margin:0 0 6px;font-size:15px}.dua ul{margin:0;padding-left:18px;font-size:14px}.dua li{margin-bottom:5px}
+.tidak li{text-decoration:line-through;color:#666}
+.q{margin-top:12px;border-top:1px dashed var(--ink);padding-top:10px}.q p{margin:0 0 6px;font-weight:700}.q .chip{display:block;width:100%;text-align:left;margin:6px 0;font-size:14px}
+.q .benar{background:#dff0d8;border-color:#2d5a2d}.q .salah{background:#f8d7d7}.fb{font-size:14px;margin:6px 0 0}
+select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.lk{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--ink);padding:8px 10px;margin-top:10px;font-size:13px;word-break:break-all}.lk span{flex:1}
+@media(max-width:480px){.dua{grid-template-columns:1fr}}
+.qn{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.06em}
+.qq{font-size:19px;font-weight:800;margin:4px 0 10px;line-height:1.35}
+.op{display:block;width:100%;text-align:left;margin:8px 0 0;padding:12px 14px;font:600 15.5px system-ui;background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.op.benar{background:#dff0d8;border-color:#2d5a2d}.op.salah{background:#f8d7d7;border-color:var(--red)}.op:disabled{cursor:default;opacity:1}
+.ex{background:var(--ink);color:#f1e9d8;padding:10px 12px;font-size:14.5px;margin-top:12px}.ex b{color:#ffb36b}
+.skor{font:900 64px/1 Impact,"Arial Narrow",sans-serif;color:var(--red);text-align:center;margin:6px 0}
+.lencana{text-align:center;font-weight:800;font-size:18px}
+.dl{display:block;text-align:center;margin-top:10px;padding:13px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none}
+.pt{height:8px;background:#e2d8c4;margin:10px 0 0}.pt i{display:block;height:100%;background:var(--red);transition:width .2s}
+
+.rp2{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin:18px 0;overflow:hidden}
+.rp2 .hd{padding:14px;color:#fff}.rp2 .hd .n{font:900 44px/1 Impact,"Arial Narrow",sans-serif;opacity:.9}.rp2 .hd b{display:block;font-size:22px;margin-top:2px}.rp2 .hd span{font-size:14px;opacity:.9}
+.rp2 .url{display:inline-block;margin-top:8px;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:20px;font:600 12.5px ui-monospace,Menlo,monospace;color:#fff}
+.rp2 .bd{padding:14px}.rp2 h3{margin:14px 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--red)}.rp2 h3:first-child{margin-top:0}
+.rp2 p{margin:0 0 6px}.rp2 ol{margin:4px 0 0;padding-left:20px}.rp2 li{margin-bottom:7px}
+.tip{background:#fff3d6;border-left:4px solid #d99a12;padding:8px 10px;font-size:14px;margin-top:10px}
+.awas2{background:#fde3e1;border-left:4px solid var(--red);padding:8px 10px;font-size:14px;margin-top:10px}
+.say{background:#fff;border:1.5px dashed var(--ink);padding:10px;font-size:15px;margin-top:6px}
+.gl2 b{display:inline-block;min-width:92px}.gl2 div{padding:7px 0;border-top:1px dashed var(--ink);font-size:15px}.gl2 div:first-child{border:0}
+.pilih{display:grid;grid-template-columns:1fr;gap:8px}.pilih a{display:flex;justify-content:space-between;gap:10px;background:#fff;border:2px solid var(--ink);padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:700}.pilih a span{font-weight:400;color:#555;font-size:14px}
+.dl{display:block;text-align:center;margin-top:10px;padding:13px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none}
+</style></head><body><main>
+<a href="/" style="display:block;margin:0 0 18px"><img src="/logo-murdiart.png" alt="murdi.art" style="display:block;width:100%;max-width:300px;height:auto"></a>
+<div id="isi">
+<h1>PANDUAN GITHUB <b>UNTUK UMKM</b></h1>
+<p>Sering ketemu link GitHub tapi bingung harus diapakan? Panduan ini menjelaskan dari nol. Apa itu GitHub, cara membaca repo, lalu tiga alat gratis pilihan yang dibahas satu per satu sampai tombol yang harus diketuk. Tanpa ngoding.</p>
+<div class="bar"><span id="prog">0 dari 3 alat sudah dicoba</span><a href="Panduan-GitHub-untuk-UMKM.pdf" download>Unduh PDF</a></div>
+
+<h2>1. GitHub itu apa</h2>
+<div class="card gl2">
+<div><b>GitHub</b> Gudang alat gratis raksasa. Orang dari seluruh dunia menyimpan dan membagikan alat buatannya di sini.</div>
+<div><b>Repo</b> Satu kotak di rak gudang. Satu repo biasanya berisi satu alat.</div>
+<div><b>README</b> Brosurnya. Tampil di bawah daftar file dan menjelaskan kegunaan serta cara pakai.</div>
+<div><b>Bintang</b> Mirip tombol suka. Makin banyak, makin banyak yang memakai.</div>
+<div><b>Lisensi</b> Izin pakai. MIT, Apache 2.0, dan AGPL termasuk boleh dipakai gratis.</div>
+<div><b>Releases</b> Rak versi siap pakai. Kalau alatnya berupa aplikasi, file pasangnya ada di sini.</div>
+<div><b>Skill</b> Resep kerja untuk AI seperti Claude. Dipasang sekali, Claude jadi bisa tugas baru.</div>
+</div>
+
+<h2>2. Cara membaca repo dalam satu menit</h2>
+<div class="card"><ol class="st">
+<li>Baca kalimat di bagian <b>About</b> (kolom kanan, atau di bawah nama repo kalau di HP). Ini kegunaannya dalam satu kalimat.</li>
+<li>Gulir ke <b>README</b>. Cari kegunaan, kebutuhan, dan cara pasang.</li>
+<li>Lihat jumlah <b>bintang</b> dan kapan terakhir diperbarui.</li>
+<li>Cari tulisan <b>License</b> untuk memastikan boleh dipakai.</li>
+<li>Lihat cara pasangnya. Kalau berupa file aplikasi di Releases atau skill untuk Claude, kamu bisa. Kalau pakai perintah di terminal, lewati dulu.</li>
+</ol></div>
+
+<h2>3. Tiga repo pilihan</h2>
+<div id="repo"></div>
+
+<h2>4. Mulai dari mana</h2>
+<p>Jangan pasang semua sekaligus. Pilih satu yang paling dekat dengan kebutuhanmu sekarang.</p>
+<div class="pilih">
+<a href="#r1">Foto produk kecil atau pecah <span>Upscayl</span></a>
+<a href="#r2">Dokumen, Excel, slide, poster <span>Anthropic Skills</span></a>
+<a href="#r3">Mencari alat lain <span>Awesome Claude Skills</span></a>
+</div>
+
+<h2>5. Aturan aman</h2>
+<div class="card"><ol class="st">
+<li>Baca README dulu, pasang kemudian.</li>
+<li>Jangan pernah memberi kata sandi, token, atau kode OTP ke repo mana pun.</li>
+<li>Unduh aplikasi hanya dari bagian Releases repo resminya, bukan dari situs lain.</li>
+<li>Cek lisensi sebelum hasilnya dipakai untuk jualan.</li>
+<li>Periksa lagi hasil dari AI. Harga dan klaim tetap tanggung jawabmu.</li>
+</ol></div>
+
+<h2>Manual PDF</h2>
+<div class="card"><b>Panduan GitHub untuk UMKM</b><p class="hint" style="margin:4px 0 0">Versi PDF untuk disimpan atau dicetak. Kamus istilah, peta halaman repo, tiga repo pilihan langkah demi langkah, aturan aman, dan lembar latihan.</p>
+<a class="dl" href="Panduan-GitHub-untuk-UMKM.pdf" download>⬇ Unduh manual PDF</a></div>
+<h2>Lanjut praktik</h2>
+<a class="bonus" href="/latihan/video-repo/"><b>Latihan Pakai Repo GitHub</b><span>Cari repo, pasang skill ke Claude, lalu bikin video jualan 15 detik</span></a>
+<p class="hint">Nama aplikasi dan repo disebut sebagai contoh, bukan sponsor. Langkah di halaman ini dicek Desember 2026. Tampilan GitHub, Claude, dan aplikasi bisa berubah, jadi cari tulisan yang mirip.</p>
+</div>
+<div id="tunggu" hidden><h1>SEGERA <b>HADIR</b></h1><p>Panduan ini dibagikan untuk anggota Channel Telegram murdi.art mulai Minggu, 21 Maret 2027 pukul 09.00 WIB.</p><a class="bonus" href="https://t.me/+MIaRnkvPvfQ0MTU9"><b>Gabung Channel Telegram</b><span>Biar tidak ketinggalan</span></a></div>
+<section class="fpx" style="padding:0 16px 24px"><style>.fpx{box-sizing:border-box;max-width:520px;margin:40px auto 0;padding:0 0 8px;font-family:system-ui,-apple-system,sans-serif;color:#1b1f2a;text-align:left}.fpx h2{border:0!important;padding:0!important;background:none!important;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#c4161c;margin:0 0 12px;font-weight:700}.fpx a{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #1b1f2a;border-radius:14px;padding:13px 16px;margin:0 0 12px;text-decoration:none;color:#1b1f2a;box-shadow:3px 3px 0 #1b1f2a}.fpx a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1f2a}.fpx svg{width:28px;height:28px;flex:none}.fpx span{display:flex;flex-direction:column;font-size:16px}.fpx small{color:#555;font-size:13px;margin-top:2px}.fpx p{margin:22px 0 0;font-size:12px;color:#777;text-align:center;line-height:1.6}</style>
+<h2>Ambil yang lain juga</h2>
+<a href="https://t.me/+MIaRnkvPvfQ0MTU9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path fill="#fff" d="M17.6 7.2c.2 0 .4.1.5.3.1.2.1.4.1.6-.2 1.9-1 6.5-1.4 8.6-.2.9-.5 1.2-.8 1.2-.7.1-1.2-.5-1.9-.9l-2.7-1.8c-1.2-.8-.4-1.2.3-1.9.2-.2 3.2-3 3.3-3.2v-.2c-.1-.1-.2 0-.2 0-.1 0-1.8 1.1-5.1 3.3-.5.3-.9.5-1.3.5-.4 0-1.3-.2-1.9-.4-.8-.2-1.3-.4-1.3-.8 0-.2.3-.4.9-.7 3.5-1.5 5.8-2.5 7-3 3.3-1.4 4-1.6 4.5-1.6z"/></svg><span><b>Gabung Channel Telegram</b><small>Free Product baru dan tips digital tiap minggu</small></span></a>
+<a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#c4161c" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S12 8 12 8zm0 0c2-4 6-4 6-1.5S12 8 12 8z"/></svg><span><b>Lihat semua Free Product</b><small>Game, e-book, skill AI, tools, spreadsheet</small></span></a>
+<a href="https://murdiart.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1f2a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span><b>Kunjungi murdiart.com</b><small>Produk digital untuk kebutuhan digitalmu</small></span></a>
+<p>© 2026 PT Murdiart Digital Indonesia</p></section>
+</main>
+<script>
+const R=[
+{id:'r1',n:'01',warna:'#c3161c',nama:'Upscayl',tag:'Foto produk kecil jadi besar dan tajam',url:'github.com/upscayl/upscayl',
+ guna:'Aplikasi gratis yang memperbesar foto beresolusi rendah dan mempertajam detailnya dengan AI. Cocok untuk foto produk yang kekecilan atau pecah saat diperbesar untuk katalog, banner, atau marketplace.',
+ butuh:['Laptop atau komputer Windows 10 ke atas, atau Mac dengan macOS 12 ke atas.','Kartu grafis yang mendukung Vulkan. Banyak laptop lama atau yang hanya punya grafis bawaan belum bisa, tapi boleh dicoba.','Tidak bisa dipasang di HP.'],
+ pasang:['Buka github.com/upscayl/upscayl di browser laptop.','Di kolom kanan, klik tulisan <b>Releases</b>, lalu klik versi paling atas (Latest).','Gulir ke bagian <b>Assets</b>. Pilih file berakhiran <b>.exe</b> untuk Windows, atau <b>.dmg</b> untuk Mac.','<b>Windows.</b> Klik dua kali file yang terunduh. Kalau muncul peringatan biru, klik <b>More info</b> lalu <b>Run anyway</b>, lalu ikuti langkah pemasangan.','<b>Mac.</b> Buka file .dmg, seret Upscayl ke folder Applications. Pertama kali dibuka, klik kanan Upscayl, pilih <b>Open</b>, lalu <b>Open</b> lagi.'],
+ pakai:['Buka Upscayl.','Pilih foto produkmu (tombol pilih gambar, atau seret fotonya ke jendela aplikasi).','Pilih jenis pemrosesan. Untuk foto produk biasa, pilihan bawaan sudah cukup.','Pilih folder tempat menyimpan hasil.','Klik tombol <b>Upscayl</b> dan tunggu sampai selesai.'],
+ awas:'Upscayl memperbesar foto yang kecil, bukan memperbaiki foto yang goyang atau tidak fokus. Lisensinya AGPL-3.0, gratis dipakai.'},
+{id:'r2',n:'02',warna:'#1f5fbf',nama:'Anthropic Skills',tag:'Skill resmi dari pembuat Claude',url:'github.com/anthropics/skills',
+ guna:'Kumpulan skill resmi dari Anthropic, pembuat Claude. Skill itu resep kerja untuk AI. Isinya antara lain skill membuat dokumen Word, Excel, PowerPoint, dan PDF, serta contoh skill lain seperti desain poster dan GIF animasi.',
+ butuh:['Akun Claude. Paket gratis sudah bisa memakai skill.','Fitur Code execution and file creation menyala.','Bisa dari HP atau laptop.'],
+ pasang:['Kamu tidak perlu mengunduh apa pun. Contoh skill dari repo ini sudah tersedia di Claude.','Buka claude.ai, ketuk foto profil, pilih <b>Settings</b>, buka <b>Capabilities</b>, nyalakan <b>Code execution and file creation</b>.','Buka menu <b>Customize</b>, lalu pilih <b>Skills</b>.','Nyalakan skill contoh yang kamu mau. Skill untuk Word, Excel, PowerPoint, dan PDF bekerja otomatis saat dibutuhkan.'],
+ pakai:['Buka chat baru di Claude.','Tulis permintaan dengan bahasa biasa. Claude memakai skill yang cocok dengan sendirinya.'],
+ contoh:['Buatkan daftar harga produkku dalam Excel. Kolomnya nama produk, ukuran, harga, dan stok.','Buatkan presentasi 5 slide untuk menawarkan kerja sama ke reseller.','Buatkan poster promo diskon akhir bulan untuk toko kue, ukuran persegi.'],
+ awas:'Sebagian besar skill di repo ini berlisensi Apache 2.0. Periksa lagi isi dokumen yang dibuat AI sebelum dikirim ke pelanggan.'},
+{id:'r3',n:'03',warna:'#1f8a5b',nama:'Awesome Claude Skills',tag:'Katalog lebih dari seribu skill',url:'github.com/ComposioHQ/awesome-claude-skills',
+ guna:'Bukan alat, tapi katalog. Isinya lebih dari seribu skill dan plugin buatan orang dari seluruh dunia, dikelompokkan per kebutuhan. Tempat mencari alat sebelum memasang.',
+ butuh:['Browser di HP atau laptop untuk membaca katalognya.','Untuk memasang skill di dalamnya, sebagian besar butuh Claude Code (paket berbayar).'],
+ pasang:['Buka github.com/ComposioHQ/awesome-claude-skills.','Gulir ke README. Daftar skill dikelompokkan per kategori.','Cari kata kunci kebutuhanmu. Di laptop tekan Ctrl+F, di HP pakai menu <b>Cari di halaman</b>. Coba kata invoice, excel, image, atau marketing.','Klik nama skill yang menarik, lalu baca README skill itu.'],
+ pakai:['Kalau README skill-nya menyediakan file ZIP, kamu bisa mengunggahnya di Claude lewat Customize, Skills, tombol +, Create skill, Upload a skill.','Kalau cara pasangnya memakai perintah terminal seperti npx atau git clone, itu untuk Claude Code. Lewati dulu, atau simpan sebagai ide.'],
+ awas:'Katalog ini berisi skill buatan banyak orang. Baca README dan lisensinya satu per satu, dan jangan memasang skill yang meminta kata sandi atau token.'}];
+let S={};try{S=JSON.parse(localStorage.getItem('pgh'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('pgh',JSON.stringify(S))}catch(e){}};
+const box=document.getElementById('repo');
+function prog(){document.getElementById('prog').textContent=R.filter(r=>S[r.id]).length+' dari 3 alat sudah dicoba'}
+const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+R.forEach(r=>{const d=document.createElement('div');d.className='rp2';d.id=r.id;
+d.innerHTML='<div class="hd" style="background:'+r.warna+'"><div class="n">'+r.n+'</div><b>'+r.nama+'</b><span>'+r.tag+'</span><br><span class="url">'+r.url+'</span></div><div class="bd">'+
+'<h3>Gunanya</h3><p>'+r.guna+'</p><h3>Yang dibutuhkan</h3><ul style="margin:0;padding-left:18px">'+li(r.butuh)+'</ul>'+
+'<h3>'+(r.id==='r3'?'Cara mencari':'Cara pasang')+'</h3><ol>'+li(r.pasang)+'</ol><h3>'+(r.id==='r3'?'Cara memakai skill dari katalog':'Cara pakai')+'</h3><ol>'+li(r.pakai)+'</ol>'+
+(r.contoh?'<h3>Contoh kalimat</h3>'+r.contoh.map(c=>'<div class="say">'+c+'</div>').join(''):'')+
+'<div class="'+(r.id==='r1'?'tip':'awas2')+'">'+r.awas+'</div>'+
+'<a class="open" href="https://'+r.url+'" target="_blank" rel="noopener">Buka repo '+r.nama+' ↗</a>'+
+'<label class="chk"><input type="checkbox"'+(S[r.id]?' checked':'')+'><span>Sudah kucoba</span></label></div>';
+d.querySelector('input').onchange=e=>{S[r.id]=e.target.checked;save();prog()};box.append(d)});
+prog();
+if(Date.now()<Date.parse('2027-03-21T09:00:00+07:00')&&!/pratinjau/.test(location.search)){document.getElementById('isi').hidden=true;document.getElementById('tunggu').hidden=false}
+</script>
+</body></html>
