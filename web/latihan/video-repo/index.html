@@ -32,7 +32,7 @@ select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);backgr
 <a href="/" style="display:block;margin:0 0 18px"><img src="/logo-murdiart.png" alt="murdi.art" style="display:block;width:100%;max-width:300px;height:auto"></a>
 <div id="isi">
 <h1>LATIHAN PAKAI <b>REPO GITHUB</b></h1>
-<p>Banyak alat AI bagus dibagikan gratis lewat GitHub, tapi kebanyakan orang mundur karena mengira harus bisa ngoding. Padahal untuk memakainya cukup tiga langkah. <b>Baca, pasang, pakai.</b> Di latihan ini kamu mencobanya sendiri sampai jadi video jualan untuk usahamu.</p>
+<p>Banyak alat AI bagus dibagikan gratis lewat GitHub, tapi kebanyakan orang mundur karena mengira harus bisa ngoding. Padahal untuk memakainya cukup tiga langkah. <b>Baca, pasang, pakai.</b> Memasangnya pun cuma copas link. Di latihan ini kamu mencobanya sendiri sampai jadi video jualan untuk usahamu.</p>
 <div class="bar"><span id="prog">0 dari 5 latihan selesai</span><a href="https://github.com/itonx89/latihan-video-jualan" target="_blank" rel="noopener">Buka repo contoh ↗</a></div>
 
 <h2>Hasil akhirnya seperti ini</h2>
@@ -46,7 +46,7 @@ select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);backgr
 <div class="gl"><b>README</b><span>Brosurnya. Tampil otomatis di bawah daftar file saat repo dibuka. Isinya kegunaan alat dan cara memakainya.</span></div>
 <div class="gl"><b>Bintang (Star)</b><span>Mirip jumlah suka. Makin banyak bintang, makin banyak orang yang memakai dan memercayainya.</span></div>
 <div class="gl"><b>Lisensi</b><span>Surat izin pakai. MIT atau Apache 2.0 artinya boleh dipakai gratis, termasuk untuk usaha.</span></div>
-<div class="gl"><b>Skill</b><span>Jenis isi repo yang paling ramah untuk orang awam. Berupa file ZIP berisi petunjuk untuk AI. Begitu dipasang ke Claude, Claude langsung bisa mengerjakan tugas baru.</span></div>
+<div class="gl"><b>Skill</b><span>Jenis isi repo yang paling ramah untuk orang awam. Isinya petunjuk untuk AI. Cukup tempel link repo-nya di Claude, Claude langsung bisa mengerjakan tugas baru.</span></div>
 </div>
 
 <h2>Sebagai orang awam, kamu butuh apa saja?</h2>
@@ -54,13 +54,13 @@ select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);backgr
 <div class="card"><h3>Yang perlu disiapkan</h3><ul id="siap"></ul></div>
 <div class="card tidak"><h3>Yang tidak perlu</h3><ul><li>Akun GitHub</li><li>Bisa ngoding</li><li>Membuka terminal</li><li>Laptop kencang</li><li>Bayar langganan</li></ul></div>
 </div>
-<p class="hint" style="margin-top:10px">Cara menyalakan fitur Claude di atas. Buka claude.ai, ketuk foto profil di pojok kiri bawah, pilih <b>Settings</b>, buka <b>Capabilities</b>, lalu nyalakan <b>Code execution and file creation</b>.</p>
+<p class="hint" style="margin-top:10px">Cara menyalakan dua fitur Claude di atas. Buka claude.ai, ketuk foto profil di pojok kiri bawah, pilih <b>Settings</b>, buka <b>Capabilities</b>, lalu nyalakan <b>Code execution and file creation</b>. Untuk Web search, di kolom chat ketuk ikon pengaturan alat (di sebelah tombol +), lalu nyalakan <b>Web search</b>.</p>
 
 <h2>Lima latihan</h2>
 <div id="misi"></div>
 
 <h2>Bonus untuk pengguna Claude Code</h2>
-<div class="card"><p style="margin:0">Kalau kamu sudah berlangganan Claude dan memakai Claude Code, memasang repo bisa lebih singkat. Salin link repo, tempel di Claude Code, lalu ketik <b>pasang skill dari repo ini</b>. Claude Code mengunduh dan memasangnya sendiri. Untuk akun gratis, pakai cara di Latihan 2.</p>
+<div class="card"><p style="margin:0">Kalau kamu berlangganan Claude dan memakai Claude Code, cara copas link-nya sama. Tempel link repo, lalu ketik <b>pasang skill dari repo ini</b>. Bedanya, Claude Code langsung menyimpannya sebagai skill tetap. Untuk akun gratis, cara copas link di Latihan 2 juga sudah cukup.</p>
 <div class="lk"><span>https://github.com/itonx89/latihan-video-jualan</span><button class="mini" type="button" data-salin="https://github.com/itonx89/latihan-video-jualan">Salin</button></div></div>
 
 <h2>Bahan lain</h2>
@@ -78,7 +78,7 @@ select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);backgr
 <p>© 2026 PT Murdiart Digital Indonesia</p></section>
 <script>
 const REPO='https://github.com/itonx89/latihan-video-jualan',ZIP='https://github.com/itonx89/latihan-video-jualan/raw/main/video-jualan.zip';
-const SIAP=['Akun Claude, paket gratis sudah cukup','Fitur Code execution and file creation menyala','Laptop atau komputer untuk memasang. Memakainya bisa dari HP','Browser Chrome'];
+const SIAP=['Akun Claude, paket gratis sudah cukup','Fitur Web search menyala, supaya Claude bisa membuka link','Fitur Code execution and file creation menyala','HP atau laptop dengan browser Chrome'];
 const M=[
 {j:'Baca repo',t:'Sebelum memasang apa pun, pastikan repo ini memang berguna untukmu. Buka repo contoh, lalu cek lima hal ini.',
  s:['Nama dan deskripsi singkat di bagian atas. Sudah sesuai yang kamu cari?','README di bawah daftar file. Cari bagian "Ini repo untuk apa?"','Contoh hasil. Repo yang baik menunjukkan hasilnya, di sini ada gambar dan video contoh.','Bagian "Yang kamu butuhkan". Cocok dengan alat yang kamu punya?','Lisensi di bagian paling bawah README. Di sini MIT, artinya boleh untuk usaha.'],
@@ -86,18 +86,18 @@ const M=[
  q:{p:'Setelah membaca README-nya, repo ini bisa untuk apa?',o:['Membuat video jualan 15 detik dari satu kalimat','Mengedit video yang sudah kamu rekam','Mengunggah video otomatis ke Instagram'],b:0,
    y:'Betul. Kamu baru saja membaca repo seperti developer. Kegunaannya ada di README, bukan di kode.',n:'Belum tepat. Baca lagi bagian "Ini repo untuk apa?" di README.'},
  ok:'Kamu tahu kegunaan repo, kebutuhannya, dan izin pakainya, tanpa membuka satu baris kode pun.'},
-{j:'Pasang ke Claude',t:'Memasang skill cukup sekali. Setelah itu skill selalu siap dipakai di chat mana pun.',
- s:['Di halaman repo, ketuk file video-jualan.zip, lalu ketuk ikon unduh (panah ke bawah) di kanan atas. Atau salin link unduhan di bawah dan tempel di Chrome.','Biarkan tetap berupa file ZIP. Jangan dibuka atau diekstrak.','Buka claude.ai, masuk ke Customize, lalu pilih Skills.','Ketuk tombol +, pilih Create skill, lalu Upload a skill.','Pilih file video-jualan.zip. Tunggu sampai skill video-jualan muncul dan menyala.'],
- salin:ZIP,unduh:'video-jualan.zip',
- ok:'Skill video-jualan tampil di daftar Skills dengan tombol menyala.'},
+{j:'Pasang ke Claude',t:'Ternyata cukup copas link. Salin link repo, tempel di Claude, selesai.',
+ s:['Salin link repo di bawah. Atau buka repo-nya lalu salin alamat di kolom alamat browser.','Buka chat baru di Claude.','Tempel kalimat pasang di bawah, lalu kirim.','Tunggu Claude selesai membaca. Dia akan bilang skill-nya siap dipakai.'],
+ salin:REPO,pasang:'Pasang skill dari link ini ya: '+REPO,
+ ok:'Claude membalas bahwa skill video-jualan siap dipakai.'},
 {j:'Pakai',t:'Isi data usahamu. Kalimat untuk Claude tersusun otomatis.',form:true,
- s:['Isi kotak di bawah, lalu ketuk Salin kalimat.','Buka chat baru di Claude, tempel, lalu kirim.','Videonya tampil di chat. Ketuk Unduh video di pojok kanan bawah dan tunggu 15 detik.'],
+ s:['Isi kotak di bawah, lalu ketuk Salin kalimat.','Kembali ke chat tempat kamu menempel link tadi, tempel kalimatnya, lalu kirim. Kalau sudah memasang ZIP, chat baru juga bisa.','Videonya tampil di chat. Ketuk Unduh video di pojok kanan bawah dan tunggu 15 detik.'],
  ok:'Video jualan berisi usahamu tersimpan di folder unduhan.'},
 {j:'Ubah dengan kalimat',t:'Tidak suka hasilnya? Balas saja seperti chat biasa. Claude mengubah videonya tanpa kamu menyentuh kode.',rev:true,
  s:['Ketuk salah satu contoh di bawah untuk menyalinnya, atau tulis permintaanmu sendiri.','Tempel di chat yang sama, lalu kirim.','Unduh lagi video versi barunya.'],
  ok:'Kamu bisa membuat beberapa versi video untuk produk yang berbeda dalam hitungan menit.'},
 {j:'Nilai repo lain sendiri',t:'Sekarang kamu bisa menilai repo apa pun. Pakai lima pertanyaan ini setiap kali menemukan repo baru.',
- s:['Ada README yang menjelaskan kegunaannya? Kalau tidak ada, lewati.','Ada lisensinya? Tanpa lisensi, jangan dipakai untuk usaha.','Bentuknya skill (ada file SKILL.md atau ZIP skill)? Berarti bisa dipasang di Claude gratis seperti tadi.','Cara pasangnya menyebut npm, npx, pip, atau terminal? Berarti untuk pengguna teknis atau Claude Code, bukan untuk akun gratis.','Diminta memasukkan kata sandi atau token? Jangan lanjutkan.'],
+ s:['Ada README yang menjelaskan kegunaannya? Kalau tidak ada, lewati.','Ada lisensinya? Tanpa lisensi, jangan dipakai untuk usaha.','Bentuknya skill (ada file SKILL.md)? Berarti bisa dipasang di Claude gratis cukup dengan copas link seperti tadi.','Cara pasangnya menyebut npm, npx, pip, atau terminal? Berarti untuk pengguna teknis atau Claude Code, bukan untuk akun gratis.','Diminta memasukkan kata sandi atau token? Jangan lanjutkan.'],
  link:['https://github.com/heygen-com/hyperframes','Latihan: buka repo HyperFrames ↗'],
  q:{p:'Baca README repo HyperFrames. Cara pasangnya memakai perintah npx dan Claude Code. Bisakah dipasang di Claude gratis seperti video-jualan?',o:['Bisa, caranya sama persis','Tidak, ini untuk Claude Code atau terminal','Bisa, asal punya akun GitHub'],b:1,
    y:'Betul. Repo itu bagus, tapi butuh Claude Code atau terminal. Kamu baru saja menghemat waktu karena membaca sebelum memasang.',n:'Coba lihat lagi. Perintah npx dan Claude Code adalah tanda repo untuk pengguna teknis.'},
@@ -120,15 +120,16 @@ M.forEach((m,i)=>{const c=E('div','card');const h=E('div','th');h.append(E('span
 const ol=E('ol','st');m.s.forEach(x=>ol.append(E('li',0,x)));c.append(ol);
 if(m.link){const a=E('a','open',m.link[1]);a.href=m.link[0];a.target='_blank';a.rel='noopener';c.append(a)}
 if(m.salin){const k=E('div','lk');k.append(E('span',0,m.salin));const b=E('button','mini','Salin link');b.type='button';b.onclick=()=>salin(m.salin,b,'Salin link');k.append(b);c.append(k);
- const a=E('a','open','Atau unduh langsung dari sini');a.href=m.unduh;a.setAttribute('download','');c.append(a);
- const a2=E('a','open','Buka Claude, Customize, Skills ↗');a2.href='https://claude.ai/customize/skills';a2.target='_blank';a2.rel='noopener';c.append(a2)}
+ c.append(E('label',0,'Kalimat pasang (tinggal tempel di Claude)'));const o=E('div','out',m.pasang);const b2=E('button',0,'Salin kalimat pasang');b2.type='button';b2.onclick=()=>salin(m.pasang,b2,'Salin kalimat pasang');
+ const a=E('a','open','Buka Claude ↗');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener';c.append(o,b2,a);
+ const z=E('details');z.style.cssText='margin-top:12px;border-top:1px dashed var(--ink);padding-top:10px;font-size:14.5px';z.innerHTML='<summary style="font-weight:700;cursor:pointer">Mau terpasang tetap di semua chat? Pakai ZIP</summary><p style="margin:8px 0">Cara copas link berlaku untuk satu chat. Kalau ingin skill selalu siap tanpa menempel link lagi, pasang file ZIP sekali saja.</p><ol class="st"><li>Unduh <a href="video-jualan.zip" download>video-jualan.zip</a>. Jangan diekstrak.</li><li>Buka claude.ai, masuk ke Customize, lalu pilih Skills.</li><li>Ketuk tombol +, pilih Create skill, lalu Upload a skill.</li><li>Pilih file ZIP tadi dan pastikan skill video-jualan menyala.</li></ol>';c.append(z)}
 if(m.form){F.forEach(f=>{c.append(E('label',0,f[1]));const n=E('input');n.type='text';n.placeholder='misalnya '+f[2];n.value=S['f_'+f[0]]||'';n.oninput=()=>{S['f_'+f[0]]=n.value;save();up()};c.append(n)});
  c.append(E('label',0,'Bentuk kemasan'));const sel=E('select');sel.append(E('option',0,'biar Claude yang pilih'));BENTUK.forEach(b=>{const o=E('option',0,b);o.value=b;sel.append(o)});sel.value=S.f_bentuk||sel.options[0].value;sel.onchange=()=>{S.f_bentuk=BENTUK.includes(sel.value)?sel.value:'';save();up()};c.append(sel);
  const o=E('div','out');const up=()=>{o.innerHTML='';kalimat().split(/(\[[^\]]+\])/).forEach(p=>{if(/^\[/.test(p))o.append(E('mark',0,p));else o.append(document.createTextNode(p))})};up();
- const b=E('button',0,'Salin kalimat');b.type='button';b.onclick=()=>salin(kalimat(),b,'Salin kalimat');const a=E('a','open','Buka Claude ↗');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener';c.append(o,b,a)}
+ const b=E('button',0,'Salin kalimat');b.type='button';b.onclick=()=>salin(kalimat(),b,'Salin kalimat');const a=E('a','open','Buka Claude ↗');a.href='https://claude.ai/recents';a.target='_blank';a.rel='noopener';c.append(o,b,a)}
 if(m.rev){const ch=E('div','chips');REV.forEach(r=>{const b=E('button','chip',r);b.type='button';b.onclick=()=>salin(r,b,r);ch.append(b)});c.append(ch)}
 if(m.q){const q=E('div','q');q.append(E('p',0,m.q.p));const fb=E('p','fb');m.q.o.forEach((o,j)=>{const b=E('button','chip',o);b.type='button';b.onclick=()=>{q.querySelectorAll('.chip').forEach(x=>x.classList.remove('benar','salah'));b.classList.add(j===m.q.b?'benar':'salah');fb.textContent=j===m.q.b?m.q.y:m.q.n};q.append(b)});q.append(fb);c.append(q)}
-c.append(E('p','ok','Berhasil kalau '+m.ok.charAt(0).toLowerCase()+m.ok.slice(1)));
+c.append(E('p','ok','Tanda berhasil. '+m.ok));
 const lb=E('label','chk'),k=E('input');k.type='checkbox';k.checked=!!S['m'+i];k.onchange=()=>{S['m'+i]=k.checked;save();prog()};lb.append(k,E('span',0,'Latihan ini selesai'));c.append(lb);box.append(c)});
 prog();
 if(Date.now()<Date.parse('2027-02-28T09:00:00+07:00')&&!/pratinjau/.test(location.search)){document.getElementById('isi').hidden=true;document.getElementById('tunggu').hidden=false}
