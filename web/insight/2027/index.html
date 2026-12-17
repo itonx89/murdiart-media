@@ -56,7 +56,7 @@ const pilih=()=>D.filter(it=>S[it.id]);
 function upd(){const p=pilih();document.getElementById('prog').textContent=p.length+' dari 8 masuk rencana';
 document.getElementById('rList').innerHTML=p.length?p.map((it,i)=>'<div class="rn"><b>'+(i+1)+'. '+esc(it.judul)+'</b><span>→ '+esc(it.langkah[0])+'</span></div>').join(''):'<p class="kosong">Belum ada yang ditandai. Centang "Masukkan ke rencana 2027" di poin yang mau kamu kejar.</p>'}
 upd();
-function teks(){const p=pilih();return 'RENCANA 2027'+(S._nama?' · '+S._nama:'')+'\n'+(S._target?'Target: '+S._target+'\n':'')+'\n'+p.map((it,i)=>(i+1)+'. '+it.judul+'\n   → '+it.langkah[0]).join('\n')+'\n\nDari insight gratis murdi.art · murdiart-gratis.netlify.app'}
+function teks(){const p=pilih();return 'RENCANA 2027'+(S._nama?' · '+S._nama:'')+'\n'+(S._target?'Target: '+S._target+'\n':'')+'\n'+p.map((it,i)=>(i+1)+'. '+it.judul+'\n   → '+it.langkah[0]).join('\n')+'\n\nDari insight gratis @murdi.art'}
 function salin(t,b){const ok=()=>{const o=b.textContent;b.textContent='Tersalin ✓';setTimeout(()=>b.textContent=o,1600)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>cad(t,ok))}else cad(t,ok)}
 function cad(t,ok){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}

@@ -157,7 +157,7 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em
       <div><b id="nGhost">0</b><small>Di-ghosting</small></div>
       <div><b id="nKabur">0</b><small>Kabur</small></div>
     </div>
-    <span class="by">Main juga: murdiart-gratis.netlify.app</span>
+    <span class="by">Game gratis dari @murdi.art</span>
   </div>
   <div class="spacer"></div>
   <button class="btn or" id="share">
@@ -192,7 +192,7 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em
 <script>
 const RILIS=Date.parse('2026-12-20T09:00:00+07:00');
 if(Date.now()<RILIS&&!new URLSearchParams(location.search).has('pratinjau')){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='teaser'))}
-const URL_GAME='https://murdiart-gratis.netlify.app/game/simulasi-jualan/';
+const URL_GAME='https://t.me/+MIaRnkvPvfQ0MTU9';
 const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 // hasil: deal | ghost | kabur
 const P=[
@@ -289,7 +289,7 @@ function hasil(){
   $('gelar').textContent=g.g;$('gdesc').textContent=g.d;$('hskor').textContent=st.skor;
   $('nDeal').textContent=st.deal;$('nGhost').textContent=st.ghost;$('nKabur').textContent=st.kabur;
   $('hsub').textContent=st.kabur>=5?'Tokomu babak belur, tapi masih buka':'Tokomu selamat sampai pembeli ke-10';
-  const txt='Skorku di Simulasi Jualan Online: '+st.skor+'/100, gelarku "'+g.g+'". Kamu berani coba? '+URL_GAME;
+  const txt='Skorku di Simulasi Jualan Online: '+st.skor+'/100, gelarku "'+g.g+'". Kamu berani coba? Main gratis lewat Channel Telegram murdi.art: '+URL_GAME;
   $('tantang').href='https://wa.me/?text='+encodeURIComponent(txt);
   show('hasil');
 }
@@ -312,7 +312,7 @@ async function kartu(){
   S.forEach((v,k)=>{const bx=150+k*270;x.fillStyle='#26274A';rr(x,bx,stY,240,170,32);x.fill();x.fillStyle='#fff';x.font='800 64px '+F;x.fillText(String(v[0]),bx+120,stY+85);x.fillStyle='#C9CBDA';x.font='600 30px '+F;x.fillText(v[1],bx+120,stY+140)});
   const fY=Math.max(bot+120,1600);
   x.fillStyle='#17172F';x.font='800 46px '+F;x.fillText('Berani lawan skorku?',540,fY);
-  x.font='600 36px '+F;x.fillStyle='#4A4E66';x.fillText('murdiart-gratis.netlify.app',540,fY+70);
+  x.font='600 36px '+F;x.fillStyle='#4A4E66';x.fillText('Main gratis, cek link di bio',540,fY+70);
   x.fillStyle='#17172F';x.font='800 36px '+F;x.fillText('@murdi.art',540,fY+140);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
@@ -323,7 +323,7 @@ $('kembali').onclick=()=>show('hasil');
 $('share').onclick=async()=>{
   try{
     const blob=await kartu();const file=new File([blob],'skor-simulasi-jualan.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Skorku di Simulasi Jualan Online. '+URL_GAME});return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Skorku di Simulasi Jualan Online. Kamu berani coba? Main gratis lewat Channel Telegram murdi.art: '+URL_GAME});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
     toast('Kartu tersimpan. Unggah ke Story dan tag @murdi.art ya!');
   }catch(e){if(e&&e.name!=='AbortError')toast('Belum bisa menyimpan. Coba screenshot layar ini saja.')}
