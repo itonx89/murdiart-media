@@ -124,8 +124,8 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em
     <div class="typing">Pembeli sedang mengetik...</div>
   </div>
   <h1>Simulasi Jualan Online</h1>
-  <p class="lead">Hadapi 10 pembeli ajaib. Kuat mental sampai akhir, atau tokomu bubar duluan?</p>
-  <div class="chips"><span class="chip">10 pembeli</span><span class="chip">± 3 menit</span><span class="chip">Tanpa daftar</span></div>
+  <p class="lead">Hadapi 10 pembeli ajaib. Semua pilihan balasan terdengar benar, tapi poinnya beda. Ada satu yang bikin pembeli kabur.</p>
+  <div class="chips"><span class="chip">10 pembeli</span><span class="chip">4 pilihan</span><span class="chip">± 3 menit</span><span class="chip">Tanpa daftar</span></div>
   <div class="spacer"></div>
   <button class="btn or" id="mulai">Mulai Jualan
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -197,44 +197,54 @@ const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 // hasil: deal | ghost | kabur
 const P=[
 {n:'Bu Tanti',t:'Si Penawar Sadis',m:['Kak, yang 150rb itu bisa 50rb aja nggak? Saya kan pelanggan setia.','Padahal baru pertama beli sih. Tapi niatnya setia.'],c:[
- {a:'Harganya sudah pas, Bu. Tapi saya kasih bonus kecil, gratis bungkus kado.',r:'Wah ada bonusnya? Ya sudah, saya transfer sekarang.',h:'deal',s:10,tip:'Saat ditawar, tambah nilai daripada potong harga. Pembeli merasa menang, harga tetap aman.'},
- {a:'50rb? Ibu kira saya jualan gorengan?',r:'Galak amat. Saya beli di toko sebelah aja.',h:'kabur',s:0,tip:'Sindiran terasa lucu di kepala kita, tapi di chat terbaca ketus. Pembeli pergi, kadang sambil cerita ke temannya.'},
- {a:'Ya sudah deh Bu, 50rb.',r:'Asyik! Nanti yang kedua 30rb ya, kan sudah langganan.',h:'deal',s:3,tip:'Diskon besar di awal mengajari pembeli untuk menawar terus. Kalau mau kasih potongan, kecil dan ada alasannya.'}]},
+ {a:'Harganya sudah pas, Bu. Tapi khusus pesanan hari ini saya tambahkan bungkus kado gratis, ya.',r:'Wah ada bonusnya? Ya sudah, saya transfer sekarang.',h:'deal',s:10,tip:'Saat ditawar, tambah nilai daripada potong harga. Pembeli merasa menang, harga tetap aman.'},
+ {a:'Maaf Bu, belum bisa 50rb. Paling mentok 140rb ya, sudah termasuk ongkir.',r:'Ya sudah deh, 140rb.',n:'Setelah dipotong ongkir, untungmu tinggal sedikit.',h:'deal',s:7,tip:'Potongan kecil memang wajar, tapi ongkir gratis ikut memakan untung. Tambah nilai dulu sebelum memotong harga.'},
+ {a:'Boleh Bu, 100rb saja. Khusus buat Ibu.',r:'Asyik! Nanti teman-teman saya kasih tahu ada harga khusus 100rb ya.',h:'deal',s:4,tip:'Diskon besar di awal cepat menular jadi patokan harga baru. Pembeli berikutnya akan minta harga yang sama.'},
+ {a:'50rb? Ibu kira saya jualan gorengan?',r:'Galak amat. Saya beli di toko sebelah aja.',h:'kabur',s:0,tip:'Sindiran terasa lucu di kepala kita, tapi di chat terbaca ketus. Pembeli pergi, kadang sambil cerita ke temannya.'}]},
 {n:'Mas Dimas',t:'Hilang Setelah Tanya Ongkir',sys:'Dua hari yang lalu',m:['Kak, ongkir ke Bekasi berapa?'],pre:'Ongkir ke Bekasi 15rb, Kak.',sys2:'Dua hari tanpa balasan',c:[
- {a:'Halo Kak Dimas, stoknya tinggal 3. Kalau jadi, hari ini masih bisa kirim sore ya.',r:'Eh iya lupa kak! Jadi deh, kirim hari ini ya.',h:'deal',s:10,tip:'Follow up sekali, sopan, dan beri alasan nyata. Banyak pembeli bukan menolak, cuma lupa.'},
- {a:'P\nP\nP\nP\nKAK???',r:'(Kamu diblokir)',h:'kabur',s:0,tip:'Spam chat bikin pembeli merasa dikejar. Satu pesan yang jelas lebih ampuh dari sepuluh huruf P.'},
- {a:'(Diam saja, mungkin memang bukan jodoh)',r:'(Mas Dimas tidak pernah kembali)',h:'ghost',s:2,tip:'Tidak follow up berarti menyerahkan pembeli ke toko lain. Satu sapaan ringan tidak akan mengganggu.'}]},
+ {a:'Halo Kak Dimas, warna yang Kakak lihat stoknya tinggal 3. Kalau jadi hari ini, sore sudah bisa saya kirim ya.',r:'Eh iya lupa kak! Jadi deh, kirim hari ini ya.',h:'deal',s:10,tip:'Follow up sekali, sopan, dan beri alasan nyata untuk memutuskan sekarang. Banyak pembeli bukan menolak, cuma lupa.'},
+ {a:'Halo Kak Dimas, masih minat? Kabari saja ya kalau jadi.',r:'Oh iya kak, nanti saya kabari.',n:'Seminggu kemudian Mas Dimas baru order.',h:'deal',s:7,tip:'Follow up-mu sudah tepat, tapi tanpa alasan untuk segera, pembeli menunda lagi. Sebut stok atau jadwal kirim.'},
+ {a:'(Tunggu seminggu, lalu kirim broadcast promo ke semua kontak)',r:'(Mas Dimas ternyata sudah beli di toko lain)',h:'ghost',s:4,tip:'Broadcast massal terasa umum dan datang terlambat. Pembeli yang sudah bertanya layak disapa secara pribadi.'},
+ {a:'P\nP\nP\nP\nKAK???',r:'(Kamu diblokir)',h:'kabur',s:0,tip:'Spam chat bikin pembeli merasa dikejar. Satu pesan yang jelas lebih ampuh dari sepuluh huruf P.'}]},
 {n:'Kak Rara',t:'Minta Foto Asli 15 Kali',m:['Kak, ini foto asli? Boleh minta dari samping?','Dari atas juga. Pas kena lampu. Pas malam. Pas hujan juga ada?'],c:[
  {a:'Ini video 15 detik dari semua sisi ya Kak, di dalam dan luar ruangan.',r:'Wah jelas banget! Oke kak, saya ambil.',h:'deal',s:10,tip:'Satu video singkat menjawab sepuluh pertanyaan sekaligus. Siapkan dari awal untuk produk yang sering ditanya.'},
- {a:'(Kirim 15 foto satu per satu sambil menghela napas)',r:'Makasih kak... eh foto ke-9 kok agak beda ya? Hehe, tapi jadi deh.',h:'deal',s:5,tip:'Sabar itu bagus, tapi waktumu juga mahal. Siapkan foto standar yang bisa langsung dikirim.'},
+ {a:'Siap Kak, saya kirim 4 foto ya. Depan, samping, atas, dan pas kena lampu.',r:'Makasih kak. Yang pas malam ada juga?',n:'Tiga foto lagi kemudian, Kak Rara akhirnya order.',h:'deal',s:7,tip:'Foto standar sudah membantu, tapi pembeli masih bertanya lagi. Video singkat menutup semua pertanyaan sekaligus.'},
+ {a:'(Kirim 15 foto satu per satu sesuai permintaan)',r:'Makasih kak... eh foto ke-9 kok agak beda ya? Hehe, tapi jadi deh.',h:'deal',s:4,tip:'Sabar itu bagus, tapi waktumu habis untuk satu pembeli. Siapkan bahan standar yang bisa langsung dikirim.'},
  {a:'Kak, mau beli atau mau bikin album foto?',r:'Ih, nanya doang kok sewot.',h:'kabur',s:0,tip:'Pembeli yang banyak tanya sering justru serius. Jawaban ketus memutus niat belinya.'}]},
 {n:'Pak Joko',t:'Janji COD Tapi...',m:['Mas, saya COD ya. Ketemuan di depan minimarket jam 4.','Saya pasti datang, sumpah.'],c:[
- {a:'Siap Pak. Saya kabari jam 3 untuk konfirmasi, boleh share lokasi juga ya.',r:'Oke mas, ini lokasinya. Jam 3 saya kabari.',n:'Jam 4 tepat, Pak Joko datang dan bayar lunas.',h:'deal',s:10,tip:'Konfirmasi ulang sebelum berangkat menghemat bensin dan sakit hati.'},
- {a:'Oke Pak. (Langsung berangkat tanpa konfirmasi)',r:'(Jam 5 sore. Kamu masih berdiri di depan minimarket. Pak Joko offline.)',h:'ghost',s:2,tip:'Tanpa konfirmasi, janji COD gampang dilupakan. Minta kepastian sebelum keluar rumah.'},
+ {a:'Siap Pak. Saya kabari lagi jam 3 untuk konfirmasi, boleh share lokasinya juga ya.',r:'Oke mas, ini lokasinya. Jam 3 saya kabari.',n:'Jam 4 tepat, Pak Joko datang dan bayar lunas.',h:'deal',s:10,tip:'Konfirmasi ulang sebelum berangkat menghemat bensin dan sakit hati, tanpa membuat pembeli merasa dicurigai.'},
+ {a:'Siap Pak. Boleh DP 20rb dulu ya, biar barangnya saya simpan khusus buat Bapak.',r:'Waduh, harus DP ya mas? Ya sudah, ini saya transfer.',n:'Pak Joko datang, tapi sempat ragu karena merasa dicurigai.',h:'deal',s:7,tip:'DP memang aman, tapi untuk COD dekat bisa terasa berat bagi pembeli baru. Konfirmasi ulang sering cukup.'},
+ {a:'Oke Pak, jam 4 ya. Sampai ketemu.',r:'(Jam 5 sore. Kamu masih berdiri di depan minimarket. Pak Joko offline.)',h:'ghost',s:4,tip:'Ramah saja belum cukup. Tanpa konfirmasi, janji COD gampang terlupa. Minta kepastian sebelum keluar rumah.'},
  {a:'Bapak serius? Saya sudah 3 kali ditipu orang COD.',r:'Lho, kok saya yang dituduh? Nggak jadi deh.',h:'kabur',s:0,tip:'Pengalaman buruk itu wajar, tapi jangan dilampiaskan ke pembeli baru. Buat aturan yang jelas, bukan tuduhan.'}]},
 {n:'Mbak Sinta',t:'"Masih Ada?" Lalu Diam',m:['Masih ada kak?'],c:[
- {a:'Masih, Kak! Mau warna hitam atau krem? Hari ini bisa langsung kirim.',r:'Hitam kak! Ini alamatnya ya.',h:'deal',s:10,tip:'Balas dengan pertanyaan pilihan, bukan jawaban "ya" saja. Percakapan jadi bergerak menuju beli.'},
- {a:'Masih.',r:'(Dibaca. Tidak dibalas.)',h:'ghost',s:2,tip:'Jawaban satu kata menutup percakapan. Beri pembeli langkah berikutnya.'},
+ {a:'Masih, Kak! Mau warna hitam atau krem? Hari ini bisa langsung kirim.',r:'Hitam kak! Ini alamatnya ya.',h:'deal',s:10,tip:'Balas dengan dua pilihan yang mudah, bukan jawaban "ya" saja. Percakapan langsung bergerak menuju beli.'},
+ {a:'Masih ada, Kak. Ini katalog lengkapnya ya, silakan dipilih. (Kirim 12 foto)',r:'(Dibaca. Sejam kemudian) Yang hitam deh kak.',h:'deal',s:7,tip:'Katalog lengkap membantu, tapi terlalu banyak pilihan bikin pembeli menunda. Tawarkan dua pilihan dulu.'},
+ {a:'Masih, Kak.',r:'(Dibaca. Tidak dibalas.)',h:'ghost',s:4,tip:'Jawabanmu sopan dan benar, tapi menutup percakapan. Beri pembeli langkah berikutnya.'},
  {a:'Kalau nggak ada ya nggak saya pajang, Kak.',r:'Oh, oke. (Mbak Sinta keluar dari chat)',h:'kabur',s:0,tip:'Pertanyaan yang terasa basi buat kita adalah pembuka paling umum buat pembeli. Sambut dengan ramah.'}]},
 {n:'Dek Bayu',t:'Minta Diskon Ulang Tahun',m:['Kak, hari ini aku ulang tahun lho.','Kado diskon dong kak, plis.'],c:[
- {a:'Selamat ulang tahun! Harga tetap ya, tapi aku bungkus kado gratis plus kartu ucapan.',r:'Wah serius kak? Makasih! Order sekarang.',h:'deal',s:10,tip:'Hadiah kecil yang personal sering lebih berkesan daripada diskon, dan tidak memotong untungmu.'},
- {a:'Kirim foto kue ulang tahunnya dulu, Dek.',r:'(Mengirim foto kue yang jelas hasil cari di internet) Jadi dapet diskon kak?',h:'deal',s:5,tip:'Bercanda boleh, asal tetap ramah. Tapi siapkan jawaban tetap untuk permintaan diskon supaya tidak bingung tiap kali.'},
+ {a:'Selamat ulang tahun, Dek! Harga tetap ya, tapi aku bungkus kado gratis plus kartu ucapan.',r:'Wah serius kak? Makasih! Order sekarang.',h:'deal',s:10,tip:'Hadiah kecil yang personal sering lebih berkesan daripada diskon, dan tidak memotong untungmu.'},
+ {a:'Selamat ulang tahun, Dek! Diskon 5% ya, khusus hari ini.',r:'Makasih kak! Order deh.',h:'deal',s:7,tip:'Diskon kecil masih aman, tapi mudah dilupakan. Hadiah personal lebih diingat dan sering diceritakan.'},
+ {a:'Selamat ulang tahun! Diskon 30% deh, Dek.',r:'Asyik! Tahun depan ulang tahun lagi ya kak, hehe.',h:'deal',s:4,tip:'Niatmu baik, tapi diskon besar memotong untung dan jadi patokan. Siapkan hadiah tetap untuk momen seperti ini.'},
  {a:'Ulang tahun saya juga kemarin, Dek. Bayar dobel ya.',r:'Kakak nggak asik. Bye.',h:'kabur',s:0,tip:'Candaan yang menyerang balik membuat pembeli malu. Ia pergi dan tidak kembali.'}]},
 {n:'Bu Wati',t:'Bukti Transfer Ajaib',m:['Sudah transfer ya kak, ini buktinya.','[Bukti transfer: Rp15.000]'],sys:'Harga barang: Rp150.000',c:[
- {a:'Terima kasih Bu. Sepertinya yang masuk Rp15.000, kurang Rp135.000. Boleh dicek lagi?',r:'Astaga, nol-nya kurang satu! Maaf kak, sudah saya tambah.',h:'deal',s:10,tip:'Tegur kesalahan dengan sopan dan angka yang jelas. Kebanyakan salah transfer memang tidak sengaja.'},
- {a:'Ibu mau nipu saya ya?',r:'Kok kasar? Saya cuma salah ketik! Saya batalkan.',h:'kabur',s:0,tip:'Menuduh sebelum bertanya membuat orang yang jujur pun tersinggung.'},
- {a:'(Langsung kirim barang tanpa cek)',r:'Makasih kak, barangnya sudah sampai!',n:'Kamu baru sadar: rugi Rp135.000.',h:'deal',s:2,tip:'Selalu cek mutasi rekening sebelum kirim barang. Bukti transfer bisa keliru, sengaja atau tidak.'}]},
+ {a:'Terima kasih Bu. Yang masuk Rp15.000, kurang Rp135.000. Boleh dicek lagi ya, Bu?',r:'Astaga, nol-nya kurang satu! Maaf kak, sudah saya tambah.',h:'deal',s:10,tip:'Tegur kesalahan dengan sopan dan angka yang jelas. Kebanyakan salah transfer memang tidak sengaja.'},
+ {a:'Maaf Bu, nominalnya kurang. Barang saya kirim setelah lunas ya.',r:'Kurang berapa kak? Bentar saya cek.',n:'Setelah tanya jawab beberapa kali, akhirnya lunas.',h:'deal',s:7,tip:'Sikapmu sudah benar, tapi sebut angkanya supaya pembeli tidak perlu menghitung sendiri.'},
+ {a:'(Kirim barang dulu, kekurangannya ditagih nanti)',r:'Makasih kak, barangnya sudah sampai! Kekurangannya habis gajian ya.',n:'Dua minggu kemudian baru lunas.',h:'deal',s:4,tip:'Percaya pembeli itu baik, tapi cek mutasi dan lunasi dulu sebelum kirim. Modal usahamu ikut tertahan.'},
+ {a:'Ibu mau nipu saya ya?',r:'Kok kasar? Saya cuma salah ketik! Saya batalkan.',h:'kabur',s:0,tip:'Menuduh sebelum bertanya membuat orang yang jujur pun tersinggung.'}]},
 {n:'Mas Andre',t:'Bandingin Toko Sebelah',m:['Kak, di toko sebelah cuma 120rb lho.','Kok di sini 150rb?'],c:[
- {a:'Betul Kak. Di sini sudah termasuk garansi 7 hari dan kirim hari ini. Pilih yang paling cocok ya.',r:'Oh ada garansinya? Oke, saya ambil di sini aja.',h:'deal',s:10,tip:'Jelaskan nilai lebihmu tanpa menjelekkan toko lain. Pembeli menghargai penjual yang tenang.'},
- {a:'Ya sudah, beli di sebelah aja Kak.',r:'Oke kak.',h:'kabur',s:0,tip:'Pembeli yang membandingkan sebenarnya sedang memberimu kesempatan menjelaskan. Jangan dilepas begitu saja.'},
- {a:'Ya sudah Kak, saya kasih 119rb.',r:'Deal! Besok saya tanya lagi ke toko sebelah, siapa tahu turun.',h:'deal',s:4,tip:'Perang harga jarang dimenangkan toko kecil. Bersaing lewat layanan lebih tahan lama.'}]},
+ {a:'Betul Kak. Di sini sudah termasuk garansi 7 hari dan kirim hari ini. Pilih yang paling cocok ya.',r:'Oh ada garansinya? Oke, saya ambil di sini aja.',h:'deal',s:10,tip:'Jelaskan nilai lebihmu dengan tenang, lalu biarkan pembeli memilih. Penjual yang tenang lebih dipercaya.'},
+ {a:'Bisa saya kasih 140rb Kak, plus kirim hari ini.',r:'Oke deh kak, 140rb.',h:'deal',s:7,tip:'Potongan kecil membantu menutup penjualan, tapi nilai lebihmu belum sempat dijelaskan. Mulai dari nilai, baru harga.'},
+ {a:'Ya sudah Kak, saya kasih 119rb.',r:'Deal! Besok saya tanya lagi ke toko sebelah, siapa tahu turun.',h:'deal',s:4,tip:'Perang harga jarang dimenangkan toko kecil. Bersaing lewat layanan lebih tahan lama.'},
+ {a:'Toko sebelah itu barangnya KW, Kak. Hati-hati.',r:'Lho, saya pernah beli di sana bagus kok. Nggak jadi deh.',h:'kabur',s:0,tip:'Menjelekkan toko lain membuat pembeli ragu pada kejujuranmu sendiri.'}]},
 {n:'Kak Lina',t:'Chat Jam 2 Pagi',sys:'02.14',m:['Kak, ready?'],c:[
- {a:'(Jam 8 pagi) Selamat pagi Kak Lina, ready! Mau dikirim hari ini?',r:'Pagi kak! Iya, kirim hari ini ya.',h:'deal',s:10,tip:'Pasang balasan otomatis berisi jam operasional. Pembeli tenang, kamu tetap bisa tidur.'},
- {a:'(Bangun jam 2 pagi) Ready kak!',r:'Oke kak, saya transfer sekarang.',n:'Besoknya kamu ngantuk seharian.',h:'deal',s:6,tip:'Responsif itu bagus, tapi kesehatanmu modal utama toko. Atur jam balas yang realistis.'},
+ {a:'(Balasan otomatis) Halo Kak, kami buka jam 08.00 sampai 21.00. Pesanmu kami balas besok pagi ya.',r:'Oke kak, ditunggu.',n:'Jam 8 pagi kamu balas, Kak Lina langsung transfer.',h:'deal',s:10,tip:'Balasan otomatis berisi jam buka membuat pembeli tenang menunggu, dan kamu tetap bisa tidur.'},
+ {a:'(Jam 8 pagi) Selamat pagi Kak Lina, ready! Mau dikirim hari ini?',r:'Pagi kak! Iya, kirim hari ini ya.',h:'deal',s:7,tip:'Balasan paginya pas, tapi semalaman pembeli menunggu tanpa kepastian. Pasang balasan otomatis.'},
+ {a:'(Bangun jam 2 pagi) Ready kak!',r:'Oke kak, saya transfer sekarang.',n:'Besoknya kamu ngantuk seharian.',h:'deal',s:4,tip:'Responsif itu bagus, tapi kesehatanmu modal utama toko. Atur jam balas yang realistis.'},
  {a:'(Jam 8 pagi) Kak, orang normal jam segitu tidur.',r:'Ya maaf, saya kerja shift malam. Nggak jadi deh.',h:'kabur',s:0,tip:'Kita tidak tahu keadaan pembeli. Jawab saja dengan ramah saat kamu siap.'}]},
 {n:'Bu Ratna',t:'Pembeli Idaman',m:['Kak, barangnya sudah sampai, bagus banget!','Sudah saya kasih bintang 5. Teman arisan saya mau pesan juga nih.'],c:[
  {a:'Terima kasih banyak Bu! Untuk teman arisan, saya siapkan paket 5 pcs dengan bungkus rapi ya.',r:'Wah pas! Saya pesan 5 ya kak. Bulan depan arisan lagi.',h:'deal',s:10,tip:'Pembeli puas adalah sales terbaikmu. Mudahkan mereka merekomendasikan dengan paket yang siap pesan.'},
- {a:'Saking terharunya, semua saya kasih diskon 50% Bu!',r:'Wah! Nanti saya bilang ke grup ya, katanya diskon 50% terus.',h:'deal',s:5,tip:'Senang boleh, tapi diskon besar yang tiba-tiba bisa jadi patokan harga baru di mata pembeli.'},
+ {a:'Terima kasih banyak Bu! Kalau teman arisan mau pesan, langsung chat saya saja ya.',r:'Siap kak, nanti saya kasih nomornya.',n:'Dua teman arisan menghubungimu minggu itu.',h:'deal',s:7,tip:'Ramah dan terbuka, tapi pembeli harus bekerja menyampaikan sendiri. Paket siap pesan membuat rekomendasi lebih mudah.'},
+ {a:'Saking senangnya, semua teman arisan Ibu saya kasih diskon 50%!',r:'Wah! Nanti saya bilang ke grup ya, katanya diskon 50% terus.',h:'deal',s:4,tip:'Senang boleh, tapi diskon besar yang tiba-tiba bisa jadi patokan harga baru di mata pembeli.'},
  {a:'Ibu ini beneran? Kok baik banget, jangan-jangan penipuan.',r:'Lho? Ya sudah, nggak jadi deh.',h:'kabur',s:0,tip:'Tidak semua pembeli bermasalah. Kenali pembeli idaman dan rawat dengan baik.'}]}
 ];
 const GELAR=[
@@ -280,6 +290,7 @@ async function pick(o){
   const last=st.i===P.length-1;
   $('panel').innerHTML='<div class="res"><div class="ic" style="background:'+R[2]+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+R[1]+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+R[3]+'"/></svg></div><div style="display:flex;flex-direction:column;gap:2px"><span class="r1">'+R[0]+'</span><span class="r2" style="color:'+R[1]+'">+'+o.s+' skor</span></div></div><div class="tip"><span>TIPS SINGKAT</span><p></p></div><button class="btn dk" id="next">'+(last?'Lihat hasilku':'Pembeli berikutnya')+'</button>';
   $('panel').querySelector('.tip p').textContent=o.tip;
+  if(o.s<10){const best=p.c.find(c=>c.s===10);const d=document.createElement('div');d.className='tip';d.innerHTML='<span>BALASAN TERBAIK (+10)</span><p></p>';d.querySelector('p').textContent=best.a.replace(/\n/g,' ');$('panel').querySelector('.tip').after(d)}
   $('next').onclick=()=>{st.i++;if(st.i<P.length)buyer();else hasil()};
   $('next').focus({preventScroll:true});
 }
