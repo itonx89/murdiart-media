@@ -38,7 +38,7 @@ const LEDEK = [
   { j: 'kibul', t: 'Harga takjil di sini dari dulu segitu-gitu saja. Cuma kamu yang kemahalan', b: ['Di pasar saja modalnya sudah separuhnya', 'sadar'], c: ['Oh, gitu? Saya turunkan, deh', 'turun'], s: d => d.hx() > .9 },
   { j: 'puji', t: 'Harus saya akui, kolakmu wanginya sampai sini', b: ['Makasih. Sini, icip satu', 'icip'], c: ['Tumben. Ada maunya, ya?', 'curiga'], k: 'kolak' },
   { j: 'puji', t: 'Cara kamu melayani enak dilihat. Cepat tapi tetap sopan', b: ['Makasih. Di situ juga rapi', 'akrab'], c: ['Tumben. Ada maunya, ya?', 'curiga'], s: d => (d.N.laris || 0) > 2 },
-  { j: 'puji', t: 'Gorenganmu renyah kedengarannya. Resep dari siapa?', b: ['Dari Bapak saya', 'akrab'], c: ['Rahasia negara', 'curiga'], k: 'gorengan' },
+  { j: 'puji', t: 'Gorenganmu renyah kedengarannya. Resep dari siapa?', b: ['Dari Babeh saya', 'akrab'], c: ['Rahasia negara', 'curiga'], k: 'gorengan' },
   { j: 'puji', t: 'Pembelimu setia, ya. Saya jadi belajar', b: ['Sama-sama belajar. Semoga laris juga', 'akrab'], c: ['Belajar apa ngintip?', 'curiga'] },
   { j: 'puji', t: 'Kalau daganganmu habis duluan, saya ikut senang. Beneran', b: ['Aamiin, sama-sama', 'akrab'], c: ['Kok saya jadi merinding', 'curiga'] },
 ];

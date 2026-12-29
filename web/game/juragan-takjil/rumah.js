@@ -1,4 +1,4 @@
-// Rumah Bapak: satu rumah di gang yang berubah sesuai perbaikan pemain. Depan = +z, lebar 7,4 dan dalam 5,6 meter.
+// Rumah Babeh: satu rumah di gang yang berubah sesuai perbaikan pemain. Depan = +z, lebar 7,4 dan dalam 5,6 meter.
 import { roda } from './kendaraan.js';
 export function bentukRumah(b, R = {}) {
   const cat = R.cat, dd = cat ? '#f3ead6' : '#c9b797', ls = cat ? '#2f7a4d' : '#7a5f45', T = R.tingkat ? 2 : 1, tg = 3, L = 3.7, D0 = -2.8, D1 = 2; b.bahan(.9);
@@ -16,7 +16,7 @@ export function bentukRumah(b, R = {}) {
   if (cat) { b.bahan(.6); for (let i = 0; i < 26; i++) { const x = -L - .6 + i * .32; if (x > -1.1 && x < .8 || R.teras && x > .8 && x < 3.9) continue; b.kotak(x, 0, D1 + 2.6, .16, .85, .04, '#fbf8f0', { t: .8 }); } for (const x of [-L + .1, -1.9]) { b.putar(x, 0, D1 + 1.9, [[.2, 0], [.28, .36], [0, .36]], 12, '#a8573a'); for (let q = 0; q < 5; q++) b.elips(x + Math.cos(q * 2.4) * .14, .5 + (q % 3) * .12, D1 + 1.9 + Math.sin(q * 2.4) * .14, .15, .15, .15, q % 2 ? '#3f8a3a' : '#e2674a', 8, 5); } } else { b.bahan(.7); b.putar(-2.9, 0, D1 + 1.2, [[.2, 0], [.26, .4], [.24, .4], [0, .06]], 14, '#3b6fa8'); if (!R.atap) b.putar(1.2, 0, D1 + .8, [[.18, 0], [.24, .34], [.22, .34], [0, .05]], 14, '#c4261c'); }
   b.bahan();
 }
-export function bentukKios(b, buka) { // kios Bapak di Margonda: tutup dan karatan, terbuka kalau sudah disewa
+export function bentukKios(b, buka) { // kios Babeh di Margonda: tutup dan karatan, terbuka kalau sudah disewa
   b.bahan(.9); b.kotak(0, 0, .2, 4.6, .14, 4.4, '#9b978c'); b.bahan(.85); b.kotak(0, .14, -1.1, 4.4, 3.2, 1.6, buka ? '#f3ead6' : '#c2b192'); for (const x of [-2.05, 2.05]) b.kotak(x, .14, .1, .3, 3.2, 1.1, buka ? '#f3ead6' : '#b8a684'); b.kotak(0, 3.3, -.35, 4.9, .18, 3, '#8f4a30', { bawah: 1 });
   if (!buka) { b.bahan(.55, .45); const W = ['#8a7f73', '#7c6f62', '#94897b', '#85705c']; for (let i = 0; i < 22; i++) b.kotak(0, .16 + i * .115, .3 + (i % 2) * .018, 3.8, .112, .03, W[(i * 5) % 4]); b.bahan(.6, .3); b.kotak(0, .3, .36, .3, .12, .06, '#3a3d40'); b.bahan(.9); b.kotak(-1.2, .14, 1.2, .5, .4, .4, '#a5794a'); b.kotak(1.3, .14, .9, .06, 1.3, .06, '#6d5138'); for (const [x, y] of [[-1.5, 1.9], [.9, 1.2]]) b.kotak(x, y, .335, .34, .44, .01, '#e6dfcd'); }
   else { b.bahan(.6); b.kotak(0, .14, .6, 3.7, .95, .7, '#1a7a49'); b.kotak(0, 1.09, .6, 3.9, .06, .85, '#d8b27a'); b.bahan(.25, .8); for (let i = 0; i < 4; i++) b.putar(-1.3 + i * .85, 1.15, .6, [[.24, 0], [.27, .28], [.24, .28], [0, .22]], 18, '#c9ced2'); b.bahan(.2, 0, 1.2); b.kotak(0, 3.1, .2, 2.6, .05, .1, '#fff4d8', { bawah: 1 }); }
