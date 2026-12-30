@@ -12,6 +12,10 @@ export function bahanLangit() {
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float w(vec2 p){float a=texture2D(aw,p*.055+t*.0006).r,b=texture2D(aw,p*.19-t*.0009+.37).r,c=texture2D(aw,p*.61+t*.0013).r;return a*.62+b*.27+c*.13;}
 void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(bawah,atas,pow(smoothstep(0.,.6,y),.62));float s=max(dot(v,sury),0.);c+=cs*(pow(s,1400.)*6.+pow(s,60.)*.32+pow(s,6.)*.13)*(1.-malam);
+{float lang=(1.-malam)*(1.-mendung*.8),az=dot(normalize(v.xz+1e-4),normalize(sury.xz+1e-4)),rendah=1.-smoothstep(.06,.5,sury.y),kaki=pow(1.-y,4.5);
+c=mix(c,c*vec3(.8,.89,1.1),lang*(1.-s)*.3*smoothstep(.15,.85,y));c+=c*s*s*.16*lang;
+c+=cs*kaki*rendah*pow(max(az,0.),2.)*.4*lang;c=mix(c,mix(c,vec3(.56,.5,.7)*dot(bawah,vec3(.45)),.6),kaki*rendah*pow(max(-az,0.),1.4)*.5*lang);
+c=mix(c,mix(c,vec3(1.),.25),pow(1.-y,7.)*(1.-rendah)*.5*lang);}
 if(malam>.02){vec3 q=v*190.;vec2 g=vec2(atan(v.z,v.x)*95.,v.y*130.),i=floor(g);float r=h(i);vec2 f=fract(g)-.5-(vec2(h(i+7.),h(i+13.))-.5)*.6;float b=smoothstep(.985,1.,r)*smoothstep(.16,.02,length(f))*(.55+.45*sin(t*2.+r*400.));c+=vec3(.8,.88,1.)*b*malam*smoothstep(.05,.3,y)*.9;
 vec3 m=normalize(vec3(.42,.5,.62));float e=dot(v,m);vec3 u=normalize(m+vec3(-.012,.008,.006));float bl=smoothstep(.99945,.99957,e),pt=smoothstep(.99945,.99962,dot(v,u));c+=vec3(1.,.96,.84)*malam*(max(0.,bl-pt)*1.7+bl*.05+pow(max(e,0.),420.)*.2+pow(max(e,0.),40.)*.045);c+=vec3(.2,.13,.07)*malam*pow(1.-y,9.)*.55;}
 if(y>.012){vec2 p=v.xz/(y+.13)*1.25;float a=w(p),lb=mix(.5,.3,mendung),k=smoothstep(lb,lb+.2,a)*smoothstep(.012,.13,y);if(k>.003){vec2 ds=normalize(sury.xz+.0001)*.34;float a2=w(p+ds),b2=clamp(.62+(a-a2)*2.6,0.,1.);float tb=smoothstep(lb,lb+.42,a);float tr=clamp(dot(bawah,vec3(.42))*1.55,.03,1.);

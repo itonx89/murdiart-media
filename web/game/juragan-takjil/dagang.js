@@ -10,7 +10,7 @@ const KURVA = {
   bazar: [[900, .1], [960, .16], [1020, .27], [1080, .4]],
   besar: [[900, .07], [960, .11], [1020, .18], [1080, .3]], larang: [[900, .08], [960, .12], [1020, .17], [1080, .24]], kecil: [[900, .04], [960, .06], [1020, .12], [1080, .22]],
 };
-export const kurva = (jenis, m) => { const K = KURVA[jenis] || KURVA.kecil; if (m <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (m <= K[i][0]) { const [a, p] = K[i - 1], [b, q] = K[i]; return p + (q - p) * (m - a) / (b - a); } return K[K.length - 1][1]; };
+export const kurva = (jenis, m) => { const K = KURVA[jenis] || KURVA.kecil; if (m <= K[0][0]) return K[0][1] * (m < 660 ? .3 : .3 + .7 * (m - 660) / (K[0][0] - 660)); for (let i = 1; i < K.length; i++) if (m <= K[i][0]) { const [a, p] = K[i - 1], [b, q] = K[i]; return p + (q - p) * (m - a) / (b - a); } return K[K.length - 1][1]; };
 export const kereta = m => m < 960 ? 1 : m < 1005 ? 2 : m < 1035 ? 4 : 6; // penumpang yang mampir tiap kereta tiba
 // pembeli yang punya nama. Awalan w perempuan, p laki-laki, disamakan dengan tokoh yang muncul
 const NAMA = { w: [['Bu Rini', 'penawar'], ['Bu Darmi', 'langgan'], ['Mbak Sasa', 'buru'], ['Mbak Ayu', 'langgan'], ['Bu Haji Nur', 'royal'], ['Teh Wulan', 'penawar'], ['Mbak Dina', 'langgan'], ['Bu Endang', 'cerewet']], p: [['Pak Slamet', 'langgan'], ['Bang Ipul', 'penawar'], ['Mas Doni', 'buru'], ['Pak RT', 'royal'], ['Mas Yoga', 'langgan'], ['Bang Jaka', 'ngutang'], ['Pak Tejo', 'cerewet'], ['Mas Fajar', 'langgan']] };

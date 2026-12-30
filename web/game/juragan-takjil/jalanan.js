@@ -70,7 +70,7 @@ export class Jalanan {
   buruk(x, z) { let s = 0; for (const q of this.N.ingat) if (Math.hypot(q.x - x, q.z - z) < 450) s += q.w; return s; }
   // ---------- NPC melawan ----------
   lawan(o, kata) { if (!o.dipukul) { o.dia = o.dia || 'dulu'; } if (o.dia) o.diaT = performance.now(); o.peran = 'lawan'; o.berdiri = null; o.kaget = o.lari = o.rekam = 0; Object.assign(o, { jd: .4 + Math.random() * .5, sr: null, goyah: Math.max(0, o.goyah || 0), hd: 0, tangkis: 0, pusing: 0, bt: 0, kitar: 0, umur: 0, kalah: 0 }); this.pasca.catat(o); o.nyerah = 0; if (o.darah === undefined) o.darah = this.tenaga(o); o.penuh = TAHAN[o.jenis] || 3; o.sejak = performance.now(); if (!this.musuh.includes(o)) this.musuh.push(o); if (this.musuh.length === 1) this.tKelahi = 0; this.ucap(o, 'umpat', kata || satu(o.jenis && o.jenis[0] === 'w' ? KATA.tantangW : KATA.tantang)); }
-  buang(o) { this.musuh = this.musuh.filter(q => q !== o); o.condong = 0; o.sr = null; o.beku = 0; o.dx = o.dz = 0; o.g.rotation.x = 0; }
+  buang(o) { this.musuh = this.musuh.filter(q => q !== o); o.condong = 0; o.sr = null; o.beku = 0; o.dx = o.dz = 0; o.g.rotation.x = 0; o.hd = o.tangkis = o.pusing = o.goyah = o.tbt = o.bt = 0; }
   lepasMusuh(o) { if (this.keroyok && !(this.N.rebah > 0)) this.keroyokKabur = 1; this.pasca.hasil(o, 'seri'); this.buang(o); o.peran = 'jalan'; o.darah = undefined; this.ucap(o, 'umpat', satu(['Jangan balik lagi!', 'Dasar, malah kabur!'])); this.warga.kabur(o, this.P, 0); }
   bubar(kata, t = 0, h = 'seri') { for (const o of this.musuh.slice()) { this.pasca.hasil(o, h); this.buang(o); o.peran = 'jalan'; o.darah = undefined; if (kata) { this.terbang(o.g.position, kata, '#fff'); kata = ''; } this.warga.kabur(o, this.P, t); } }
   langkah(dt) {
