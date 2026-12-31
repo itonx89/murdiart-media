@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Bentuk } from './dunia.js';
 import { HALUS } from './kendaraan.js';
 import { Strobo } from './strobo.js';
-import { adaPustaka, bentukPustaka, bahanPustaka, bahanPolisi } from './pustaka.js';
+import { adaPustaka, bentukPustaka, bahanPustaka, bahanPolisi, bahanPustakaPutar } from './pustaka.js';
 import { rantisBentuk } from './satuan.js';
 const NAMA = { patroli: 'Mobil patroli', rantis: 'Kendaraan taktis', trail: 'Motor trail polisi' };
 
@@ -28,20 +28,25 @@ export class Hukum {
     const kj = this.kejadian, hl = kj.halang.bind(kj); kj.halang = () => { const L = hl(); for (const u of this.U) for (const k of [-1.4, 1.4]) L.push({ x: u.x + Math.sin(u.r) * k, z: u.z + Math.cos(u.r) * k, y: u.y || 0 }); return L; };
   }
   tambah(apa) { const N = this.N, a = tingkat(N.krim || 0); N.krim = Math.min(100, (N.krim || 0) + (BOBOT[apa] || 0)); const b = tingkat(N.krim); if (b > a) this.jalanan.kabar(`Catatan polisimu sekarang ${TINGKAT[b][1]}`, 3000); }
+  // Mobil patroli berselang-seling dua jenis yang memang dipakai kepolisian: sedan dan SUV. Coraknya sama: dasar putih, pita biru, panah putih
   mobil() {
-    const g = new THREE.Group(); let m; if (adaPustaka('sedan')) m = new THREE.Mesh(bentukPustaka('sedan', { cat: '#eef1f3' }), bahanPustaka()); else { const b = new Bentuk(); HALUS.mobil(b, '#eef1f3', 'mpv'); m = new THREE.Mesh(b.jadi(), this.D.mat.polos); } m.castShadow = true; g.add(m);
-    m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox, lb = Math.max(.7, bb.max.x), at = bb.max.y;
-    if (adaPustaka('sedan')) m.material = bahanPolisi(new THREE.Vector3(bb.max.x, bb.max.y, bb.max.z));
-    { const b = new Bentuk(); b.bahan(.35, .5); b.kotak(0, at - .03, -.12, .16, .05, .3, '#22252b'); b.kotak(0, at + .015, -.12, 1.06, .045, .24, '#2b2f36'); b.bahan(.15, .2); b.kotak(0, at + .055, -.12, .2, .1, .2, '#e8ebee'); const t = new THREE.Mesh(b.jadi(), this.D.mat.polos); t.castShadow = true; g.add(t); }
+    const g = new THREE.Group(), J = ['sedan', 'jelajah'].filter(j => adaPustaka(j)), jn = J.length ? J[(this.nMobil = (this.nMobil || 0) + 1) % J.length] : ''; let m;
+    if (jn) m = new THREE.Mesh(bentukPustaka(jn, { cat: '#eef1f3' }), bahanPustaka()); else { const b = new Bentuk(); HALUS.mobil(b, '#eef1f3', 'mpv'); m = new THREE.Mesh(b.jadi(), this.D.mat.polos); } m.castShadow = true; g.add(m);
+    m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox, P = m.geometry.attributes.position, zd = bb.max.z;
+    /* tinggi dan letak atap kabin diukur dari modelnya, supaya batang lampu duduk tepat di atap dan bukan di palang bak */ let at = 0, zs = 0, nz = 0; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i)) < .3 && P.getZ(i) > -.75 && P.getZ(i) < .7 && P.getY(i) > at) at = P.getY(i); for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i)) < .3 && P.getZ(i) > -.75 && P.getZ(i) < .7 && P.getY(i) > at - .035) { zs += P.getZ(i); nz++; } const zc = nz ? zs / nz : -.12; let lb = .6; for (let i = 0; i < P.count; i++) if (Math.abs(P.getZ(i) - zc) < .2 && P.getY(i) > at - .08) lb = Math.max(lb, Math.abs(P.getX(i)));
+    if (jn) { m.material = bahanPolisi(new THREE.Vector3(bb.max.x, bb.max.y, bb.max.z), jn); }
+    { const b = new Bentuk(), w = Math.min(1.18, lb * 2 - .1); /* batang lampu selebar atap: kaki, rumah lampu, pengeras suara di tengah */ b.bahan(.35, .5); for (const s of [-1, 1]) b.kotak(s * w * .36, at - .02, zc, .1, .05, .26, '#22252b'); b.kotak(0, at + .025, zc, w, .04, .26, '#2b2f36'); b.bahan(.15, .2); b.kotak(0, at + .06, zc, .22, .09, .22, '#e8ebee'); b.bahan(.5, .4); for (let i = 0; i < 4; i++) b.kotak(0, at + .075 + i * .018, zc + .112, .18, .006, .004, '#3a3f45');
+      /* tanduk depan dari pipa hitam, antena di belakang, lampu sorot di tiang kaca */ b.bahan(.5, .5); for (const s of [-1, 1]) { b.pipa([s * .42, .3, zd + .04], [s * .42, .74, zd + .07], .028, '#17191c', 7); b.pipa([s * .42, .74, zd + .07], [s * .62, .7, zd - .08], .024, '#17191c', 6); } b.pipa([-.42, .74, zd + .07], [.42, .74, zd + .07], .028, '#17191c', 7); b.pipa([-.42, .5, zd + .055], [.42, .5, zd + .055], .022, '#17191c', 6);
+      b.pipa([.3, at - .04, zc - .5], [.32, at + .78, zc - .62], .006, '#0c0d0f', 4); b.putar(.3, at - .06, zc - .5, [[.025, 0], [.02, .05]], 6, '#17191c'); const t = new THREE.Mesh(b.jadi(), this.D.mat.polos); t.castShadow = true; g.add(t); }
     /* lampu isyarat polisi berwarna biru di kedua sisi (UU 22 Tahun 2009 Pasal 59 ayat 5) */
-    if (!this.kotak) { this.kotak = new THREE.CapsuleGeometry(.062, .28, 4, 10).rotateZ(Math.PI / 2).scale(1, 1, 1.35); } const st = [-1, 1].map(q => { const l = new THREE.Mesh(this.kotak, new THREE.MeshBasicMaterial({ color: new THREE.Color('#2a6bff').multiplyScalar(2.2) })); l.position.set(q * .32, at + .105, -.12); g.add(l); return l; });
-    g.visible = false; this.scene.add(g); return { tipe: 'patroli', hl: 2.25, hw: .95, g, st, strobo: new Strobo(g, st, [[-.32, at + .1, -.12], [.32, at + .1, -.12]], [[-.42, .52, bb.max.z + .02], [.42, .52, bb.max.z + .02]]) };
+    if (!this.kotak) { this.kotak = new THREE.CapsuleGeometry(.062, .28, 4, 10).rotateZ(Math.PI / 2).scale(1, 1, 1.35); } const xl = Math.min(.36, lb - .22), st = [-1, 1].map(q => { const l = new THREE.Mesh(this.kotak, new THREE.MeshBasicMaterial({ color: new THREE.Color('#2a6bff').multiplyScalar(2.2) })); l.position.set(q * xl, at + .105, zc); g.add(l); return l; });
+    g.visible = false; this.scene.add(g); return { tipe: 'patroli', jn, hl: Math.max(2.25, zd + .1), hw: Math.max(.95, bb.max.x), g, st, putar: m.material.userData.putar, rR: m.geometry.userData.rR || .32, strobo: new Strobo(g, st, [[-xl, at + .1, zc], [xl, at + .1, zc]], [[-.42, .52, zd + .02], [.42, .52, zd + .02]]) };
   }
   // kendaraan taktis satuan berseragam hitam
   rantis() {
-    const g = new THREE.Group(), m = new THREE.Mesh(rantisBentuk().jadi(), this.D.mat.polos); m.castShadow = true; g.add(m);
-    if (!this.kotak) { this.kotak = new THREE.CapsuleGeometry(.062, .28, 4, 10).rotateZ(Math.PI / 2).scale(1, 1, 1.35); } const st = [-1, 1].map(q => { const l = new THREE.Mesh(this.kotak, new THREE.MeshBasicMaterial({ color: new THREE.Color('#2a6bff').multiplyScalar(2.2) })); l.position.set(q * .4, 2.33, .72); l.scale.setScalar(1.25); g.add(l); return l; });
-    g.visible = false; this.scene.add(g); return { tipe: 'rantis', hl: 2.8, hw: 1.08, g, st, strobo: new Strobo(g, st, [[-.4, 2.36, .72], [.4, 2.36, .72]], [[-.6, .96, 2.68], [.6, .96, 2.68]], 1.15) };
+    const g = new THREE.Group(), b = rantisBentuk(), m = new THREE.Mesh(bentukPustaka('', { b, cat: '#ffffff' }), bahanPustakaPutar()); m.geometry.userData.rR = .56; m.castShadow = true; g.add(m);
+    if (!this.kotak) { this.kotak = new THREE.CapsuleGeometry(.062, .28, 4, 10).rotateZ(Math.PI / 2).scale(1, 1, 1.35); } const st = [-1, 1].map(q => { const l = new THREE.Mesh(this.kotak, new THREE.MeshBasicMaterial({ color: new THREE.Color('#2a6bff').multiplyScalar(2.2) })); l.position.set(q * .42, 2.44, .5); l.scale.setScalar(1.3); g.add(l); return l; });
+    g.visible = false; this.scene.add(g); return { tipe: 'rantis', hl: 2.8, hw: 1.1, g, st, putar: m.material.userData.putar, rR: .56, strobo: new Strobo(g, st, [[-.42, 2.47, .5], [.42, 2.47, .5]], [[-.46, 1.05, 2.72], [.46, 1.05, 2.72]], 1.15) };
   }
   // motor trail dinaiki dua petugas berseragam hitam
   trail() { const q = this.peran.trailBaru(); q.g.visible = false; this.scene.add(q.g); return { tipe: 'trail', jenis: 'polisi', hl: 1.05, hw: .42, g: q.g, st: q.st, strobo: q.strobo }; }
@@ -69,8 +74,9 @@ export class Hukum {
     const lebih = Math.max(0, N.bintang - 1), perlu = !aktif ? [] : tk >= 3 ? ['rantis', 'patroli', 'trail', 'patroli'].slice(0, 2 + lebih) : tk === 2 ? ['rantis', 'trail'].slice(0, 1 + lebih) : ['patroli', 'patroli'].slice(0, lebih);
     if (aktif && k.t > 4 && (this.tg -= dt) < 0) { const ada = {}; for (const u of this.U) ada[u.tipe] = (ada[u.tipe] || 0) + 1; const kurang = perlu.find(t => ada[t] > 0 ? (ada[t]--, false) : true); this.tg = 1; if (kurang) { if (tk >= 3 && !this.semua) { this.semua = 1; this.jalanan.kabar('Kamu buron. Semua satuan dikerahkan', 2800); } this.tg = tk >= 3 ? 3.5 : 6; this.datang(kurang); } } if (!aktif) this.semua = 0;
     if (this.tbT > 0) this.tbT -= dt; this.vm = Math.max(Math.abs(peran.M.v), (this.vm || 0) - dt * 5); /* laju motor sesaat sebelum tersentuh */ 
+    const sudahPutar = new Set(); /* mobil patroli sejenis memakai satu bahan, jadi sudut rodanya dimajukan sekali saja per langkah */
     for (const u of this.U.slice()) {
-      if (!Number.isFinite(u.x + u.z + u.r + u.v)) { this.lepas(u); continue; } u.t += dt; const dp = Math.hypot(P.x - u.x, P.z - u.z); u.strobo.nyala(performance.now(), u); if (aktif && dp < 110) peran.suara.sirine(dp, u, 1);
+      if (!Number.isFinite(u.x + u.z + u.r + u.v)) { this.lepas(u); continue; } u.t += dt; if (u.putar && !sudahPutar.has(u.putar) && sudahPutar.add(u.putar)) u.putar.value = (u.putar.value + Math.max(-.52, Math.min(.52, (u.v || 0) * dt / (u.rR || .4))) + 6.2831853) % 6.2831853; /* roda berputar sesuai laju */ const dp = Math.hypot(P.x - u.x, P.z - u.z); u.strobo.nyala(performance.now(), u); if (aktif && dp < 110) peran.suara.sirine(dp, u, 1);
       if (peran.adegan) { u.v = 0; continue; }
       if (!aktif) { this.tumbuk(u); if (u.px === undefined) { u.px = u.x + Math.sin(u.r + 2.6) * 180; u.pz = u.z + Math.cos(u.r + 2.6) * 180; u.rt = null; } u.pergi += dt; peran.setir(u, u.px, u.pz, dt, 12); if (u.pergi > 14 || dp > 150) this.lepas(u); continue; }
       u.px = undefined; u.pergi = 0; const lihat = !!k.lihat, c = k.cari && Number.isFinite(k.cari.x + k.cari.z) ? k.cari : null, tx = lihat ? P.x : c ? c.x : k.lx ?? P.x, tz = lihat ? P.z : c ? c.z : k.lz ?? P.z;

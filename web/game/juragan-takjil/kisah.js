@@ -35,6 +35,15 @@ export const RUMAHKU = {
   atap: { n: 'Tambal atap bocor', h: 400000, k: 'Tidur nyenyak. Tiap pagi badanmu lebih segar' }, dapur: { n: 'Betulkan dapur', h: 900000, k: 'Nyak bisa bantu masak. Bahan lebih hemat 5%', p: 'atap' }, kamar: { n: 'Kamar untuk Dinda', h: 750000, k: 'Dinda membantumu malam hari. Waktu malam tambah 1 jam', p: 'atap' },
   cat: { n: 'Cat dan pagar', h: 1200000, k: 'Rumah enak dilihat. Bintang naik', p: 'atap' }, teras: { n: 'Warung depan rumah', h: 3000000, k: 'Nyak jaga warung, hasil sekitar Rp90.000 sehari', p: 'dapur' }, tingkat: { n: 'Lantai dua, dua kamar kos', h: 12000000, k: 'Uang kos sekitar Rp260.000 sehari', p: 'teras' },
 };
+// Perubahan yang tampak dari tiap perbaikan rumah. Isinya harus sama dengan bentuk yang digambar di rumah.js (luar) dan griya.js (dalam)
+export const PERUBAHAN = {
+  atap: { ringkas: 'Genteng merah, plafon bersih, ember hilang', luar: ['Seng karatan yang berlubang diganti genteng merah', 'Terpal biru dan batu penindihnya dilepas'], dalam: ['Plafon jadi putih bersih, noda rembesan hilang', 'Ember penampung bocor di lantai tidak perlu lagi'] },
+  dapur: { ringkas: 'Bangunan dapur di samping, meja keramik, lemari gantung', luar: ['Ada bangunan dapur baru di sisi kiri rumah, lengkap dengan cerobong asap', 'Jendela depan sebelah kiri menyala terang'], dalam: ['Meja kayu diganti meja dapur dengan lemari bawah berpintu hijau', 'Dinding berjelaga jadi keramik putih hijau, ditambah lemari gantung'] },
+  kamar: { ringkas: 'Jendela kaca bergorden, meja belajar Dinda', luar: ['Jendela kamar yang ditutup papan diganti jendela kaca bergorden merah muda', 'Ada kotak bunga di bawah jendela'], dalam: ['Gorden jendela kamar jadi merah muda', 'Dinda punya meja belajar di bawah jendela, rak buku, dan gambar yang ditempel di dinding'] },
+  cat: { ringkas: 'Dinding krem, kusen hijau, pagar putih', luar: ['Dinding kusam bertambal dicat krem, kusen dan pintu dicat baru', 'Pagar kayu putih dan dua pot tanaman di depan'], dalam: ['Dinding dalam dicat krem terang', 'Kusen jendela dan pintu jadi hijau'] },
+  teras: { ringkas: 'Warung bertenda merah putih di depan', luar: ['Warung kecil di depan rumah dengan tenda merah putih', 'Etalase berisi toples dan rencengan jajanan'], dalam: ['Kardus stok warung dan toples ditumpuk dekat pintu depan'] },
+  tingkat: { ringkas: 'Dua lantai, balkon, tangga kos di samping', luar: ['Rumah jadi dua lantai dengan balkon berpagar', 'Dua pintu kamar kos di atas dan tangga besi di samping kanan', 'Jemuran penghuni kos di balkon'], dalam: [], catatan: 'Bagian dalam rumah tidak berubah. Kamar kos ada di lantai atas dan tangganya di luar.' },
+};
 export const HADIAH = [['modal', 100, 'Tambahan modal', 'Rp100.000 langsung masuk ke uangmu'], ['servis', 120, 'Voucher servis motor Babeh', 'Satu tingkat servis gratis, senilai sampai Rp500.000'], ['bahan', 180, 'Bahan bangunan', 'Potongan Rp400.000 untuk perbaikan rumah berikutnya'], ['bensin', 40, 'Bensin penuh', 'Besok berangkat dengan tangki penuh'], ['mutu', 60, 'Bahan bagus sehari', 'Besok pakai bahan bagus dengan harga biasa'], ['stiker', 150, 'Stiker racing', 'Garis kuning putih di motormu. Gaya dulu, kencang belakangan']];
 const rata = U => { const b = U.lakuH || []; return b.length ? b.reduce((a, c) => a + c, 0) / b.length : 28; };
 export const MISI = {
@@ -44,9 +53,9 @@ export const MISI = {
 };
 const BAB = [[U => U.kios || U.lanjut, 'Bab 4, Jadi orang besar'], [U => U.level >= 4 || U.uang > 6e6, 'Bab 3, Kios Babeh'], [U => U.rmh.atap || U.level >= 2, 'Bab 2, Bangkit pelan-pelan'], [() => 1, 'Bab 1, Bertahan dulu']];
 const BABAK = [ // cerita kecil di malam hari
-  { id: 'buku', sy: U => U.hari >= 1, j: 'Buku resep Babeh', t: () => 'Malam itu kamu membuka buku resep Babeh. Halamannya lengket kena santan. Di sampul dalam ada tulisannya, "Kalau rugi, jangan kurangi gulanya. Kurangi gengsinya."', p: 20 },
+  { id: 'buku', sy: U => U.hari >= 2, j: 'Buku resep Babeh', t: () => 'Malam itu kamu membuka lagi buku resep Babeh. Di sampul dalam ada tulisan tangannya, "Kalau rugi, jangan kurangi gulanya. Kurangi gengsinya."', p: 20 },
   { id: 'bocor', sy: U => U.hari >= 2 && !U.rmh.atap, j: 'Hujan di dalam rumah', t: () => 'Ember di ruang tengah penuh lagi. Dinda memindahkan buku sekolahnya ke atas lemari tanpa disuruh. Kamu bisa menambal atap dari menu <b>Rumah</b>.' },
-  { id: 'atap', sy: U => U.rmh.atap, j: 'Tidur tanpa ember', t: () => 'Semalaman hujan turun, dan tidak ada yang terbangun. Paginya Nyak menjemur ember itu, lalu menanam cabai di dalamnya.', p: 25 },
+  { id: 'atap', sy: U => U.rmh.atap, j: 'Tidur tanpa ember', t: () => 'Semalaman hujan turun, dan tidak ada yang terbangun. Ember di ruang tengah sekarang jadi pot cabai Nyak.', p: 25 },
   { id: 'mesin', sy: U => (U.svm[0].mesin || 0) >= 1, j: 'Di bawah jok motor', t: () => 'Waktu motor Babeh dibuka, montirnya menemukan kunci pas dan selembar nota lama. Montir itu ternyata langganan kolak Babeh. Dia mengembalikan Rp50.000.', f: U => { U.uang += 50000; } },
   { id: 'rasa', sy: U => U.total >= 150, j: 'Rasanya sama', t: () => 'Seorang ibu makan kolakmu sambil berdiri, lama sekali. "Ini rasanya sama seperti punya babehmu," katanya. Besoknya dia datang bawa empat tetangga.', p: 30, f: U => { U.nama = Math.min(100, U.nama + 4); } },
   { id: 'dapur', sy: U => U.rmh.dapur, j: 'Nyak bangun lebih pagi', t: () => 'Sejak dapurnya dibetulkan, Nyak bangun lebih pagi dari kamu. Kelapa sudah diparut sebelum kamu sempat minta tolong.', p: 25 },
@@ -57,6 +66,48 @@ const BABAK = [ // cerita kecil di malam hari
   { id: 'lunas', sy: U => U.rumah, j: 'Surat rumah', t: () => 'Surat rumah itu akhirnya kamu taruh di pangkuan Nyak. Beliau membacanya dua kali, lalu melipatnya bersama foto Babeh.', p: 60 },
   { id: 'bos', sy: (U, u) => u.kaya() >= 7e7, j: 'Dipanggil Bos', t: () => 'Tukang parkir yang dulu menagih kamu dua ribu sekarang memanggilmu Bos. Kamu tetap bayar dua ribu, dan titip satu bungkus kolak.', p: 60 },
 ];
+// ---------- cerita utama 30 hari, "Porsi ke-31" ----------
+// Semua teks tinggal di kode dan dipilih dari hari permainan, jadi data simpan pemain tidak bertambah.
+const BAGIAN = [[7, 'Gerobak Babeh'], [14, 'Satu bangku kosong'], [21, 'Orang yang paling akhir pulang'], [30, 'Giliranmu memegang centong']];
+const RENCANA = [ // [kegiatan pagi yang boleh dilewati, saran jualan]
+  ['', 'Beli bahan di Pasar Kemiri. Coba jual lima porsi kolak di Masjid di Margonda. Sisihkan uang untuk belanja besok.'],
+  ['ikut bongkar muat sayur', 'Lihat berapa porsi yang laku kemarin. Pakai angka itu sebagai patokan belanja supaya tidak banyak yang tersisa.'],
+  ['cuci motor pelanggan', U => U.level >= 1 ? 'Kamu sudah Pedagang Tetap. Menu Alat usaha terbuka di rumah malam ini.' : 'Untuk naik ke level Pedagang Tetap, sapa tiga orang di jalan dan jual total 30 porsi. Penjualan dihitung sejak hari pertama.'],
+  ['cek lokasi dekat stasiun', 'Di Stasiun Depok Baru, siapkan gorengan sebelum penumpang turun dari kereta.'],
+  ['pungut botol bekas', 'Kembali ke lapak lama supaya pembeli jadi langganan, atau coba tempat baru.'],
+  ['antar penumpang', 'Pilih jualan dekat rumah atau di mal. Hitung apakah tambahan penjualan di mal cukup untuk menutup biaya sewa dan bensin.'],
+  ['cek uang untuk rumah', U => U.rmh.atap && U.alat.meja ? 'Sisihkan uang untuk tagihan hari Minggu. Sisanya bisa ditabung untuk kios.' : 'Sisihkan uang untuk tagihan hari Minggu. Kalau sisanya cukup, pilih mau menambal atap atau membeli meja pertama.'],
+  ['cek rute ke Balai Kota', 'Kalau ada pesanan 40 porsi dari Balai Kota, kamu bisa menerimanya untuk menambah omzet. Kalau kamu menolak atau tidak ada pesanan, jualan seperti biasa.'],
+  ['racik minuman', 'Jual es buah di depan Margo Siti. Hitung berapa untungmu setelah bayar sewa.'],
+  ['sebar brosur', 'Pilih bahan biasa supaya modal tidak cepat habis, atau bahan bagus untuk menarik lebih banyak pembeli.'],
+  ['cari tempat yang lebih luas', 'Kalau sudah punya meja, coba gelar di samping gerobak. Jika tempatnya sempit, layani pembeli dari gerobak.'],
+  ['antar tiga paket', 'Dekat kampus biasanya ramai lebih awal. Kalau baru buka lapak menjelang magrib, coba dekat masjid.'],
+  ['cek biaya bazar', 'Ikut bazar kalau sudah buka dan modalmu cukup. Kalau belum, jualan di tempat langganan.'],
+  ['cek rute pulang', 'Sisihkan dulu uang untuk tagihan hari Minggu. Kalau stok habis, pilih mau tutup lapak atau belanja lagi untuk pembeli terakhir.'],
+  ['cuci piring di warteg', 'Buka buku kas minggu lalu. Pilih satu pengeluaran besar yang bisa kamu kurangi hari ini.'],
+  ['cek prakiraan hujan', 'Gunakan tenda atau terpal kalau sudah punya. Kalau perlu beli terpal, sisihkan uangnya sebelum menambah stok.'],
+  ['antar dua galon', 'Bawa menu yang paling disukai pembeli di lapak langgananmu. Saat tutup, hitung sisanya.'],
+  ['antar pesanan makanan', 'Kirim pesanan toko online sebelum pukul 17.00. Kalau tidak ada pesanan, layani pembeli yang mengantre di lapak.'],
+  ['cek harga bahan', 'Pilih resep yang sudah kamu kuasai atau coba satu menu baru kalau tersedia.'],
+  ['bantu bongkar sayur', 'Cari tempat teduh. Kalau punya tenda, perhatikan apakah pembeli tetap datang saat hujan.'],
+  ['cek tagihan rumah', 'Sisa takjil bisa kamu bagikan di masjid. Kalau punya kulkas, pilihan lainnya adalah menyimpan sebagian untuk besok.'],
+  ['cek resep kolak', 'Jual kolak Babeh di dekat masjid. Kalau ada sisa, kamu bisa membagikannya dalam perjalanan pulang.'],
+  ['cek modal di pasar', 'Harga bahan naik lagi. Kurangi belanja atau bawa stok sebanyak biasanya kalau permintaan masih tinggi.'],
+  ['bandingkan harga alat', U => U.alat.lebar ? 'Tenda lebar sudah terpasang. Sisa uang bisa langsung ditabung untuk kios.' : 'Tenda lebar bisa menarik lebih banyak pembeli. Kalau uang sewa kios hampir terkumpul, pembelian tenda bisa ditunda.'],
+  ['sebar brosur', 'Kembali ke lapak favoritmu. Kalau ada pesaing, pilih mau bertahan atau pindah.'],
+  ['cek jalan ke masjid', 'Hari Jumat biasanya ramai. Buka lapak lebih awal supaya sempat melayani pembeli yang mengantre.'],
+  ['antar penumpang', 'Sebagian pelanggan di stasiun mulai mudik. Coba jualan di mal atau dekat masjid.'],
+  ['cek tagihan Minggu terakhir', 'Sebelum membeli alat, sisihkan uang untuk kebutuhan rumah dan belanja bahan dua sore terakhir.'],
+  ['ambil pekerjaan singkat', U => U.kios ? 'Kios sudah disewa. Sisihkan modal untuk jualan setelah Lebaran.' : 'Hitung berapa lagi yang kamu butuhkan untuk menyewa kios.'],
+  ['menikmati pagi di rumah', U => U.kios ? 'Ini jualan terakhir Ramadan ini. Setelah tutup, cek rekap dan pulang lebih awal.' : 'Setelah jualan terakhir, cek rekap. Kamu bisa menyewa kios kalau uangnya cukup atau membawa pulang sisa modal.'],
+];
+const NYAK31 = 'Nyak tertawa. "Dulu Babeh pernah pulang habis nganter tiga puluh mangkuk kolak. Pas dia buka panci, udah kosong. Sejak itu, kalau ada pesanan tiga puluh mangkuk, Nyak masak tiga puluh satu. Yang satu Nyak sisihin buat Babeh."';
+const UTAMA = { // adegan keluarga di malam hari ke-1, 7, 14, dan 21
+  1: ['Tiga puluh satu mangkuk', () => 'Di pinggir halaman buku resep Babeh, Dinda mengenali tulisan tangan Nyak. "Kak, pesanannya cuma tiga puluh mangkuk. Kenapa Nyak masak tiga puluh satu?"<br><br>Ia mencoba membalik halaman. "Waduh, lengket kena santan."'],
+  7: ['Nota di balik sampul', U => `${U.rmh.atap ? 'Nyak menanam cabai di ember yang dulu dipakai untuk menampung air hujan.' : 'Atap masih bocor. Dinda membungkus bukunya dengan plastik.'}<br><br>Di balik sampul buku resep Babeh, Dinda menemukan selembar nota. Tulisannya masih jelas. "Tiga puluh dibayar lunas."`],
+  14: ['Bangku kosong', () => 'Dinda menggambar sebuah bangku kosong di samping gerobak. "Kakak tahu siapa yang belum makan kalau semua pelanggan udah pulang?"'],
+  21: ['Yang ketiga puluh satu', () => NYAK31],
+};
 export function lengkapi(U) { // simpanan lama tetap jalan
   U.av = U.av || { id: 'anto', nm: 'Anto', w: '' }; U.poin = U.poin || 0; U.sv = U.sv || {}; svOf(U); mdOf(U); U.rmh = U.rmh || {}; U.baca = U.baca || []; U.lakuH = U.lakuH || []; U.pernah = U.pernah || Object.keys(U.setia || {}); U.vc = U.vc || {}; if (!U.misi) acakMisi(U); return U;
 }
@@ -72,11 +123,22 @@ export const KISAH = {
       ['rumah', 'Dua bulan lalu', 'Babeh meninggal. Dua puluh tahun beliau jualan takjil di Margonda, dan dari situlah kalian makan, sekolah, dan mencicil rumah ini.'],
       ['motor', 'Yang ditinggalkan', 'Motor tua yang kadang mogok, buku resep yang lengket kena santan, atap yang bocor, dan cicilan rumah tiap hari Minggu.'],
       ['dapur', 'Mau tidak mau', `Uang di kaleng biskuit tinggal ${this.rp(300000)}. Ramadan mulai besok, dan orang Margonda masih mencari kolak Babeh. Kamu yang harus berangkat.`],
+      ['rumah', 'Yang diminta Dinda', 'Nyak ingin usaha keluarga jalan lagi. Dinda cuma ingin buka puasa bertiga denganmu dan Nyak, sekali saja selama Ramadan ini.'],
       ['kios', 'Kios Babeh', `Kios Babeh masih kosong. Pak Haji Darwis menunggu sampai malam takbiran. "Kumpulkan ${this.rp(20000000)}, kios itu saya sewakan ke kamu, bukan ke orang lain."`]]; let i = 0;
     const g = () => { const [s, j, t] = S[i]; this.sorot(s); this.buka(`<p class="atas">${i + 1} dari ${S.length}</p><h2 class="tebal">${j}</h2><p>${t}</p><button class="tombol" id="inf">${i === S.length - 1 ? 'Mulai hari pertama' : 'Lanjut'}</button>${i < S.length - 1 ? '<button class="tautan" id="lwt">Lewati cerita</button>' : ''}`, 1); $id('inf').onclick = () => { this.suara.klik(); if (++i < S.length) g(); else { this.sorot(''); lanjut(); } }; const l = $id('lwt'); if (l) l.onclick = () => { this.sorot(''); lanjut(); }; }; g();
   },
+  // saran jualan hari ini di layar rencana pagi. Berhenti saat pemain masuk main bebas
+  rencanaHtml() { const U = this.U, h = U.hari; if (U.lanjut || h < 1 || h > RENCANA.length) return ''; const [pg, sr] = RENCANA[h - 1], s = typeof sr === 'function' ? sr(U) : sr, bg = BAGIAN.find(b => h <= b[0])[1]; return `<div class="ajar rcn"><b>${bg}. Saran hari ini</b><span>${s}</span>${h >= 2 && pg ? `<small>Kalau mulai pagi, kamu bisa ${pg}. Boleh dilewati.</small>` : ''}</div>`; },
+  // penutup cerita: dipakai di malam takbiran, atau lebih awal kalau kios sudah disewa dan pemain memilih melihat hasil akhir
+  penutup(lanjut) {
+    const U = this.U, S = []; if (U.hari < 21) S.push(['Yang ketiga puluh satu', NYAK31]);
+    S.push([U.kios ? 'Papan nama Babeh' : 'Gerobak di teras', `${U.kios ? 'Nyak membalik papan nama Babeh. Di belakangnya masih ada coretan tinggi badanmu waktu kecil.' : 'Nyak mengelap gerobak di teras. "Besok kita pikirin lagi tempat jualannya. Sekarang masuk dulu."'}<br><br>Malam itu, kalian bertiga akhirnya duduk bersama. Nyak menaruh semangkuk kolak di meja. Sejak sore, ia sudah menyisihkannya untukmu.`]);
+    S.push(['Porsi ke-31', 'Dinda menggeser mangkuk itu ke depanmu. "Porsi ke-31, Kak."<br><br>"Kok buat aku?"<br><br>"Ya siapa lagi yang pulang paling akhir? Sini, kita makan bertiga."']);
+    let i = 0; const g = () => { const [j, t] = S[i]; this.info(j, t, () => (++i < S.length ? g() : lanjut())); }; g();
+  },
   babak(lanjut) { // satu cerita tiap malam
-    const U = this.U, b = BABAK.find(q => !U.baca.includes(q.id) && q.sy(U, this)); if (!b || U.ceritaH === U.hari) return lanjut(); U.baca.push(b.id); U.ceritaH = U.hari; if (b.f) b.f(U); if (b.p) U.poin += b.p; this.simpan(); if (b.P) return this.pilih(b.j, b.t(U), b.P.map(([n, f]) => [n, () => { const t = f(U); this.simpan(); this.info(b.j, t, lanjut); }])); this.info(b.j, b.t(U) + (b.p ? `<br><b class="poin">+${b.p} poin</b>` : ''), lanjut);
+    const U = this.U, m = !U.lanjut && UTAMA[U.hari]; if (m && U.ceritaH !== U.hari) { U.ceritaH = U.hari; this.simpan(); return this.info(m[0], m[1](U), lanjut); }
+    const b = BABAK.find(q => !U.baca.includes(q.id) && q.sy(U, this)); if (!b || U.ceritaH === U.hari) return lanjut(); U.baca.push(b.id); U.ceritaH = U.hari; if (b.f) b.f(U); if (b.p) U.poin += b.p; this.simpan(); if (b.P) return this.pilih(b.j, b.t(U), b.P.map(([n, f]) => [n, () => { const t = f(U); this.simpan(); this.info(b.j, t, lanjut); }])); this.info(b.j, b.t(U) + (b.p ? `<br><b class="poin">+${b.p} poin</b>` : ''), lanjut);
   },
   // ---------- misi dan poin ----------
   misiHtml(N) { const U = this.U; return `<div class="tugasL"><b>Misi hari ini, dapat poin</b>${U.misi.map(k => { const m = MISI[k], [a, b] = N ? m.f(N, U, this.KM) : [0, 1], ok = N && a >= b; return `<span class="${ok ? 'ok' : ''}">${m.t(U)}${ok ? ', beres' : ` (+${m.p} poin)`}</span>`; }).join('')}</div>`; },
@@ -95,7 +157,7 @@ r_motorku() { // malam hari montir dipanggil ke rumah, siang hari lebih murah di
   // ---------- rumah ----------
   hargaRumah(k, toko) { return Math.max(50000, Math.round(RUMAHKU[k].h * (toko ? .9 : 1) / 1000) * 1000 - (this.U.vc.bahan ? 400000 : 0)); },
   r_rumahku() {
-    const U = this.U, R = U.rmh, n = Object.keys(R).filter(k => R[k]).length; this.daftar('Rumah Babeh', `${['Atapnya bocor di tiga tempat dan catnya mengelupas.', 'Sudah tidak bocor. Pelan-pelan jadi rumah lagi.', 'Mulai terasa seperti rumah yang dulu.', 'Tetangga mulai ikut betulkan rumahnya juga.', 'Babeh pasti senang melihatnya.', 'Rumah paling ramai di gang ini.', 'Tidak ada yang menyangka dulu atapnya bocor.'][n]} Kalau beli sendiri di <b>toko bangunan</b> siang hari, harganya 10% lebih murah. ${U.vc.bahan ? '<b>Potongan bahan bangunan Rp400.000 siap dipakai.</b>' : ''}`, `<div id="fotoRumah"></div>${Object.entries(RUMAHKU).map(([k, r]) => this.beliHtml(k, r.n, r.k, this.hargaRumah(k), R[k], !R[k] && r.p && !R[r.p] ? `Setelah ${RUMAHKU[r.p].n.split(' ')[0].toLowerCase()} ${({ atap: 'atap', dapur: 'dapur', teras: 'warung' })[r.p]}` : '')).join('')}`, () => { this.fotoRumah($id('fotoRumah')); this.kartu.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const k = b.dataset.b, h = this.hargaRumah(k); this.beliAset(h, () => { R[k] = U.hari; U.vc.bahan = 0; if (k === 'cat') U.nama = Math.min(100, U.nama + 6); this.terapkan(); }, () => this.r_rumahku()); }); });
+    const U = this.U, R = U.rmh, n = Object.keys(R).filter(k => R[k]).length; this.daftar('Rumah Babeh', `${['Atapnya bocor di tiga tempat dan catnya mengelupas.', 'Sudah tidak bocor. Pelan-pelan jadi rumah lagi.', 'Mulai terasa seperti rumah yang dulu.', 'Tetangga mulai ikut betulkan rumahnya juga.', 'Babeh pasti senang melihatnya.', 'Rumah paling ramai di gang ini.', 'Tidak ada yang menyangka dulu atapnya bocor.'][n]} Kalau beli sendiri di <b>toko bangunan</b> siang hari, harganya 10% lebih murah. ${U.vc.bahan ? '<b>Potongan bahan bangunan Rp400.000 siap dipakai.</b>' : ''}`, `<div id="fotoRumah"></div>${Object.entries(RUMAHKU).map(([k, r]) => this.beliHtml(k, r.n, `${r.k}. ${PERUBAHAN[k].ringkas}`, this.hargaRumah(k), R[k], !R[k] && r.p && !R[r.p] ? `Setelah ${RUMAHKU[r.p].n.split(' ')[0].toLowerCase()} ${({ atap: 'atap', dapur: 'dapur', teras: 'warung' })[r.p]}` : '')).join('')}`, () => { this.fotoRumah($id('fotoRumah')); this.kartu.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const k = b.dataset.b, h = this.hargaRumah(k); let jadi = 0; this.beliAset(h, () => { R[k] = U.hari; U.vc.bahan = 0; if (k === 'cat') U.nama = Math.min(100, U.nama + 6); this.terapkan(); jadi = 1; }, () => jadi && this.tunjukRenov ? this.tunjukRenov(k, () => this.r_rumahku()) : this.r_rumahku()); }); });
   },
   hasilRumah() { const R = this.U.rmh; return (R.teras ? 90000 : 0) + (R.tingkat ? 260000 : 0); },
   nilaiKisah() { const U = this.U; return Object.keys(U.rmh || {}).reduce((s, k) => s + (U.rmh[k] ? RUMAHKU[k].h * .7 : 0), 0) + Object.keys(SERVIS).reduce((s, k) => s + SERVIS[k].h.slice(0, svOf(U)[k] || 0).reduce((a, b) => a + b, 0) * .4, 0); },

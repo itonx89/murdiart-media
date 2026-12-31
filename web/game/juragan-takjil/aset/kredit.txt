@@ -7,6 +7,9 @@ Ikon media sosial: Simple Icons, CC0. Logo milik perusahaannya masing-masing
 Gerak baku hantam: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 Suara orang dan suara kota: dibuat dengan AI (ElevenLabs), sirine dibuat dengan kode
 
+Motor bebek dan motor matik, mobil SUV listrik, MPV besar, truk engkel bak kayu, topi dinas petugas, kepala dan rambut orang, pohon (trembesi, mangga, pisang, kelapa), gerobak bakso, tenda pecel lele, kios kopi, gerai minuman, warung, becak, payung pasar, karung, peti, bangku dan kursi plastik, tabung gas, dan galon: "Asia 3D Assets" oleh PandhuWibowo, https://github.com/PandhuWibowo/asia-3d-assets, lisensi Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Sudah diubah: bentuknya disederhanakan, gambarnya dikecilkan, dan warna motor dibuat bisa diganti per kendaraan. Foto bahan di dalamnya (kayu, kulit pohon, logam) dari Poly Haven, CC0. Kepala dibuat pembuat paketnya dari campuran wajah Microsoft Rocketbox (MIT), bukan wajah orang sungguhan.
+
 Model kendaraan, lisensi Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
 Semuanya sudah diubah: disederhanakan, diganti warna, dan tanda mereknya dihapus.
 
@@ -22,6 +25,4 @@ Semuanya sudah diubah: disederhanakan, diganti warna, dan tanda mereknya dihapus
 - "'90 Light Commercial Truck - Low poly model" oleh Daniel Zhabotinsky, https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa
 - "indonesian bus Ecoline" oleh agungkuncoro13021986, https://sketchfab.com/3d-models/fda12812ab1147b79c1a6c7aa3adc5f8
 - "Suzuki Carry Minivan" oleh ProPolyModels, https://sketchfab.com/3d-models/5c0007c0c6ed4d298b8c80646efa09d2
-- "SYM E-SR 110 Moped (Honda EX5)" oleh Bandit.545, https://sketchfab.com/3d-models/518a7d5a4a0b41218650ee0823320f5a
-- "TVS Jupiter Grande Scooter" oleh Shyam Barange, https://sketchfab.com/3d-models/ec06d06938f24660bb244712ac82f1ad
 - "SM Vintage Scooter 01 A" oleh SANYABEAST, https://sketchfab.com/3d-models/91b031e0cc1b438b8c94bcb6e87aa381
