@@ -16,7 +16,7 @@ export const PASANG = {
 export function tandaKepala(sm) {
   const g = sm.geometry; if (g.userData.pk) return g.userData.pk; const B = sm.skeleton.bones, hd = B.find(b => b.name === 'Bip01_Head'), set = new Set(); hd.traverse(b => { const i = B.indexOf(b); if (i >= 0) set.add(i); });
   const si = g.getAttribute('skinIndex'), sw = g.getAttribute('skinWeight'), n = si.count, K = new Float32Array(n); for (let i = 0; i < n; i++) { let w = 0; for (let c = 0; c < 4; c++) if (set.has(si.getComponent(i, c))) w += sw.getComponent(i, c); K[i] = w > .4 ? 1 : 0; } g.setAttribute('kpl', new THREE.BufferAttribute(K, 1));
-  return g.userData.pk = new THREE.Vector3().setFromMatrixPosition(sm.skeleton.boneInverses[B.indexOf(hd)].clone().invert()).applyMatrix4(sm.bindMatrixInverse);
+  return g.userData.pk = new THREE.Vector3().setFromMatrixPosition(sm.skeleton.boneInverses[B.indexOf(hd)].clone().invert()).applyMatrix4(sm.bindMatrix.clone().invert()); /* bukan bindMatrixInverse: yang itu ikut berubah begitu orangnya digambar di dunia, jadi letaknya meleset puluhan meter dan kepala lama tertarik jadi batang ke langit */
 }
 export class Kepala {
   constructor() { this.G = {}; this.B = {}; this.siap = false; }
