@@ -53,6 +53,9 @@ export class Bekal {
   gantung() { const N = this.N, m = this.bkM(); for (const q of N.bekal.filter(q => !barang(q))) m.push(q); N.bekal = N.bekal.filter(barang); this.bljM().push(...this.blj()); N.blj = []; }
   turunkan() { const N = this.N, m = this.bkM(); while (m.length && !this.penuh()) N.bekal.push(m.shift()); this.blj().push(...this.bljM()); N.bljM = []; return m.length; }
   // belanjaan diserahkan di rumah: yang ditenteng dan yang tergantung di motor ikut dibawa masuk
+  // makanan bungkus yang sedang dibawa, termasuk yang tergantung di motor. Dipakai rumah untuk dikasih ke Nyak atau ditaruh di dapur
+  daftarMk() { const G = new Map(); for (const q of [...this.N.bekal, ...this.bkM()]) if (!barang(q)) G.set(q[0], (G.get(q[0]) || 0) + 1); return [...G]; }
+  ambilMk(nama) { const N = this.N; for (const L of [N.bekal, this.bkM()]) { const i = L.findIndex(q => !barang(q) && (!nama || q[0] === nama)); if (i >= 0) return L.splice(i, 1)[0]; } return null; }
   serahBlj() { const L = [...this.blj(), ...this.bljM()], segar = L.filter(q => !this.basi(q)).map(kd), basi = L.filter(q => this.basi(q)).map(kd); this.N.blj = []; this.N.bljM = []; this.diingatkan = null; return { segar, basi }; }
   sebut(L) { return sebutBlj(L); }
   // dipanggil sesudah dibayar. bungkus boleh dipaksa dengan cr = 1
