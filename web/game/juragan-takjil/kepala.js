@@ -9,6 +9,8 @@ import { bahanKulit, RUPA } from './rupa.js';
 export const PASANG = {
   p1: ['k_man_01', 'r_side_swept', [1, 0, 0], [1, 1, 1]], p2: ['k_man_02', 'r_textured_fringe', [1, 0, 0], [.84, .72, .64]], p3: ['k_man_04', '', [1, 0, 0], [1.3, 1.2, 1.1]], p4: ['k_man_03', '', [1, 0, 0], [1, 1, 1]], p5: ['k_man_01', 'r_brush_up', [1, 0, 0], [1, 1, 1]],
   w1: ['k_woman_01', 'r_bob', [1, 0, 0], [1, 1, 1]], w3: ['k_woman_02', 'r_ponytail', [1, 0, 0], [.86, .77, .71]],
+  // tampang tambahan tokoh utama
+  p6: ['k_man_04', 'r_textured_fringe', [1, 0, 0], [1, 1, 1]], p7: ['k_man_03', 'r_side_swept', [1, 0, 0], [1, 1, 1]], w4: ['k_woman_02', 'r_bob', [1, 0, 0], [1, 1, 1]], w5: ['k_woman_01', 'r_ponytail', [1, 0, 0], [1, 1, 1]],
   // tokoh utama dan petugas. Topi dinas polisi dan Satpol PP dari model petugas di paket aset yang sama, dicocokkan ke kepala ini, tanpa lambang resmi
   pemain: ['k_man_02', 'r_brush_up', [1, 0, 0], [1, 1, 1]], polisi: ['k_man_01', 'topi_polisi', [1, 0, 0], [1, 1, 1]], satpol: ['k_man_03', 'topi_satpol', [1, 0, 0], [1, 1, 1]], palak: ['k_man_01', 'r_textured_fringe', [1, 0, 0], [.88, .8, .74]],
 };

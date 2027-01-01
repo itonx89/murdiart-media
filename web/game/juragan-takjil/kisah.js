@@ -10,7 +10,7 @@ export const AVATAR = [
   { id: 'tari', jd: 'Jago masak', j: 'w2', n: 'Tari', u: '34 tahun', l: 'Biasa masak untuk pengajian. Belum pernah jualan sungguhan.', s: 'Jago dapur', k: 'Sudah bisa bubur sumsum' },
 ];
 // penampilan bebas dipasangkan dengan latar cerita mana pun
-export const TAMPANG = ['p1', 'w1', 'pemain', 'w3', 'p2', 'p3', 'p5', 'w2', 'p4'];
+export const TAMPANG = ['p1', 'w1', 'pemain', 'w3', 'p2', 'p3', 'p5', 'w2', 'p4', 'p6', 'w4', 'p7', 'w5'];
 export const KEPALA = j => j === 'p4' ? null : j === 'p5' ? [[0, 'Tanpa'], [2, 'Peci']] : j === 'w2' ? [[1, 'Jilbab']] : j[0] === 'w' ? [[1, 'Jilbab'], [0, 'Tanpa'], [4, 'Topi']] : [[0, 'Tanpa'], [2, 'Peci'], [4, 'Topi']];
 export const WARNAK = [['#15161a', 'Hitam'], ['#efece4', 'Putih'], ['#33506e', 'Biru tua'], ['#7d4a5a', 'Marun'], ['#4f6b52', 'Hijau'], ['#c9a27a', 'Krem'], ['#b8433a', 'Merah']];
 export const BAJU = [['#8c2430', 'Merah marun'], ['#2f5d8c', 'Biru'], ['#2f7a4d', 'Hijau'], ['#c98b2b', 'Kuning'], ['#5b4b8a', 'Ungu'], ['#2b2e33', 'Hitam'], ['', 'Asli']];

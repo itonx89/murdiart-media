@@ -26,3 +26,5 @@ Semuanya sudah diubah: disederhanakan, diganti warna, dan tanda mereknya dihapus
 - "indonesian bus Ecoline" oleh agungkuncoro13021986, https://sketchfab.com/3d-models/fda12812ab1147b79c1a6c7aa3adc5f8
 - "Suzuki Carry Minivan" oleh ProPolyModels, https://sketchfab.com/3d-models/5c0007c0c6ed4d298b8c80646efa09d2
 - "SM Vintage Scooter 01 A" oleh SANYABEAST, https://sketchfab.com/3d-models/91b031e0cc1b438b8c94bcb6e87aa381
+
+Tangan di tampilan orang pertama: model tangan generik dari WebXR Input Profiles (paket @webxr-input-profiles/assets), lisensi MIT, hak cipta 2019 Amazon, https://github.com/immersive-web/webxr-input-profiles. Sudah diubah: jarinya ditekuk menggenggam setang dan setir.

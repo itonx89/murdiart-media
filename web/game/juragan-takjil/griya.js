@@ -200,7 +200,10 @@ export class Griya {
   hariK() { return this.usaha && this.usaha.U && this.usaha.aktif ? this.usaha.U.hari : Math.floor(Date.now() / 864e5); }
   get K() { const G = this.G; if (!G.kel) G.kel = { ibu: 10, adik: 10, h: 0, d: {}, celeng: 0, lauk: 0 }; const h = this.hariK(); if (G.kel.h !== h) { G.kel.h = h; G.kel.d = {}; } return G.kel; }
   akrab(s, n) { const K = this.K; K[s] = jepit(K[s] + n, 0, 100); }
-  teksAkrab(v) { return v < 20 ? 'biasa saja' : v < 40 ? 'mulai dekat' : v < 60 ? 'hangat' : v < 80 ? 'akrab' : 'sangat akrab'; }
+  teksAkrab(v) { return v < 6 ? 'renggang' : v < 20 ? 'biasa saja' : v < 40 ? 'mulai dekat' : v < 60 ? 'hangat' : v < 80 ? 'akrab' : 'sangat akrab'; }
+  // Sesudah ditangkap polisi, Nyak kecewa beberapa hari. Kedekatan turun jauh, ucapannya pendek, dan baru pulih kalau kamu minta maaf dari hari ke hari.
+  kecewaMulai(sebab, hari = 4) { const K = this.K; K.kecewa = { s: this.hariK() + hari, sebab, maaf: 0 }; this.akrab('ibu', -25); this.akrab('adik', -10); this.simpan(); }
+  kecewa() { const q = this.K.kecewa; return q && this.hariK() <= q.s ? q : null; }
   lewat(m) { const N = this.N; N.menit = Math.min(N.malam ? 1498 : 1080, N.menit + m); }
   kartuNyak() {
     const { N } = this, K = this.K, g = this.ibu.giat, d = K.d, jw = n => this.peran.jiwa(n), U = this.usaha && this.usaha.U && this.usaha.aktif ? this.usaha.U : null, A = [['Makan, bekal, dan titipan', () => { this.tempat().diRumah(this.t, 1); return false; }]];
@@ -211,7 +214,8 @@ export class Griya {
     if (!d.pijit && g.k !== 'tunggu') A.push(['Pijit pundak Nyak, 5 menit', () => { d.pijit = 1; this.lewat(5); this.akrab('ibu', 2); jw(3); return '"Nah, di situ. Pundak Nyak pegal dari pagi." Lima menit yang membuat Nyak tersenyum.'; }]);
     if (!d.cerita && g.k !== 'tunggu') A.push(['Cerita soal jualan', () => { d.cerita = 1; this.akrab('ibu', 1); jw(2); const b = U && U.buku && U.buku[U.buku.length - 1]; return !b ? '"Pelan-pelan saja. Babeh dulu juga mulai dari satu panci."' : b.laba > 0 ? '"Alhamdulillah. Untungnya jangan dihabiskan, sisihkan buat modal besok."' : '"Namanya dagang, ada naik turunnya. Besok dicoba lagi, yang penting jujur."'; }]);
     if (!d.belanja && N.uang >= 20000 && g.k !== 'tunggu') A.push(['Kasih uang belanja Rp20.000', () => { d.belanja = 1; N.uang -= 20000; K.lauk = this.hariK() + 1; this.akrab('ibu', 3); jw(2); this.suara.koin(); return '"Lho, buat apa? Simpan buat modal." Tapi uangnya Nyak terima juga. "Besok Nyak masakin yang enak."'; }]);
-    A.push(['Sudah dulu', () => '']); this.M.v = 0; this.suara.klik(); this.tanya('Nyak', `${g.teks}. Hubunganmu dengan Nyak ${this.teksAkrab(K.ibu)}.`, A);
+    const kc = this.kecewa(); if (kc) { /* Nyak masih kecewa: tidak ada doa, cerita, atau pijit. Yang ada hanya minta maaf, sekali sehari */ for (let i = A.length - 1; i > 0; i--) if (/^(Pamit|Pijit|Cerita)/.test(A[i][0])) A.splice(i, 1); if (!d.maaf) A.splice(1, 0, ['Minta maaf ke Nyak', () => { d.maaf = 1; kc.maaf++; kc.s -= 1; this.akrab('ibu', 4); jw(2); const beres = kc.maaf >= 3 || this.hariK() > kc.s; if (beres) K.kecewa = null; this.simpan(); return beres ? '"Sudah. Jangan diulang." Nyak mengusap kepalamu sebentar, lalu kembali ke pekerjaannya.' : kc.maaf === 1 ? '"Nyak nggak butuh uang banyak. Nyak butuh kamu pulang tiap malam." Nyak belum mau menatapmu.' : '"Kata Babeh dulu, rezeki yang bikin tetangga takut itu bukan rezeki." Suara Nyak mulai melunak.'; }]); }
+    A.push(['Sudah dulu', () => '']); this.M.v = 0; this.suara.klik(); this.tanya('Nyak', kc ? `${g.teks}. Nyak menjawab pendek-pendek dan tidak menatapmu. Dia masih kecewa karena ${kc.sebab}. Hubunganmu dengan Nyak renggang.` : `${g.teks}. Hubunganmu dengan Nyak ${this.teksAkrab(K.ibu)}.`, A);
   }
   kartuDinda() {
     const { N, rp } = this, K = this.K, g = this.adik.giat, d = K.d, jw = n => this.peran.jiwa(n), A = [['Ngobrol', () => { if (!d.ngobrolA) { d.ngobrolA = 1; this.akrab('adik', 1); } return `${satu(this.kataDinda())} kata Dinda.`; }]];
@@ -240,7 +244,7 @@ export class Griya {
     let adik = bl <= 1 ? dow >= 5 ? pil(['gambar', 'congklak', 'pr'], 11 + bl) : 'sekolah' : bl === 2 ? pil(['pr', 'gambar', 'congklak'], 13) : bl === 3 ? pil(['bantu', 'congklak', 'tpa'], 14) : bl === 4 ? pil(['pr', 'gambar', 'pr'], 15) : 'bobo';
     if ((this.G.R || {}).teras && (ibu === 'warung' || ibu === 'tetangga' || bl <= 2 && acakH(hari, 40 + bl) < .55)) ibu = 'jaga'; /* sudah punya warung depan: Nyak menjaganya */ if (ibu === 'tarawih') adik = 'ikut'; if (adik === 'bantu' && ibu !== 'masak') adik = 'gambar'; return { ibu, adik };
   }
-  teksGiat() { const a = GIAT[this.ibu.giat.k], b = GIAT[this.adik.giat.k], L = [a.teks, b.teks].filter(Boolean); return L.join('. ') + '.' + (this.ibuBisa ? '' : ' Lauk ada di bawah tudung saji, dekati dapur.'); }
+  teksGiat() { const a = GIAT[this.ibu.giat.k], b = GIAT[this.adik.giat.k], L = [a.teks, b.teks].filter(Boolean); return L.join('. ') + '.' + (this.ibuBisa ? '' : ' Lauk ada di bawah tudung saji, dekati dapur.') + (this.kecewa() ? ' Nyak belum banyak bicara sejak kamu ditangkap.' : ''); }
   bersihAlat() { if (!this.alatG) return; for (const m of this.alatG.children.slice()) { this.alatG.remove(m); m.geometry.dispose(); } this.sapuM = null; this.tudung = null; }
   alat(f, x, z, r, sk = 1) { const b = new Bentuk(); f(b); const m = new THREE.Mesh(b.jadi(), this.D.mat.polos); m.castShadow = m.receiveShadow = true; m.position.set(x, 0, z); m.rotation.y = r; m.scale.setScalar(sk); this.alatG.add(m); return m; }
   aturGiat() {
@@ -297,6 +301,7 @@ export class Griya {
   // tempat Dinda berdiri: pilih yang tidak tertutup perabot
   tempatAdik() { for (const s of [[-1.5, -2.9], [.4, -2.9], [-.55, -1.95], [.4, -1.95]]) if (!this.brg.some(o => { if (BR[o.q[0]].datar) return false; const [a, b, w, d] = this.ukuran(o.q); return Math.abs(a - s[0]) < w + .28 && Math.abs(b - s[1]) < d + .28; })) return s; return [-1.5, -2.9]; }
   kataDinda() {
+    if (this.kecewa()) return ['"Kak, polisi kemarin ngapain ke sini?"', '"Nyak nangis di dapur, Kak. Aku pura-pura nggak lihat."', '"Kakak nggak bakal dibawa lagi, kan?"'];
     const U = this.usaha && this.usaha.U && this.usaha.aktif ? this.usaha.U : null, h = U ? U.hari : 1, kios = U && U.kios, L = h >= 21 ? ['"Kak, malam takbiran nanti kita buka bareng, ya. Bertiga."', '"Kata Nyak, yang pulang paling akhir itu biasanya yang paling capek."', kios ? '"Papan nama Babeh udah aku lap, Kak."' : '"Kak, kios Babeh masih kosong, kan?"']
       : h >= 14 ? ['"Gambar bangkunya aku tempel di dinding, Kak."', '"Kakak tahu nggak, bangku itu buat siapa?"', '"Kak, kapan kita buka puasa bertiga?"']
       : h >= 7 ? ['"Notanya aku selipin lagi di buku resep, Kak."', '"Tiga puluh dibayar lunas. Terus yang satu lagi buat siapa, ya?"', '"Kak, hari ini laku berapa?"']

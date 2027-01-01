@@ -8,7 +8,9 @@ const BAJU = ['#8c2f39', '#2f5d8c', '#3f7d58', '#c98b2b', '#5b4b8a', '#d8d3c4', 
 const SOGAN = ['#3a2012', '#1d1a24', '#5a2a18', '#16324a', '#5c1620', '#1f3d2c', '#c9a468', '#8a4a22'], KOKO = ['#eeeae0', '#dfe8ea', '#cfdcc8', '#e8d8b8', '#7d1f2a', '#23405e', '#2c5a44', '#1f2126'], SARUNG = ['#4a1218', '#14314a', '#173d2a', '#2a1c40', '#1a1b20', '#5a3a1a'], GAMIS = ['#7d3f52', '#2f5d6e', '#6b4a7d', '#3f6b52', '#a8604a', '#c98a9a', '#3a4a72', '#8a6a3a', '#b04a5e'];
 export const warnaBaju = (h, k = .9) => h ? [...lin(h), k] : [1, 1, 1, 0], warnaKs = (h, n) => h ? [...lin(h), n] : [0, 0, 0, 0];
 const satu = a => a[Math.floor(Math.random() * a.length)], C = new THREE.Color(), lin = h => { C.set(h); return [C.r, C.g, C.b]; };
-export const JENIS = ['p1', 'w2', 'p2', 'w1', 'p4', 'p3', 'w3', 'p5'];
+export const JENIS = ['p1', 'w2', 'p2', 'w1', 'p4', 'p3', 'w3', 'p5', 'p6', 'w4', 'p7', 'w5'];
+// empat tampang tambahan (Microsoft Rocketbox, MIT): ikut jadi orang di jalan dan pilihan tokoh utama. Peta tonjolannya hanya dimuat di mutu Tinggi supaya memori HP tidak bengkak
+export const TAMBAHAN = ['p6', 'p7', 'w4', 'w5'];
 // barang bawaan: 1 ransel, 2 tas selempang, 3 kresek belanja, 4 totebag
 export function tasBentuk(b, no) {
   const w = [1, 1, 1]; b.bahan(.8); if (no === 1) { b.lorong([[-.235, 0, .02, .04, .5], [-.225, 0, .11, .17, .5], [-.12, 0, .135, .2, .5], [-.1, 0, .13, .19, .5]], w, 10); b.lorong([[-.29, -.06, .02, .02, .5], [-.28, -.06, .08, .08, .5], [-.22, -.06, .09, .09, .5]], w, 8); for (const k of [-1, 1]) { b.pipa([k * .09, .17, -.1], [k * .1, .2, .02], .014, w, 5); b.pipa([k * .1, .2, .02], [k * .115, .02, .125], .014, w, 5); b.pipa([k * .115, .02, .125], [k * .125, -.16, .02], .012, w, 5); } }
@@ -68,7 +70,7 @@ const baju = n => /Spine|Clavicle|UpperArm/.test(n) ? 1 : 0, lengan = n => /Fore
 const HEM = { p1: .47, p2: .5, p3: .47, p5: .5, w1: .383, w3: .383, pemain: .47 };
 // lengan pendek: titik yang gambarnya kulit tidak ikut berganti warna baju
 function kulitAsli(sm, UV, J) { try { const im = sm.material.map.image, S = 256, k = document.createElement('canvas'); k.width = k.height = S; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, S, S); const D = g.getImageData(0, 0, S, S).data, fl = sm.material.map.flipY; for (let i = 0; i < J.length; i++) { if (!J[i] || J[i] > 1) continue; const x = Math.min(S - 1, Math.max(0, UV.getX(i) * S | 0)), v = fl ? 1 - UV.getY(i) : UV.getY(i), y = Math.min(S - 1, Math.max(0, v * S | 0)), q = (y * S + x) * 4, a = D[q], b = D[q + 1], c = D[q + 2]; if (a > 80 && a - b > 20 && b - c > 4 && b > a * .45 && c < a * .74) J[i] = 0; } } catch (e) { } }
-export function tandaiBaju(sm, k) { const pendek = ['p1', 'p2', 'p3'].includes(k), batas = HEM[k] || .5; // bobot rangka menjadi topeng baju
+export function tandaiBaju(sm, k) { const pendek = ['p1', 'p2', 'p3', 'p6'].includes(k), batas = HEM[k] || .5; // bobot rangka menjadi topeng baju
   const g = sm.geometry; if (g.attributes.jk) return; const I = g.attributes.skinIndex, W = g.attributes.skinWeight, n = I.count, UV = g.attributes.uv, J = new Float32Array(n), F = new Float32Array(n), BL = sm.skeleton.bones.map(b => lengan(b.name)), B = sm.skeleton.bones.map(b => baju(b.name) || (pendek ? 0 : lengan(b.name))); for (let i = 0; i < n; i++) { let s = 0; for (let q = 0; q < 4; q++) s += B[I.getComponent(i, q)] * W.getComponent(i, q); J[i] = Math.max(0, Math.min(1, (s - .42) * 6)); const u = UV.getX(i), v2 = UV.getY(i); if (u > .158 && u < .352 && v2 < batas) J[i] = 2; let f = 0; for (let q = 0; q < 4; q++) f += BL[I.getComponent(i, q)] * W.getComponent(i, q); F[i] = Math.max(0, Math.min(1, (f - .1) * 5)); } if (pendek) kulitAsli(sm, UV, J); g.setAttribute('jk', new THREE.BufferAttribute(J, 1));
   { const T = new Float32Array(n * 2), v = new THREE.Vector3(); let a = 1e9, b = -1e9; sm.updateWorldMatrix(true, false); const Y = []; for (let i = 0; i < n; i++) { sm.getVertexPosition(i, v); v.applyMatrix4(sm.matrixWorld); Y.push(v.y); a = Math.min(a, v.y); b = Math.max(b, v.y); } for (let i = 0; i < n; i++) { T[i * 2] = (Y[i] - a) / (b - a); if (J[i] > 1) J[i] = T[i * 2] > .36 ? 1 : 0; T[i * 2 + 1] = F[i]; } g.setAttribute('tb', new THREE.BufferAttribute(T, 2)); }
 }
@@ -77,7 +79,7 @@ export class Ramai {
   constructor(scene, D, warga, lod, n) {
     this.D = D; this.warga = warga; this.n = n; this.A = []; this.diam = []; this.vb = -1; this.kt = 0; this.x = 1e9; this.padat = 1;
     this.jenis = JENIS.map(k => this.panggang(scene, warga, k, lod[k], n)); this.M = new THREE.Matrix4(); this.Q = new THREE.Quaternion(); this.V = new THREE.Vector3(); this.S = new THREE.Vector3(1, 1, 1); this.Y = new THREE.Vector3(0, 1, 0);
-    for (let i = 0; i < n; i++) this.A.push({ i: i % 8, ok: false, ph: Math.random() * 9, ...dandan(JENIS[i % 8]) });
+    for (let i = 0; i < n; i++) this.A.push({ i: i % JENIS.length, ok: false, ph: Math.random() * 9, ...dandan(JENIS[i % JENIS.length]) });
   }
   panggang(scene, warga, k, b64, n) {
     const s = atob(b64), U = new Uint16Array(s.length / 2); for (let i = 0; i < U.length; i++) U[i] = s.charCodeAt(i * 2) | s.charCodeAt(i * 2 + 1) << 8; const peta = new Map(), asal = [], idx = []; for (const v of U) { let q = peta.get(v); if (q === undefined) { peta.set(v, q = asal.length); asal.push(v); } idx.push(q); }
